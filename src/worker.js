@@ -1,7 +1,7 @@
 // supernihil.party — one worker: public pages, media from R2, stats, admin, GitHub backup.
 import { getContent, store } from "./content.js";
 import { handleSubscribe, flushSignups, handleIssueApi, serveIssue } from "./newsletter.js";
-import { handleDigest } from "./digest.js";
+import { handleDigest, spitebites } from "./digest.js";
 import { serveStatic, V } from "./statics.js";
 import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderTools, renderTool, renderNotFound, renderFeed, renderSitemap } from "./render.js";
 import { handleAdmin } from "./admin.js";
@@ -108,6 +108,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(store(env).backup());
     ctx.waitUntil(flushSignups(env));
+    ctx.waitUntil(spitebites(env).catch(() => {}));   // note new Spite Bites products as they appear
   },
 };
 

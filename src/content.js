@@ -164,6 +164,16 @@ export class Store extends DurableObject {
     this.meta("nl_issues", JSON.stringify(list));
     return it;
   }
+  // Spite Bites products have no dates in their feed: remember when each one was first seen.
+  // The very first call marks everything already there as old ("0000"), so only later additions count.
+  productsSeen(ids) {
+    let seen = {}; try { seen = JSON.parse(this.meta("sb_seen") || "{}"); } catch {}
+    const first = Object.keys(seen).length === 0, now = new Date().toISOString();
+    let changed = false;
+    for (const id of ids) if (!(id in seen)) { seen[id] = first ? "0000" : now; changed = true; }
+    if (changed) this.meta("sb_seen", JSON.stringify(seen));
+    return seen;
+  }
   latestIssue(now = new Date().toISOString()) {
     return this.issues().filter((x) => x.publishAt <= now).at(-1) || null;
   }

@@ -1,7 +1,8 @@
 // /api/digest?since=YYYY-MM-DD — what happened in the supernihil universe since a date:
-// new works on supernihil.party, new videos on youtube.com/@supernihil, and public activity on
-// github.com/sloev (new repos, releases, pushes). Used to write the weekly newsletter.
-import { getContent } from "./content.js";
+// new works on supernihil.party, new videos on youtube.com/@supernihil and new products on
+// spitebites.party. Only those three make `anything` true (= worth an issue). GitHub activity on
+// github.com/sloev is included as background context only and never triggers an issue.
+import { getContent, store } from "./content.js";
 
 const YT_CHANNEL = "UCnDoSq5OQ6vbluEq4Ujn60g";
 const GH_USER = "sloev";
@@ -19,6 +20,26 @@ async function youtube(since) {
     thumbnail: e.match(/<media:thumbnail url="([^"]+)"/)?.[1],
     description: unxml(e.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1]).slice(0, 400),
   })).filter((v) => v.published >= since);
+}
+
+// spitebites.party/feed.xml is a Google Merchant feed (one item per size variant, no dates).
+export async function spitebites(env) {
+  const r = await fetch("https://spitebites.party/feed.xml", { cf: { cacheTtl: 900 } });
+  if (!r.ok) throw new Error(`spitebites ${r.status}`);
+  const xml = await r.text();
+  const byId = new Map();
+  for (const [, it] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const tag = (t) => unxml(it.match(new RegExp(`<g:${t}>([\\s\\S]*?)</g:${t}>`))?.[1] || "");
+    const id = tag("item_group_id") || tag("id");
+    if (!id || byId.has(id)) continue;
+    byId.set(id, {
+      id, title: tag("title").replace(/^Spite Bites\s+/, "").replace(/\s+–\s+\w+$/, ""),
+      description: tag("description").slice(0, 400), price: tag("price"),
+      url: tag("link").replace(/\?ref=feed$/, ""), image: tag("image_link"),
+    });
+  }
+  const seen = await store(env).productsSeen([...byId.keys()]);
+  return [...byId.values()].map((p) => ({ ...p, firstSeen: seen[p.id] === "0000" ? null : seen[p.id] }));
 }
 
 async function github(env, since) {
@@ -75,15 +96,16 @@ export async function handleDigest(request, env, ctx) {
     links: w.links,
   }));
   const settle = async (p) => { try { return await p; } catch (e) { return { error: e.message }; } };
-  const [yt, gh] = await Promise.all([settle(youtube(since)), settle(github(env, since))]);
+  const [yt, gh, sb] = await Promise.all([settle(youtube(since)), settle(github(env, since)), settle(spitebites(env))]);
+  const products = Array.isArray(sb) ? sb.filter((p) => p.firstSeen && p.firstSeen >= since) : [];
   const body = {
     since, generated: new Date().toISOString(),
     site: { works },
     youtube: Array.isArray(yt) ? { videos: yt } : yt,
-    github: gh,
+    spitebites: Array.isArray(sb) ? { newProducts: products } : sb,
+    github_context_only: gh,
   };
-  body.anything = works.length > 0 || (Array.isArray(yt) && yt.length > 0)
-    || !!(gh.newRepos?.length || gh.releases?.length || gh.pushes?.some((p) => p.pushes >= 3));
+  body.anything = works.length > 0 || (Array.isArray(yt) && yt.length > 0) || products.length > 0;
   const res = new Response(JSON.stringify(body, null, 2), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800" } });
   ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
   return res;

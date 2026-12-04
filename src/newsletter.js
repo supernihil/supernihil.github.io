@@ -10,7 +10,8 @@ export async function forwardSignup(env, email) {
   const r = await fetch("https://api.audienceful.com/v2/people", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": env.AUDIENCEFUL_API_KEY },
-    body: JSON.stringify({ email, tags: ["website signup"] }),
+    // trigger_automations: without it Audienceful never enrolls API-added contacts in the welcome automation
+    body: JSON.stringify({ email, tags: ["website signup"], trigger_automations: true }),
   });
   if (r.ok) return { ok: true };
   return { ok: false, error: `Audienceful ${r.status}: ${(await r.text()).slice(0, 200)}` };

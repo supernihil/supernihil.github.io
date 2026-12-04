@@ -44,7 +44,20 @@ async function github(env, since) {
     p.commits += e.payload?.size || e.payload?.commits?.length || 0;     // GitHub often omits these now
     for (const c of e.payload?.commits || []) if (p.messages.length < 8) p.messages.push(c.message.split("\n")[0].slice(0, 120));
   }
-  return { newRepos, releases, pushes: Object.values(pushes).sort((a, b) => b.pushes - a.pushes) };
+  const pushList = Object.values(pushes).sort((a, b) => b.pushes - a.pushes);
+  // a short README excerpt for new repos and the busiest ones, so the newsletter can say what they are
+  const readme = async (full) => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${full}/readme`, { headers: { ...headers, accept: "application/vnd.github.raw" }, cf: { cacheTtl: 3600 } });
+      if (!r.ok) return null;
+      return (await r.text()).replace(/<[^>]+>/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\s+/g, " ").trim().slice(0, 600);
+    } catch { return null; }
+  };
+  const want = [...new Set([...newRepos.map((r) => r.name), ...pushList.slice(0, 5).map((p) => p.repo)])].slice(0, 8);
+  const excerpts = Object.fromEntries(await Promise.all(want.map(async (n) => [n, await readme(n)])));
+  for (const r of newRepos) r.readme = excerpts[r.name] ?? null;
+  for (const p of pushList) if (p.repo in excerpts) p.readme = excerpts[p.repo];
+  return { newRepos, releases, pushes: pushList };
 }
 
 export async function handleDigest(request, env, ctx) {

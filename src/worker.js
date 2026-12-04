@@ -1,6 +1,7 @@
 // supernihil.party — one worker: public pages, media from R2, stats, admin, GitHub backup.
 import { getContent, store } from "./content.js";
 import { handleSubscribe, flushSignups } from "./newsletter.js";
+import { handleDigest } from "./digest.js";
 import { serveStatic, V } from "./statics.js";
 import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderNotFound, renderFeed, renderSitemap } from "./render.js";
 import { handleAdmin } from "./admin.js";
@@ -41,6 +42,7 @@ export default {
     if (url.hostname.startsWith("www.")) return redirect(`${ORIGIN}${url.pathname}${url.search}`);
     if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, url, path);
     if (path === "/api/subscribe" && request.method === "POST") return handleSubscribe(request, env, ctx);
+    if (path === "/api/digest") return handleDigest(request, env, ctx);
     if (path.startsWith("/assets/")) return serveMedia(request, env, path.slice(1), ctx);
     if (path.startsWith("/static/")) return serveStatic(path.slice(8));
 

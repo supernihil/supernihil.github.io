@@ -874,6 +874,62 @@ a.punch:hover {
   padding: 0.45rem 0.8rem;
 }
 
+.nav-short { display: none; }
+
+.nl-latest {
+  margin: 3rem 0 0;
+}
+
+.nl-latest figcaption {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.nl-latest figcaption i {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.nl-shot {
+  display: block;
+  max-width: 420px;
+  background: lightgrey;
+  padding: 6px;
+  box-shadow: 5px 5px 5px grey;
+  transform: rotate(-0.8deg);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.nl-shot:hover {
+  transform: rotate(0) translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.nl-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.nl-read {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: red;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 560px) {
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+}
+
 /* Tools */
 .tools-head,
 .tool-page {

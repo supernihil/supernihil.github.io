@@ -1,6 +1,6 @@
 // supernihil.party — one worker: public pages, media from R2, stats, admin, GitHub backup.
 import { getContent, store } from "./content.js";
-import { handleSubscribe, flushSignups } from "./newsletter.js";
+import { handleSubscribe, flushSignups, handleIssueApi, serveIssue } from "./newsletter.js";
 import { handleDigest } from "./digest.js";
 import { serveStatic, V } from "./statics.js";
 import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderTools, renderTool, renderNotFound, renderFeed, renderSitemap } from "./render.js";
@@ -55,6 +55,8 @@ export default {
     if (url.hostname.startsWith("www.")) return redirect(`${ORIGIN}${url.pathname}${url.search}`);
     if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, url, path);
     if (path === "/api/subscribe" && request.method === "POST") return handleSubscribe(request, env, ctx);
+    if (path.startsWith("/api/newsletter/")) return handleIssueApi(request, env, path);
+    if (path.startsWith("/newsletter/issue/")) return (await serveIssue(request, env, path.slice(18))) || new Response("not found", { status: 404 });
     if (path === "/api/digest") return handleDigest(request, env, ctx);
     if (path.startsWith("/assets/")) return serveMedia(request, env, path.slice(1), ctx);
     if (path.startsWith("/static/")) return serveStatic(path.slice(8));
@@ -80,7 +82,7 @@ export default {
     if (path === "/") res = page(request, content, path, () => renderIndex(content));
     else if (path === "/info") res = page(request, content, path, () => renderInfo(content));
     else if (path === "/walk") res = page(request, content, path, () => renderWalk(content));
-    else if (path === "/newsletter") res = html(renderNewsletter(url.searchParams));
+    else if (path === "/newsletter") res = html(renderNewsletter(url.searchParams, await store(env).latestIssue()));
     else if (path === "/tools") res = page(request, content, path, () => renderTools(content));
     else if (path.startsWith("/tools/")) {
       const id = path.slice(7);

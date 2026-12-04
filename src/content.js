@@ -13,7 +13,7 @@ const MAX_BACKUP_MEDIA_BYTES = 25e6;  // bigger files stay in R2 only
 
 const md = (s) => (s ? marked.parse(String(s)) : "");
 const isText = (p) => /^(_posts\/[^/]+\.md|_pages\/[^/]+\.md|_data\/translations\.yml)$/.test(p);
-export const validMedia = (p) => /^assets\/(screenshots|thumbnails|og|poster|anim|full)\/[^/\\]+\.(gif|jpe?g|png|webp)$/i.test(p);
+export const validMedia = (p) => /^assets\/(screenshots|thumbnails|og|poster|anim|full|newsletter)\/[^/\\]+\.(gif|jpe?g|png|webp)$/i.test(p);
 
 async function sha1(s) {
   const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(s));
@@ -147,6 +147,27 @@ export class Store extends DurableObject {
   }
   markSignup(email, status, error) { this.sql.exec("UPDATE signups SET status = ?, error = ? WHERE email = ?", status, error, email); }
   pendingSignups() { return this.sql.exec("SELECT email FROM signups WHERE status = 'queued' ORDER BY created").toArray(); }
+  // ---- newsletter issues (for the "latest issue" preview on /newsletter) ----------
+  issues() { try { return JSON.parse(this.meta("nl_issues") || "[]"); } catch { return []; } }
+  saveIssue(issue) {
+    const list = this.issues().filter((x) => x.id !== issue.id);
+    list.push(issue);
+    list.sort((a, b) => (a.publishAt < b.publishAt ? -1 : 1));
+    this.meta("nl_issues", JSON.stringify(list.slice(-20)));
+    return issue;
+  }
+  setIssueImage(id, image) {
+    const list = this.issues();
+    const it = list.find((x) => x.id === id);
+    if (!it) return null;
+    it.image = image;
+    this.meta("nl_issues", JSON.stringify(list));
+    return it;
+  }
+  latestIssue(now = new Date().toISOString()) {
+    return this.issues().filter((x) => x.publishAt <= now).at(-1) || null;
+  }
+
   listSignups() { return this.sql.exec("SELECT email, created, country, status, error FROM signups ORDER BY created DESC LIMIT 500").toArray(); }
   // at most 5 signups per IP per hour (IPs are kept for an hour only, as a hash)
   async signupAllowed(ip) {

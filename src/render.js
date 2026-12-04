@@ -13,6 +13,8 @@ function youtubeId(u) {
 }
 
 const DEFAULT_OG = "/assets/og/supernihil.jpg";
+// links to other sites open in a new tab; anything on supernihil.party stays in this one
+const isExternal = (u) => /^https?:\/\//i.test(u || "") && !/^https?:\/\/(www\.)?supernihil\.party(\/|$)/i.test(u);
 const PERSON = { "@type": "Person", name: "supernihil", url: ORIGIN, sameAs: ["https://github.com/sloev"] };
 const SUBTITLES = [
   "an archive of audiovisual experiments",
@@ -51,6 +53,7 @@ function layout({ title, desc, image, imageAlt, path, body, nav, bodyClass = "",
 <meta name="description" content="${esc(d)}">
 <meta name="author" content="supernihil">
 <meta name="theme-color" content="#ff0000">
+<base target="_self">
 <link rel="canonical" href="${esc(url)}">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Supernihil">
 <meta property="og:site_name" content="Supernihil">
@@ -84,6 +87,7 @@ function layout({ title, desc, image, imageAlt, path, body, nav, bodyClass = "",
         ${item("walk", "walk", "/walk")}
         ${item("tools", "tools", "/tools")}
         ${item("info", "info", "/info")}
+        ${item("newsletter", '<span class="nav-long">newsletter</span><span class="nav-short">news</span>', "/newsletter")}
       </ul>
     </nav>
   </div>
@@ -176,7 +180,7 @@ export function renderWork(c, i) {
       <p class="work-tags"><time datetime="${w.date}">${esc(new Date(w.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}</time><span class="chip">${esc(label(c, w.category))}</span><span class="chip">${esc(label(c, w.type))}</span></p>
       ${w.summary ? `<p class="work-summary">${esc(w.summary)}</p>` : ""}
       <div class="work-body">${w.body}</div>
-      ${w.links.length ? `<ul class="prominent-links">${w.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" class="prominent-link">${esc(label(c, l.label))} →</a></li>`).join("")}</ul>` : ""}
+      ${w.links.length ? `<ul class="prominent-links">${w.links.map((l) => `<li><a href="${esc(l.url)}"${isExternal(l.url) ? ' target="_blank" rel="noopener"' : ""} class="prominent-link">${esc(label(c, l.label))} →</a></li>`).join("")}</ul>` : ""}
     </div>
   </div>
   <nav class="work-steps">${step(newer, "newer")}${step(older, "older")}</nav>
@@ -289,19 +293,26 @@ for (const f of document.querySelectorAll(".nl-form")) f.addEventListener("submi
 </script>`;
 }
 
-export function renderNewsletter(q) {
+export function renderNewsletter(q, latest) {
   const ok = q?.get("ok"), err = q?.get("error");
+  const d = latest ? new Date(latest.publishAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const preview = latest?.image ? `<figure class="nl-latest">
+    <figcaption><span class="chip">${esc(latest.label || "latest issue")}</span> ${esc(latest.subject)} <i>· ${esc(d)}</i></figcaption>
+    <a href="/newsletter/issue/${enc(latest.id)}" class="nl-shot"><img src="${esc(latest.image)}" alt="Screenshot of the ${esc(latest.label || "latest issue")}: ${esc(latest.subject)}" loading="lazy"></a>
+    <a class="nl-read" href="/newsletter/issue/${enc(latest.id)}">read it on the web →</a>
+  </figure>` : "";
   return layout({
     title: "Newsletter",
     desc: "The supernihil newsletter: at most once a week, only when something new happened. Works, code and videos.",
     path: "/newsletter",
-    nav: "",
+    nav: "newsletter",
     body: `<div class="nl-page">
   <h1 class="work-name"><span>Newsletter</span></h1>
   <p class="nl-lede">${esc(NEWSLETTER_BLURB)}</p>
   <div class="nl-card">${ok ? `<p class="nl-done">You're in. Next issue lands when something happens.</p>` : newsletterForm()}
   ${err ? `<p class="nl-msg">${esc(err)}</p>` : ""}</div>
   <p class="nl-small">No spam, no tracking pixels beyond what the mail service needs. Every email has a one-click unsubscribe link.</p>
+  ${preview}
 </div>`,
   });
 }

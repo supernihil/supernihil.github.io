@@ -6,6 +6,11 @@
 //
 //   <div data-ghost>…</div>                       edit the text inside (links are left alone)
 //   <p data-ghost-goals='["a","b"]'>a</p>          keep rewriting towards one phrase, then the next
+//
+// It also has a FORMAT menu nobody should have given it: it selects a few words and re-sets them
+// as Unicode lookalikes (upside down, mirrored, fraktur, script, monospace, double-struck, small
+// caps, bubbles, squares, superscript, fullwidth vaporwave, strikethrough, zalgo…). Repairs either
+// retype the words or select them and quietly "clear formatting" back to plain text.
 
 const NEAR = {
   q: "wa", w: "qes", e: "wrd", r: "etf", t: "ryg", y: "tuh", u: "yij", i: "uok", o: "ipl", p: "o",
@@ -16,6 +21,58 @@ const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+// ---- Unicode "fonts" ----------------------------------------------------------------
+const AZ = "abcdefghijklmnopqrstuvwxyz";
+const cp = (n) => String.fromCodePoint(n);
+const offsetFont = (upper, lower, digit = null, holes = {}) => (ch) => {
+  if (holes[ch]) return holes[ch];
+  const c = ch.charCodeAt(0);
+  if (c >= 65 && c <= 90) return cp(upper + c - 65);
+  if (c >= 97 && c <= 122) return cp(lower + c - 97);
+  if (digit && c >= 48 && c <= 57) return cp(digit + c - 48);
+  return ch;
+};
+const tableFont = (lower, upper = null) => {
+  const lo = [...lower], up = upper ? [...upper] : null;
+  return (ch) => {
+    const i = AZ.indexOf(ch.toLowerCase());
+    if (i < 0) return ch;
+    return ch === ch.toLowerCase() || !up ? lo[i] : up[i];
+  };
+};
+const FONTS = {
+  script: offsetFont(0x1d4d0, 0x1d4ea),
+  fraktur: offsetFont(0x1d56c, 0x1d586),
+  mono: offsetFont(0x1d670, 0x1d68a, 0x1d7f6),
+  sans: offsetFont(0x1d5d4, 0x1d5ee, 0x1d7ec),
+  italic: offsetFont(0x1d608, 0x1d622),
+  outline: offsetFont(0x1d538, 0x1d552, 0x1d7d8, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" }),
+  bubble: (ch) => /[a-z]/.test(ch) ? cp(0x24d0 + ch.charCodeAt(0) - 97) : /[A-Z]/.test(ch) ? cp(0x24b6 + ch.charCodeAt(0) - 65)
+    : /[1-9]/.test(ch) ? cp(0x2460 + ch.charCodeAt(0) - 49) : ch === "0" ? "⓪" : ch,
+  square: (ch) => /[a-z]/i.test(ch) ? cp(0x1f170 + ch.toUpperCase().charCodeAt(0) - 65) : ch,
+  smallcaps: tableFont("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"),
+  tiny: tableFont("ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ", "ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻ"),
+  vapor: (ch) => ch === " " ? "\u3000" : ch > " " && ch <= "~" ? cp(ch.charCodeAt(0) + 0xfee0) : ch,
+  strike: (ch) => ch === " " ? ch : ch + "\u0336",
+  under: (ch) => ch === " " ? ch : ch + "\u0332",
+};
+// every styled glyph -> its plain letter, for "clear formatting"
+const PLAIN = new Map();
+for (const [name, f] of Object.entries(FONTS)) {
+  if (name === "strike" || name === "under") continue;
+  for (const ch of AZ + AZ.toUpperCase() + "0123456789") { const g = f(ch); if (g !== ch && g > "~" && !PLAIN.has(g)) PLAIN.set(g, ch); }
+}
+const FLIP_FROM = AZ + AZ.toUpperCase() + "0123456789.,'!?&()[]{}<>_;\"";
+const FLIP_TO = [..."ɐqɔpǝɟƃɥᴉɾʞןɯuodbɹsʇnʌʍxʎz∀ꓭƆꓷƎℲ⅁HIſꓘ⅂WNOԀΌꓤSꓕՈΛMX⅄Z0ƖᄅƐㄣϛ9ㄥ86˙'‚¡¿⅋)(][}{><‾؛„"];
+const FLIP = new Map([...FLIP_FROM].map((c, i) => [c, FLIP_TO[i]]));
+const UNFLIP = new Map([...FLIP].map(([a, b]) => [b, a]));
+const MARKS = /[\u0300-\u036f\u0489]/g;
+const ZALGO = [..."\u030d\u030e\u0304\u0305\u033f\u0311\u0306\u0310\u0352\u0357\u0351\u0307\u0308\u030a\u0342\u0343\u0344\u034a\u034b\u034c\u0303\u0302\u030c\u0350\u0300\u0301\u030b\u030f\u0312\u0313\u0314\u033d\u0309\u0363\u0364\u0365\u0366\u0367\u0368\u0369\u036a\u036b\u036c\u036d\u036e\u036f\u033e\u035b\u0346\u031a\u0316\u0317\u0318\u0319\u031c\u031d\u031e\u031f\u0320\u0324\u0325\u0326\u0329\u032a\u032b\u032c\u032d\u032e\u032f\u0330\u0331\u0332\u0333\u0339\u033a\u033b\u033c\u0345\u0347\u0348\u0349\u034d\u034e\u0353\u0354\u0355\u0356\u0359\u035a\u0323\u0334\u0335\u0336\u0337\u0338"];
+const flip = (t) => [...t].map((c) => FLIP.get(c) ?? c).reverse().join("");
+const unflip = (t) => [...t.replace(MARKS, "")].reverse().map((c) => UNFLIP.get(c) ?? c).join("");
+const unstyle = (t) => [...t.replace(MARKS, "")].map((c) => c === "\u3000" ? " " : PLAIN.get(c) ?? (c >= "\uff01" && c <= "\uff5e" ? cp(c.codePointAt(0) - 0xfee0) : c)).join("");
+const styled = (t) => /[\ud800-\udfff\u0300-\u036f\u0489\u3000\uff01-\uff5e\u1d00-\u1dbf\u2460-\u24ff]/.test(t) || [...t].some((c) => UNFLIP.has(c) && !FLIP.has(c));
 
 function words(text) {
   const out = [];
@@ -132,10 +189,11 @@ class Ghost {
     await sleep(rand(150, 450));
   }
   async backspace(n) {
-    for (let i = 0; i < n && this.pos > 0; i++) {
-      this.data = this.data.slice(0, this.pos - 1) + this.data.slice(this.pos);
-      this.pos--; this.draw();
-      await sleep(this.key() * 0.6);
+    for (let gone = 0; gone < n && this.pos > 0;) {
+      const k = /[\udc00-\udfff]/.test(this.data[this.pos - 1]) && this.pos > 1 ? 2 : 1;   // whole code points
+      this.data = this.data.slice(0, this.pos - k) + this.data.slice(this.pos);
+      this.pos -= k; gone += k; this.draw();
+      await sleep(this.key() * (styled(this.data) ? 0.4 : 0.6));
     }
   }
   async type(text, sloppy = true) {
@@ -168,6 +226,68 @@ class Ghost {
     this.select(0, 0);
   }
 
+  // replace data[a,b) step by step: frames is a list of strings for that range, selection follows it
+  async morph(a, b, frames, delay) {
+    let end = b;
+    for (const f of frames) {
+      this.data = this.data.slice(0, a) + f + this.data.slice(end);
+      end = a + f.length;
+      this.select(a, end);
+      await sleep(delay());
+    }
+    this.pos = end; this.draw();
+    await sleep(rand(500, 1100));
+    this.select(0, 0);
+    return end;
+  }
+
+  // the FORMAT menu: select some words and re-set them in a Unicode "font"
+  async restyle(entry, ws) {
+    const i = Math.floor(Math.random() * ws.length);
+    const n = Math.min(ws.length - i, this.goals ? pick([1, 2, 2, 3, 4, 9]) : pick([1, 1, 2, 3]));
+    const run = ws.slice(i, i + n);
+    if (run.some((w) => styled(w.w))) return false;
+    const a = run[0].s, b = run.at(-1).e, text = this.data.slice(a, b);
+    await this.go(entry, b);
+    this.select(a, b);
+    await sleep(rand(700, 1500));                                       // …hovering over the menu
+    const chars = [...text];
+    const kind = pick(["flip", "flip", "mirror", "zalgo", "zalgo", "font", "font", "font", "font", "font", "font"]);
+    if (kind === "flip") {                                              // upside down, in one go
+      await this.morph(a, b, [flip(text)], () => rand(900, 1500));
+    } else if (kind === "mirror") {                                     // backwards, letter by letter
+      const frames = chars.map((_, k) => [...chars.slice(0, chars.length - k - 1), ...chars.slice(chars.length - k - 1).reverse()].join(""));
+      await this.morph(a, b, frames, () => rand(40, 90));
+    } else if (kind === "zalgo") {                                      // it starts leaking
+      const z = chars.map((c) => c);
+      const frames = [];
+      for (let lvl = 1; lvl <= 4; lvl++) {
+        for (let k = 0; k < z.length; k++) if (/\S/.test(chars[k]) && Math.random() < 0.6) z[k] += pick(ZALGO);
+        frames.push(z.join(""));
+      }
+      await this.morph(a, b, frames, () => rand(220, 420));
+    } else {                                                            // a new font, sweeping across
+      const f = FONTS[pick(Object.keys(FONTS))];
+      const frames = chars.map((_, k) => chars.map((c, j) => (j <= k ? f(c) : c)).join(""));
+      await this.morph(a, b, frames, () => rand(35, 80));
+    }
+    return true;
+  }
+
+  // "clear formatting": undo a restyle in place if that gets the goal back
+  async unstyle(entry, p, wrong, want) {
+    const back = [unstyle(wrong), unflip(wrong), [...wrong].reverse().join("")].find((t) => t === want);
+    if (!back) return false;
+    await this.go(entry, p + wrong.length);
+    this.select(p, p + wrong.length);
+    await sleep(rand(600, 1200));
+    if (back === unstyle(wrong) && !/[\u0300-\u036f]/.test(wrong)) {
+      const cs = [...wrong], ws = [...want];
+      await this.morph(p, p + wrong.length, cs.map((_, k) => [...ws.slice(0, k + 1), ...cs.slice(k + 1)].join("")), () => rand(35, 80));
+    } else await this.morph(p, p + wrong.length, [want], () => rand(400, 800));
+    return true;
+  }
+
   // ---- edits ----------------------------------------------------------------------
   async repair(entry) {
     this.cur = entry;
@@ -176,7 +296,11 @@ class Ghost {
     while (p < cur.length && p < goal.length && cur[p] === goal[p]) p++;
     let s = 0;
     while (s < cur.length - p && s < goal.length - p && cur[cur.length - 1 - s] === goal[goal.length - 1 - s]) s++;
+    // never split a surrogate pair or strand combining marks: widen the window to whole characters
+    while (p > 0 && /[\udc00-\udfff\u0300-\u036f\u0489]/.test(cur[p])) p--;
+    while (s > 0 && /[\udc00-\udfff\u0300-\u036f\u0489]/.test(cur[cur.length - s])) s--;
     const wrong = cur.slice(p, cur.length - s), want = goal.slice(p, goal.length - s);
+    if (styled(wrong) && Math.random() < 0.6 && await this.unstyle(entry, p, wrong, want)) return;
     await this.go(entry, cur.length - s);
     if (wrong.length > 8 && Math.random() < 0.5) await this.cut(p, p + wrong.length);
     else await this.backspace(wrong.length);
@@ -186,7 +310,10 @@ class Ghost {
 
   async mutate(entry) {
     this.cur = entry;
-    const ws = words(this.data).filter((w) => w.w.length > 1);
+    const all = words(this.data).filter((w) => w.w.length > 1);
+    if (!all.length) return;
+    if (Math.random() < (this.goals ? 0.45 : 0.35) && await this.restyle(entry, all)) return;
+    const ws = all.filter((w) => !styled(w.w));                // typos only on plain words
     if (!ws.length) return;
     const w = pick(ws), r = Math.random();
     if (r < 0.45) {                                         // typo inside a word

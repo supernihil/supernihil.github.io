@@ -10,8 +10,6 @@ The lab has three main focus points:
 2. **Experience error** We wanna experience what happens during errors in any sort of process or translation. The loss of information is a part of our existence and yet we try to fight it.
 3. **Craft the digital** We wanna craft the digital into the organic. We want to invent and create physical artifacts from the digital mayhem we experience. We want to turn data into artworks by the use of melted vegetables if possible.
 
-## Contact
-
 SUPERNIHIL prefers all contact via the contact button below.
 
 [contact →](mailto:fremmedartet@gmail.com)

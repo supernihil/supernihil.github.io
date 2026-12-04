@@ -7,7 +7,7 @@ import { parse, stringify } from "https://cdn.jsdelivr.net/npm/yaml@2.9.1/+esm";
 const app = document.getElementById("app");
 const statusEl = document.getElementById("status");
 const CATS = ["video", "performance", "code", "web", "installation", "talk", "comic", "concept", "zine"];
-const LINKS = ["website", "video", "repo", "event", "article"];
+const LINKS = ["website", "video", "repo", "event", "article", "buy", "pdf"];
 const COVER_W = 900, THUMB_W = 300;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

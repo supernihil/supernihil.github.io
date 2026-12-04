@@ -17,12 +17,7 @@ const DEFAULT_OG = "/assets/og/supernihil.jpg";
 const isExternal = (u) => /^https?:\/\//i.test(u || "") && !/^https?:\/\/(www\.)?supernihil\.party(\/|$)/i.test(u);
 const PERSON = { "@type": "Person", name: "supernihil", url: ORIGIN, sameAs: ["https://github.com/sloev"] };
 const SUBTITLES = [
-  "an archive of audiovisual experiments",
-  "noise, code and live visuals from Svendborg",
-  "data turned into sound turned into image",
-  "glitches, machines and digital ghosts",
-  "videos, websites, installations, live sets",
-  "the aesthetics of failure, archived",
+  "laboratory of intense speculation and multidisciplinary R&D into the weird",
 ];
 
 // Every work gets a still JPG for link previews (GIFs are too big or not shown by most platforms).
@@ -204,7 +199,7 @@ export function renderInfo(c) {
 
   return layout({
     title: "Info",
-    desc: "About Supernihil: an archive of audiovisual experiments, interactive installations and digital fragments from Svendborg, Denmark. Contact and archive overview.",
+    desc: "SUPERNIHIL is L.I.S.M.I.W, the Laboratory of Intense Speculation and Multidisciplinary R&D Into the Weird: software, audio-visual works and performances about the divide between organics and machines.",
     path: "/info",
     nav: "info",
     ghost: true,

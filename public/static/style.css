@@ -208,10 +208,14 @@ main {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.5px;
-  text-transform: lowercase;
-  white-space: nowrap;
   max-width: 100%;
+  line-height: 1.3;
   min-height: 1.3em;
+}
+
+/* the subtitle wraps to two lines on narrow screens; reserve both so the ghost edits never move the page */
+@media (max-width: 700px) {
+  .site-sub { min-height: 2.6em; max-height: 2.6em; }
 }
 
 /* Ghost editor: caret + selection drawn over text */
@@ -546,7 +550,8 @@ main {
   line-height: 1.7;
 }
 
-.info-text ul {
+.info-text ul,
+.info-text ol {
   list-style: none;
   padding: 0;
   margin: 2rem 0;
@@ -557,6 +562,37 @@ main {
 .info-text li {
   border-left: 6px solid red;
   padding-left: 1rem;
+}
+
+.info-text ol {
+  counter-reset: focus;
+}
+
+.info-text ol li {
+  counter-increment: focus;
+}
+
+.info-text ol li strong::before {
+  content: counter(focus) ". ";
+  color: red;
+}
+
+.info-text a.contact-btn,
+.info-text a[href^="mailto:"] {
+  display: inline-block;
+  background: #000;
+  color: red;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  box-shadow: 5px 5px 5px grey;
+}
+
+.info-text a[href^="mailto:"]:hover {
+  background: red;
+  color: #000;
 }
 
 .info-text li strong {

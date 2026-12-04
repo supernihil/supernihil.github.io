@@ -55,7 +55,7 @@ export function buildContent(files, version, media = new Set()) {
       draft: fm.draft === true,
     });
   }
-  all.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
+  all.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.slug.localeCompare(a.slug)));   // same day: later slug first (issue 2 before issue 1)
   let t = {};
   try { t = parse(translations) || {}; } catch {}
   return { version, all, works: all.filter((w) => !w.draft), pages: { info: md(info) }, t };

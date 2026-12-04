@@ -82,6 +82,7 @@ function layout({ title, desc, image, imageAlt, path, body, nav, bodyClass = "",
       <ul class="nav-links">
         ${item("works", "works", "/")}
         ${item("walk", "walk", "/walk")}
+        ${item("tools", "tools", "/tools")}
         ${item("info", "info", "/info")}
       </ul>
     </nav>
@@ -301,6 +302,72 @@ export function renderNewsletter(q) {
   <div class="nl-card">${ok ? `<p class="nl-done">You're in. Next issue lands when something happens.</p>` : newsletterForm()}
   ${err ? `<p class="nl-msg">${esc(err)}</p>` : ""}</div>
   <p class="nl-small">No spam, no tracking pixels beyond what the mail service needs. Every email has a one-click unsubscribe link.</p>
+</div>`,
+  });
+}
+
+// ---- tools ---------------------------------------------------------------------
+// A tool is a work with `tool: <id>` in its front matter; its page lives at /tools/<id>.
+const TOOL_UI = {
+  tape: `<div class="tool-card">
+  <div class="tp-drop" id="tp-drop" role="button" tabindex="0" aria-label="Choose audio files">
+    <b>drop audio here</b>
+    <span>or tap to choose · mp3 wav flac m4a ogg aiff · folders too</span>
+    <input type="file" id="tp-files" multiple accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aiff,.aif,.aac" hidden>
+  </div>
+  <div class="tp-opts">
+    <label class="tp-opt"><input type="checkbox" id="tp-insert" checked><span>tape insert</span><i>spins up from a slow start</i></label>
+    <label class="tp-opt"><input type="checkbox" id="tp-slow" checked><span>slowed + reverb</span><i>75% speed, a little room</i></label>
+  </div>
+  <div class="tp-list" id="tp-list" hidden></div>
+  <div class="tp-actions">
+    <button class="prominent-link" id="tp-process" type="button" disabled>process all →</button>
+    <button class="tp-ghost" id="tp-zip" type="button" disabled>download zip</button>
+    <button class="tp-link" id="tp-clear" type="button" disabled>clear</button>
+  </div>
+  <p class="tool-note">Runs entirely in your browser. Nothing is uploaded. Output is 16-bit WAV. Long files take a while.</p>
+</div>
+<script src="/static/tape.js?v=${V}" defer></script>`,
+};
+
+export function renderTools(c) {
+  const tools = c.works.filter((w) => w.tool && TOOL_UI[w.tool]);
+  const cards = tools.map((w) => `
+  <div class="work-item tool-item" style="--tilt:${tilt(w.slug)}deg">
+    <a href="/tools/${enc(w.tool)}">
+      ${stillImg(w, { cls: "grid-thumb", alt: w.title })}
+      <div class="work-info">
+        <span class="work-title">${esc(w.title)}</span>
+        <span class="work-date">/tools/${esc(w.tool)}</span>
+      </div>
+    </a>
+  </div>`).join("");
+  return layout({
+    title: "Tools",
+    desc: "Small web tools from supernihil. They run in your browser.",
+    path: "/tools",
+    nav: "tools",
+    body: `<div class="tools-head"><h1 class="work-name"><span>Tools</span></h1>
+  <p class="nl-lede">Small instruments that run in your browser. Each one is also a work in the archive.</p></div>
+<div class="works-grid">${cards || "<p>No tools yet.</p>"}</div>`,
+  });
+}
+
+export function renderTool(c, id) {
+  const w = c.works.find((x) => x.tool === id);
+  if (!w || !TOOL_UI[id]) return null;
+  return layout({
+    title: `${w.title} — tool`,
+    desc: w.summary,
+    image: ogImage(w),
+    imageAlt: w.title,
+    path: `/tools/${enc(id)}`,
+    nav: "tools",
+    body: `<div class="tool-page">
+  <h1 class="work-name"><span>${esc(w.title)}</span></h1>
+  <p class="nl-lede">${esc(w.summary)}</p>
+  ${TOOL_UI[id]}
+  <p class="tool-about"><a href="/works/${enc(w.slug)}">about this tool →</a></p>
 </div>`,
   });
 }

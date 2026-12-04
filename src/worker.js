@@ -3,7 +3,7 @@ import { getContent, store } from "./content.js";
 import { handleSubscribe, flushSignups } from "./newsletter.js";
 import { handleDigest } from "./digest.js";
 import { serveStatic, V } from "./statics.js";
-import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderNotFound, renderFeed, renderSitemap } from "./render.js";
+import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderTools, renderTool, renderNotFound, renderFeed, renderSitemap } from "./render.js";
 import { handleAdmin } from "./admin.js";
 export { Stats } from "./stats.js";
 export { Store } from "./content.js";
@@ -68,6 +68,11 @@ export default {
     else if (path === "/info") res = page(request, content, path, () => renderInfo(content));
     else if (path === "/walk") res = page(request, content, path, () => renderWalk(content));
     else if (path === "/newsletter") res = html(renderNewsletter(url.searchParams));
+    else if (path === "/tools") res = page(request, content, path, () => renderTools(content));
+    else if (path.startsWith("/tools/")) {
+      const body = renderTool(content, path.slice(7));
+      res = body ? page(request, content, path, () => body) : html(renderNotFound(), 404);
+    }
     else if (path.startsWith("/works/")) {
       const i = content.works.findIndex((w) => w.slug === path.slice(7));
       res = i < 0 ? html(renderNotFound(), 404) : page(request, content, path, () => renderWork(content, i));

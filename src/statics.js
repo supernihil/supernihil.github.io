@@ -6,6 +6,7 @@ import favicon from "../public/static/favicon.svg";
 import walkJs from "../public/static/walk.client.js";
 import ghostJs from "../public/static/ghost.client.js";
 import siteJs from "../public/static/site.client.js";
+import tapeJs from "../public/static/tape.client.js";
 
 const files = {
   "style.css": [style, "text/css; charset=utf-8"],
@@ -15,6 +16,7 @@ const files = {
   "walk.js": [walkJs, "text/javascript; charset=utf-8"],
   "ghost.js": [ghostJs, "text/javascript; charset=utf-8"],
   "site.js": [siteJs, "text/javascript; charset=utf-8"],
+  "tape.js": [tapeJs, "text/javascript; charset=utf-8"],
 };
 
 // cache-busting version: hash of all static files

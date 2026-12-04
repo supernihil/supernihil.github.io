@@ -48,6 +48,7 @@ export function buildContent(files, version, media = new Set()) {
       ...variants(name.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, ""), fm, has),
       ar: Number(fm.aspect_ratio) || 1,
       video_url: fm.video_url || null,
+      tool: fm.tool ? String(fm.tool).toLowerCase().replace(/[^a-z0-9-]/g, "") : null,
       links: (fm.links || []).filter((l) => l && l.url),
       body: md(m[2].trim()),
       draft: fm.draft === true,

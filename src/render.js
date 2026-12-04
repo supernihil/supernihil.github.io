@@ -328,6 +328,73 @@ const TOOL_UI = {
   <p class="tool-note">Runs entirely in your browser. Nothing is uploaded. Output is 16-bit WAV. Long files take a while.</p>
 </div>
 <script src="/static/tape.js?v=${V}" defer></script>`,
+
+  share: `<div class="tool-card">
+  <div class="sh-step" id="sh-pick">
+    <div class="tp-drop" id="sh-drop" role="button" tabindex="0" aria-label="Choose files to share">
+      <b>drop files here</b>
+      <span>or tap to choose · any type, any size your memory can hold</span>
+      <input type="file" id="sh-files" multiple hidden>
+    </div>
+    <ul class="sh-files" id="sh-chosen"></ul>
+    <div class="tp-actions"><button class="prominent-link" id="sh-go" type="button" disabled>make link →</button></div>
+    <p class="tool-err" id="sh-err"></p>
+  </div>
+  <div class="sh-step" id="sh-live" hidden>
+    <label class="nl-label" for="sh-link">send this link</label>
+    <div class="nl-row"><input id="sh-link" readonly><button class="prominent-link" id="sh-copy" type="button">copy link</button></div>
+    <p class="sh-state"><i class="sh-dot"></i><span id="sh-state"></span></p>
+    <ul class="sh-files sh-recv" id="sh-receivers"></ul>
+  </div>
+  <div class="sh-step" id="sh-get" hidden>
+    <p class="sh-state"><i class="sh-dot"></i><span id="sh-rstate"></span></p>
+    <div class="tp-bar sh-bigbar"><div id="sh-rbar" style="width:0%"></div></div>
+    <ul class="sh-files" id="sh-incoming"></ul>
+    <div class="tp-actions"><button class="prominent-link" id="sh-dl" type="button" hidden>receive files →</button></div>
+  </div>
+  <p class="tool-note">Files go straight from the sender's browser to yours over an encrypted peer-to-peer connection (<a href="/works/corvax">CORVAX</a>), relayed only when a direct line can't be made. Nothing is uploaded or stored; the sender's tab must stay open. A direct connection shows each side the other's IP address.</p>
+</div>
+<script type="module" src="/static/share.js?v=${V}"></script>`,
+
+  secret: `<div class="tool-card">
+  <div class="sc-step" id="sc-make" hidden>
+    <label class="nl-label" for="sc-msg">the message <span class="sc-count" id="sc-count"></span></label>
+    <textarea id="sc-msg" rows="7" placeholder="what nobody else should read"></textarea>
+    <label class="nl-label" for="sc-pw">password</label>
+    <div class="nl-row">
+      <input id="sc-pw" type="password" autocomplete="new-password" spellcheck="false" placeholder="long and unguessable">
+      <button class="tp-ghost" id="sc-showpw" type="button">show</button>
+      <button class="tp-ghost" id="sc-gen" type="button">generate</button>
+    </div>
+    <p class="sc-meter" id="sc-meter"></p>
+    <div class="tp-actions"><button class="prominent-link" id="sc-seal" type="button">seal message →</button></div>
+    <p class="tool-err" id="sc-err"></p>
+  </div>
+  <div class="sc-step" id="sc-done" hidden>
+    <label class="nl-label" for="sc-link">sealed. send this link</label>
+    <div class="nl-row"><input id="sc-link" readonly><button class="prominent-link" id="sc-copy" type="button">copy link</button></div>
+    <p class="sc-warn">Send the password a different way than the link (another app, out loud). Anyone with both can read it, forever: there is no server copy to delete.</p>
+    <button class="tp-link" id="sc-again" type="button">seal another</button>
+  </div>
+  <div class="sc-step" id="sc-open" hidden>
+    <p class="sc-sealed">a sealed message is waiting for you.</p>
+    <form id="sc-unlock" autocomplete="off">
+      <label class="nl-label" for="sc-opw">password</label>
+      <div class="nl-row">
+        <input id="sc-opw" type="password" autocomplete="off" spellcheck="false" required>
+        <button class="prominent-link" type="submit">open →</button>
+      </div>
+      <p class="tool-err" id="sc-oerr"></p>
+    </form>
+  </div>
+  <div class="sc-step" id="sc-read" hidden>
+    <label class="nl-label">the message</label>
+    <div class="sc-out" id="sc-out"></div>
+    <button class="tp-link" id="sc-forget" type="button">close and forget</button>
+  </div>
+  <p class="tool-note">Encrypted in your browser with AES-256-GCM, key derived from the password with PBKDF2-SHA256 (600,000 rounds). The sealed message lives only in the part of the link after #, which browsers never send to any server; supernihil.party never sees the message, the password or the ciphertext. A strong password is what keeps it safe.</p>
+</div>
+<script src="/static/secret.js?v=${V}" defer></script>`,
 };
 
 export function renderTools(c) {

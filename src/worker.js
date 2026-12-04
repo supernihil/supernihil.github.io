@@ -32,6 +32,19 @@ function page(request, content, key, render) {
   }
   return html(hit.body, 200, etag);
 }
+// /tools/secret only ever runs first-party script; nothing it handles may leave the page.
+const SECRET_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-hashes' 'sha256-1jAmyYXcRq6zFldLe/GCgIDJBiOONdXjTLgEFMDnDSM='",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "form-action 'self'",
+  "base-uri 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+].join("; ");
 const redirect = (to, status = 301) => new Response(null, { status, headers: { location: to } });
 
 export default {
@@ -70,8 +83,15 @@ export default {
     else if (path === "/newsletter") res = html(renderNewsletter(url.searchParams));
     else if (path === "/tools") res = page(request, content, path, () => renderTools(content));
     else if (path.startsWith("/tools/")) {
-      const body = renderTool(content, path.slice(7));
+      const id = path.slice(7);
+      const body = renderTool(content, id);
       res = body ? page(request, content, path, () => body) : html(renderNotFound(), 404);
+      if (body && (id === "secret" || id === "share")) {
+        res = new Response(res.body, res);
+        res.headers.set("referrer-policy", "no-referrer");
+        res.headers.set("x-frame-options", "DENY");
+        if (id === "secret") res.headers.set("content-security-policy", SECRET_CSP);
+      }
     }
     else if (path.startsWith("/works/")) {
       const i = content.works.findIndex((w) => w.slug === path.slice(7));

@@ -7,6 +7,8 @@ import walkJs from "../public/static/walk.client.js";
 import ghostJs from "../public/static/ghost.client.js";
 import siteJs from "../public/static/site.client.js";
 import tapeJs from "../public/static/tape.client.js";
+import shareJs from "../public/static/share.client.js";
+import secretJs from "../public/static/secret.client.js";
 
 const files = {
   "style.css": [style, "text/css; charset=utf-8"],
@@ -17,6 +19,8 @@ const files = {
   "ghost.js": [ghostJs, "text/javascript; charset=utf-8"],
   "site.js": [siteJs, "text/javascript; charset=utf-8"],
   "tape.js": [tapeJs, "text/javascript; charset=utf-8"],
+  "share.js": [shareJs, "text/javascript; charset=utf-8"],
+  "secret.js": [secretJs, "text/javascript; charset=utf-8"],
 };
 
 // cache-busting version: hash of all static files

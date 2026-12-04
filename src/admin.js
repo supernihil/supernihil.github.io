@@ -115,6 +115,9 @@ export async function handleAdmin(request, env, url, path) {
       await caches.default.delete(new Request(`${url.origin}/${encodeURI(key)}`)).catch(() => {});
       return json({ ok: true });
     }
+    if (route === "signups" && method === "GET") {
+      return json({ forwarding: !!env.AUDIENCEFUL_API_KEY, signups: await st.listSignups() });
+    }
     if (route === "backup" && method === "POST") {
       return json({ result: await st.backup(), status: await st.backupStatus() });
     }

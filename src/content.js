@@ -78,6 +78,8 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, text TEXT, hash TEXT, backed TEXT, updated INTEGER);
       CREATE TABLE IF NOT EXISTS media (path TEXT PRIMARY KEY, size INTEGER, updated INTEGER, backed INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+      CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created INTEGER, country TEXT, status TEXT, error TEXT);
+      CREATE TABLE IF NOT EXISTS signup_rate (ip TEXT, at INTEGER);
     `);
   }
 
@@ -138,6 +140,24 @@ export class Store extends DurableObject {
     const media = this.sql.exec("SELECT path, size FROM media WHERE backed = 0 ORDER BY updated").toArray();
     return { files, media };
   }
+  // ---- newsletter signups ----------------------------------------------------
+  addSignup(email, country) {
+    this.sql.exec("INSERT INTO signups VALUES (?, ?, ?, 'queued', '') ON CONFLICT(email) DO UPDATE SET status = CASE WHEN status = 'sent' THEN 'sent' ELSE 'queued' END", email, Date.now(), country);
+  }
+  markSignup(email, status, error) { this.sql.exec("UPDATE signups SET status = ?, error = ? WHERE email = ?", status, error, email); }
+  pendingSignups() { return this.sql.exec("SELECT email FROM signups WHERE status = 'queued' ORDER BY created").toArray(); }
+  listSignups() { return this.sql.exec("SELECT email, created, country, status, error FROM signups ORDER BY created DESC LIMIT 500").toArray(); }
+  // at most 5 signups per IP per hour (IPs are kept for an hour only, as a hash)
+  async signupAllowed(ip) {
+    const now = Date.now();
+    this.sql.exec("DELETE FROM signup_rate WHERE at < ?", now - 3600e3);
+    const h = await sha1(`signup|${ip}`);
+    const n = this.sql.exec("SELECT COUNT(*) n FROM signup_rate WHERE ip = ?", h).toArray()[0].n;
+    if (n >= 5) return false;
+    this.sql.exec("INSERT INTO signup_rate VALUES (?, ?)", h, now);
+    return true;
+  }
+
   backupStatus() {
     const p = this.pending();
     return {

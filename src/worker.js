@@ -1,7 +1,8 @@
 // supernihil.party — one worker: public pages, media from R2, stats, admin, GitHub backup.
 import { getContent, store } from "./content.js";
+import { handleSubscribe, flushSignups } from "./newsletter.js";
 import { serveStatic, V } from "./statics.js";
-import { renderIndex, renderWork, renderInfo, renderWalk, renderNotFound, renderFeed, renderSitemap } from "./render.js";
+import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderNotFound, renderFeed, renderSitemap } from "./render.js";
 import { handleAdmin } from "./admin.js";
 export { Stats } from "./stats.js";
 export { Store } from "./content.js";
@@ -39,6 +40,7 @@ export default {
 
     if (url.hostname.startsWith("www.")) return redirect(`${ORIGIN}${url.pathname}${url.search}`);
     if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, url, path);
+    if (path === "/api/subscribe" && request.method === "POST") return handleSubscribe(request, env, ctx);
     if (path.startsWith("/assets/")) return serveMedia(request, env, path.slice(1), ctx);
     if (path.startsWith("/static/")) return serveStatic(path.slice(8));
 
@@ -63,6 +65,7 @@ export default {
     if (path === "/") res = page(request, content, path, () => renderIndex(content));
     else if (path === "/info") res = page(request, content, path, () => renderInfo(content));
     else if (path === "/walk") res = page(request, content, path, () => renderWalk(content));
+    else if (path === "/newsletter") res = html(renderNewsletter(url.searchParams));
     else if (path.startsWith("/works/")) {
       const i = content.works.findIndex((w) => w.slug === path.slice(7));
       res = i < 0 ? html(renderNotFound(), 404) : page(request, content, path, () => renderWork(content, i));
@@ -75,6 +78,7 @@ export default {
   // hourly: copy changed posts/pages and new media to the GitHub repo
   async scheduled(event, env, ctx) {
     ctx.waitUntil(store(env).backup());
+    ctx.waitUntil(flushSignups(env));
   },
 };
 

@@ -216,6 +216,11 @@ export function renderInfo(c) {
     </div>
     <div class="punchcard" role="img" aria-label="Works per year, ${min} to ${max}">${cols.join("")}</div>
     <p class="punch-legend"><i class="punch live"></i> live <i class="punch static"></i> static · one square per work</p>
+    <div class="archive-nl">
+      <h2><span>Newsletter</span></h2>
+      <p>At most once a week, only when something happened.</p>
+      ${newsletterForm({ compact: true })}
+    </div>
     <p class="archive-cats">${cats.map(([k, n]) => `<span class="chip">${esc(label(c, k))} ${n}</span>`).join(" ")}</p>
   </aside>
 </div>`,
@@ -253,6 +258,50 @@ export function renderWalk(c) {
 </div>
 <script type="application/json" id="walk-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/static/walk.js?v=${V}"></script>`,
+  });
+}
+
+const NEWSLETTER_BLURB = "At most once a week, and only when something actually happened in the supernihil universe: new works here, new code on github.com/sloev, new videos on youtube.com/@supernihil.";
+function newsletterForm({ compact = false } = {}) {
+  return `<form class="nl-form${compact ? " compact" : ""}" method="post" action="/api/subscribe">
+  <label class="nl-label" for="nl-email${compact ? "-c" : ""}">your email</label>
+  <div class="nl-row">
+    <input id="nl-email${compact ? "-c" : ""}" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@somewhere.net">
+    <button class="prominent-link" type="submit">subscribe →</button>
+  </div>
+  <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="nl-msg" role="status"></p>
+</form>
+<script>
+for (const f of document.querySelectorAll(".nl-form")) f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = f.querySelector(".nl-msg"), btn = f.querySelector("button");
+  btn.disabled = true; msg.textContent = "…";
+  try {
+    const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { accept: "application/json" } });
+    const j = await r.json();
+    if (j.ok) { f.classList.add("done"); msg.textContent = "You're in. Next issue lands when something happens."; }
+    else msg.textContent = j.message || "Something went wrong.";
+  } catch { msg.textContent = "Network trouble, try again."; }
+  btn.disabled = false;
+});
+</script>`;
+}
+
+export function renderNewsletter(q) {
+  const ok = q?.get("ok"), err = q?.get("error");
+  return layout({
+    title: "Newsletter",
+    desc: "The supernihil newsletter: at most once a week, only when something new happened. Works, code and videos.",
+    path: "/newsletter",
+    nav: "",
+    body: `<div class="nl-page">
+  <h1 class="work-name"><span>Newsletter</span></h1>
+  <p class="nl-lede">${esc(NEWSLETTER_BLURB)}</p>
+  <div class="nl-card">${ok ? `<p class="nl-done">You're in. Next issue lands when something happens.</p>` : newsletterForm()}
+  ${err ? `<p class="nl-msg">${esc(err)}</p>` : ""}</div>
+  <p class="nl-small">No spam, no tracking pixels beyond what the mail service needs. Every email has a one-click unsubscribe link.</p>
+</div>`,
   });
 }
 

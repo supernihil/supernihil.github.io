@@ -763,6 +763,117 @@ a.punch:hover {
   }
 }
 
+/* Newsletter */
+.nl-page {
+  max-width: 40rem;
+  margin: 3rem 0 4rem;
+}
+
+.nl-lede {
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 1.8rem 0 2rem;
+}
+
+.nl-card {
+  background: lightgrey;
+  padding: 1.2rem 1.2rem 1rem;
+  box-shadow: 5px 5px 5px grey;
+}
+
+.nl-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.nl-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.nl-row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  border: 2px solid #000;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  background: #fff;
+}
+
+.nl-row input:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 red;
+}
+
+.nl-row .prominent-link {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nl-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.nl-msg:empty {
+  display: none;
+}
+
+.nl-msg,
+.nl-done {
+  margin: 0.8rem 0 0;
+  font-weight: 700;
+}
+
+.nl-form.done .nl-row,
+.nl-form.done .nl-label {
+  display: none;
+}
+
+.nl-done {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.nl-small {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.archive-nl {
+  margin: 1.8rem 0 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid #000;
+}
+
+.archive-nl h2 {
+  margin-bottom: 0.6rem;
+}
+
+.archive-nl p {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+}
+
+.nl-form.compact .prominent-link {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.8rem;
+}
+
 /* Walk: side-scrolling street through the archive */
 .walk-page {
   height: 100vh;

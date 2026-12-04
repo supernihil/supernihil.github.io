@@ -2034,3 +2034,17 @@ a.punch:hover {
   }
 
 }
+/* phones: the menu gets its own row under the logo and subtitle */
+@media (max-width: 560px) {
+  .header-content {
+    grid-template-columns: 1fr;
+    grid-template-areas: "logo" "sub" "nav";
+  }
+  .header-content > nav { justify-self: stretch; }
+  .nav-links { justify-content: space-between; gap: 0.4rem; }
+  .nav-links li a { font-size: 1rem; }
+}
+
+/* long one-word titles (sekvenssekvens.github.io) must wrap instead of pushing the year off the card */
+.work-info .work-title { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .sticker { right: -4px; } }

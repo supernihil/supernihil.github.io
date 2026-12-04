@@ -3,7 +3,7 @@ import { getContent, store } from "./content.js";
 import { handleSubscribe, flushSignups, handleIssueApi, serveIssue } from "./newsletter.js";
 import { handleDigest, spitebites } from "./digest.js";
 import { serveStatic, V } from "./statics.js";
-import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderTools, renderTool, renderNotFound, renderFeed, renderSitemap } from "./render.js";
+import { renderIndex, renderWork, renderInfo, renderWalk, renderNewsletter, renderTools, renderTool, renderZines, renderNotFound, renderFeed, renderSitemap } from "./render.js";
 import { handleAdmin } from "./admin.js";
 export { Stats } from "./stats.js";
 export { Store } from "./content.js";
@@ -84,6 +84,7 @@ export default {
     else if (path === "/walk") res = page(request, content, path, () => renderWalk(content));
     else if (path === "/newsletter") res = html(renderNewsletter(url.searchParams, await store(env).latestIssue()));
     else if (path === "/tools") res = page(request, content, path, () => renderTools(content));
+    else if (path === "/zines") res = page(request, content, path, () => renderZines(content));
     else if (path.startsWith("/tools/")) {
       const id = path.slice(7);
       const body = renderTool(content, id);

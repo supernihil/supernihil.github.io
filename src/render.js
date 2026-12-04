@@ -81,6 +81,7 @@ function layout({ title, desc, image, imageAlt, path, body, nav, bodyClass = "",
         ${item("works", "works", "/")}
         ${item("walk", "walk", "/walk")}
         ${item("tools", "tools", "/tools")}
+        ${item("zines", "zines", "/zines")}
         ${item("info", "info", "/info")}
         ${item("newsletter", '<span class="nav-long">newsletter</span><span class="nav-short">news</span>', "/newsletter")}
       </ul>
@@ -103,9 +104,13 @@ function tilt(slug) {
   return ((((h % 25) + 25) % 25) - 12) / 10;
 }
 
-export function renderIndex(c) {
-  const cards = c.works.map((w, i) => `
-  <div class="work-item" style="--tilt:${tilt(w.slug)}deg">${w.type === "live" ? '<span class="sticker">LIVE</span>' : ""}
+// the little black/red label on a card: LIVE, TOOL or ZINE
+const stickers = (w) => [w.type === "live" && "LIVE", w.tool && "TOOL", w.zine && "ZINE"].filter(Boolean)
+  .map((t, i) => `<span class="sticker"${i ? ` style="top:${-8 + i * 22}px"` : ""}>${t}</span>`).join("");
+
+function workCards(works) {
+  return works.map((w, i) => `
+  <div class="work-item" style="--tilt:${tilt(w.slug)}deg">${stickers(w)}
     <a href="/works/${enc(w.slug)}">
       ${stillImg(w, { cls: "grid-thumb", alt: w.title, eager: i < 4 })}
       <div class="work-info">
@@ -114,6 +119,23 @@ export function renderIndex(c) {
       </div>
     </a>
   </div>`).join("");
+}
+
+export function renderZines(c) {
+  const zines = c.works.filter((w) => w.zine);
+  return layout({
+    title: "Zines",
+    desc: "Zines from supernihil.",
+    path: "/zines",
+    nav: "zines",
+    body: `<div class="tools-head"><h1 class="work-name"><span>Zines</span></h1>
+  <p class="nl-lede">Printed matter from the lab. Each one is also a work in the archive.</p></div>
+<div class="works-grid">${zines.length ? workCards(zines) : "<p>No zines yet. The photocopier is warming up.</p>"}</div>`,
+  });
+}
+
+export function renderIndex(c) {
+  const cards = workCards(c.works);
   return layout({
     path: "/",
     nav: "works",
@@ -456,6 +478,6 @@ export function renderFeed(c) {
 
 export function renderSitemap(c) {
   const newest = c.works[0]?.date;
-  const urls = [["/", newest], ["/info", newest], ["/walk", newest], ...c.works.map((w) => [`/works/${enc(w.slug)}`, w.date])];
+  const urls = [["/", newest], ["/info", newest], ["/walk", newest], ["/tools", newest], ["/zines", newest], ...c.works.map((w) => [`/works/${enc(w.slug)}`, w.date])];
   return `<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u, d]) => `<url><loc>${ORIGIN}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("")}</urlset>`;
 }

@@ -49,6 +49,7 @@ export function buildContent(files, version, media = new Set()) {
       ar: Number(fm.aspect_ratio) || 1,
       video_url: fm.video_url || null,
       tool: fm.tool ? String(fm.tool).toLowerCase().replace(/[^a-z0-9-]/g, "") : null,
+      zine: fm.zine === true || fm.category === "zine",
       links: (fm.links || []).filter((l) => l && l.url),
       body: md(m[2].trim()),
       draft: fm.draft === true,

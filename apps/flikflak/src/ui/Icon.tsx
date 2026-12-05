@@ -6,6 +6,7 @@ const P: Record<string, string> = {
   undo: "M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-3",
   redo: "M15 7l5 5-5 5M20 12H9a5 5 0 000 10h3",
   camera: "M4 8h3l2-3h6l2 3h3v11H4zM9 13a3 3 0 106 0 3 3 0 00-6 0",
+  phone: "M7 2h10v20H7zM11 18h2",
   film: "M4 4h16v16H4zM8 4v16M16 4v16M4 8h4M4 12h4M4 16h4M16 8h4M16 12h4M16 16h4",
   text: "M5 6V4h14v2M12 4v16M9 20h6",
   bubble: "M4 5h16v10H10l-4 4v-4H4z",

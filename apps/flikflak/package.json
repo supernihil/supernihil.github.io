@@ -8,6 +8,7 @@
     "build": "node scripts/assets.mjs && tsc --noEmit && vite build && node scripts/sw.mjs",
     "test": "vitest run",
     "e2e": "node test/e2e/e2e.cjs && node test/e2e/bars.cjs && node test/e2e/sound-ml.cjs && node test/e2e/shape.cjs && node test/e2e/angles.cjs && node test/e2e/home.cjs",
+    "e2e:pair": "node test/e2e/pair.cjs",
     "e2e:2d": "node test/e2e/e2e.cjs \"http://localhost:4174/tools/flikflak/?sw&render=2d\"",
     "deploy": "node scripts/deploy.mjs"
   },

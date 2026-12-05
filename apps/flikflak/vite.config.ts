@@ -21,6 +21,9 @@ export default defineConfig({
     target: "es2022",
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 1200,
+    // CORVAX's browser build keeps a dynamic import("werift") for Node, where there is no RTCPeerConnection. A
+    // browser never takes that path, so it is left as it is instead of being bundled (reported to CORVAX).
+    rollupOptions: { external: ["werift"] },
   },
   test: { environment: "node", include: ["test/unit/**/*.test.ts"] },
 } as any);

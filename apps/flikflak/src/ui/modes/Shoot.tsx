@@ -1,8 +1,9 @@
 // Shooting. The shutter path is: grab the picture → storage worker writes the JPEG → journal record → index.
 // It never waits for the preview: the live view and its matte are drawn by another worker and can drop frames,
 // the shutter cannot.
-import { useEffect, useRef, useState } from "react";
-import { useT, t as tr } from "../../i18n";
+import { useEffect, useMemo, useRef, useState } from "react";
+import qrcode from "qrcode-generator";
+import { useT, t as tr, currentLanguage } from "../../i18n";
 import { voiceSupported } from "../../capture/voice";
 import { Camera, cameras } from "../../capture/camera";
 import { keyTrigger, midiTrigger } from "../../capture/triggers";
@@ -12,11 +13,14 @@ import { storage, P } from "../../storage/storage";
 import { uid } from "../../lib/id";
 import { ins, set } from "../../model/ops";
 import { anglesOf } from "../../model/resolve";
-import type { Shot } from "../../model/types";
+import { MAIN_ANGLE, type Shot } from "../../model/types";
 import { preview } from "../../render/preview";
 import { Icon } from "../Icon";
 import { Btn, Group, Seg, Slider, Stepper, Toggle, toast, Progress } from "../kit";
 import { audioCtx } from "../../audio/engine";
+import { director, directorShoots, setDirectorShoots, useDirector } from "../../link/director";
+import { codeWords } from "../../link/words";
+import { now } from "../../link/net";
 
 export interface ShootApi {
   camera: Camera | null;
@@ -141,21 +145,32 @@ export function useShoot(active: boolean): ShootApi {
   function shoot() {
     const c = camRef.current;
     const s = useStore.getState();
-    if (!c || !s.project) return;
+    if (!s.project) return;
+    const own = directorShoots(s.project);
+    if (own && !c) return;
     const t0 = performance.now();
     const pid = s.project.id;
-    const grab = c.grab();
-    const grab2 = cam2.current ? cam2.current.grab().catch(() => null) : Promise.resolve(null);
-    // every camera on this device at the same moment
-    const grabs = [...extra.current].map(([angle, cam]) => ({ angle, bmp: cam.grab().catch(() => null) }));
+    // one id for the frame on every camera; paired cameras are told first and all take it at the same moment
+    const id = uid();
+    const linked = director.pid === pid && director.online > 0;
+    const lead = linked ? director.lead() : 0;
+    if (linked) director.fire(id, now() + lead);
     if (s.prefs.shutterSound) { sound.hold(400); try { playClick(); } catch {} }
     setFlash((n) => n + 1);
+    if (!own || !c) return;
+    // every camera on this device at the same moment
+    const grabAll = () => ({
+      grab: c.grab(),
+      grab2: cam2.current ? cam2.current.grab().catch(() => null) : Promise.resolve(null),
+      grabs: [...extra.current].map(([angle, cam]) => ({ angle, bmp: cam.grab().catch(() => null) })),
+    });
+    const g = lead ? new Promise<ReturnType<typeof grabAll>>((r) => setTimeout(() => r(grabAll()), lead)) : Promise.resolve(grabAll());
     // writes happen in order, one after the other, so frames keep the order they were shot in
     chain.current = chain.current.then(async () => {
       try {
+        const { grab, grab2, grabs } = await g;
         const bmp = await grab;
         const tg = performance.now();
-        const id = uid();
         const r = await storage.still(bmp, { file: P.frame(pid, id), proxy: P.proxy(pid, id), thumb: P.thumb(pid, id) });
         let bg: string | undefined;
         const b2 = await grab2;
@@ -169,10 +184,12 @@ export function useShoot(active: boolean): ShootApi {
           shots[g.angle] = { file: P.frame(pid, sid), w: sr.w, h: sr.h, at: Date.now() };
         }
         if (useStore.getState().project?.id !== pid) return;
+        // pictures from paired cameras that came in before this one
+        if (linked) Object.assign(shots, director.takeEarly(id));
         const ts = performance.now();
-        addFrame({ id, file: P.frame(pid, id), w: r.w, h: r.h, at: Date.now(), hold: useStore.getState().prefs.hold, ...(bg ? { bg } : {}), ...(grabs.length ? { shots } : {}) }, { w: r.w, h: r.h });
+        addFrame({ id, file: P.frame(pid, id), w: r.w, h: r.h, at: Date.now(), hold: useStore.getState().prefs.hold, ...(bg ? { bg } : {}), ...(Object.keys(shots).length ? { shots } : {}) }, { w: r.w, h: r.h });
         await flush();
-        const ms = performance.now() - t0;
+        const ms = performance.now() - t0 - lead;
         logLatency(ms);
         (globalThis as any).__flikflakTiming?.push({ grab: tg - t0, still: ts - tg, enc: r.encodeMs, commit: performance.now() - ts });
         // first frame of a cut-out film: let auto-selection look at it
@@ -181,6 +198,15 @@ export function useShoot(active: boolean): ShootApi {
       } catch (e) { console.error(e); toast("⚠ " + String((e as any)?.message || e)); }
     });
   }
+  const shootRef = useRef(shoot);
+  shootRef.current = shoot;
+  const own = useStore((x) => (x.project ? directorShoots(x.project) : true));
+  // a camera phone asked for a picture
+  useEffect(() => {
+    if (!active) return;
+    director.onWantShoot = () => shootRef.current();
+    return () => { director.onWantShoot = null; };
+  }, [active]);
 
   async function plate() {
     const c = camRef.current;
@@ -214,14 +240,15 @@ export function useShoot(active: boolean): ShootApi {
 
   // shutter keys, MIDI, sound
   useEffect(() => {
-    if (!camera) return;
-    const offKeys = keyTrigger(shoot);
+    if (!camera && (own || !active)) return;
+    const fire = () => shootRef.current();
+    const offKeys = keyTrigger(fire);
     let offMidi: (() => void) | null = null;
-    midiTrigger(shoot).then((f) => (offMidi = f));
-    sound.onFire = shoot;
+    midiTrigger(fire).then((f) => (offMidi = f));
+    sound.onFire = fire;
     sound.onMeter = setMeter;
     return () => { offKeys(); offMidi?.(); sound.onFire = undefined; sound.onMeter = undefined; };
-  }, [camera]);
+  }, [camera, own, active]);
 
   return {
     camera, starting, error, start, shoot, plate, flash, sound, meter, armed, setArmed, devices, locked, extra: extra.current,
@@ -264,7 +291,8 @@ export function ShootBar({ shoot: s }: { shoot: ShootApi }) {
   const [flashOn, setFlashOn] = useState(false);
   useEffect(() => { if (!s.flash) return; setFlashOn(true); const k = setTimeout(() => setFlashOn(false), 120); return () => clearTimeout(k); }, [s.flash]);
 
-  if (!s.camera) return <p className="bar-note">{t("shoot.off")}</p>;
+  const own = useStore((x) => directorShoots(x.project!));
+  if (!s.camera && own) return <p className="bar-note">{t("shoot.off")}</p>;
   return (
     <div className="bar-row shoot-row">
       <Btn icon="onion" label={t("shoot.onion")} iconOnly active={prefs.onion > 0} onClick={() => setPrefs({ onion: prefs.onion > 0 ? 0 : 2 })} />
@@ -309,27 +337,42 @@ function Calibrate({ s }: { s: ShootApi }) {
   );
 }
 
-/** the film's cameras: this one, and more webcams on this device (paired phones come in step 3) */
+/** the film's cameras: this one, more webcams on this device, and paired phones */
 function Angles({ s }: { s: ShootApi }) {
   const t = useT();
   const project = useStore((x) => x.project)!;
   const prefs = useStore((x) => x.prefs);
+  const link = useDirector();
   const list = anglesOf(project);
   const used = new Set([prefs.cameraId || "", ...list.map((a) => (a.from.kind === "here" ? a.from.cameraId || "" : ""))]);
   const free = s.devices.filter((d) => !used.has(d.deviceId));
-  if (list.length < 2 && s.devices.length < 2) return null;
+  const peers = new Map(link.cams.map((c) => [c.angle, c]));
+  const own = directorShoots(project);
+  const name = (a: (typeof list)[number], i: number) => a.name || t("angles.name", { n: i + 1 });
   return (
     <Group title={t("angles.title")}>
       <p className="note">{t("angles.help")}</p>
       <ul className="angle-list">
-        {list.map((a, i) => (
-          <li key={a.id}>
-            <Icon name="camera" size={18} />
-            <span>{a.name || t("angles.name", { n: i + 1 })}{i === 0 ? ` · ${t("angles.this")}` : a.from.kind === "here" && !s.extra.has(a.id) && s.camera ? ` · ${t("angles.off")}` : ""}</span>
-            {i > 0 && <Btn icon="trash" small iconOnly tone="ghost" label={t("angles.remove", { name: a.name || t("angles.name", { n: i + 1 }) })} onClick={() => removeAngle(a.id)} />}
-          </li>
-        ))}
+        {list.map((a, i) => {
+          const peer = peers.get(a.id);
+          const state = a.id === MAIN_ANGLE ? t("angles.this") : peer ? t(peer.online ? "link.online" : "link.away") : a.from.kind === "here" && !s.extra.has(a.id) && s.camera ? t("angles.off") : "";
+          return (
+            <li key={a.id}>
+              <Icon name={a.from.kind === "peer" ? "phone" : "camera"} size={18} />
+              {a.from.kind === "peer" && <i className={`dot ${peer?.online ? "on" : ""}`} aria-hidden />}
+              <span>{name(a, i)}{state ? ` · ${state}` : ""}</span>
+              {i > 0 && <Btn icon="trash" small iconOnly tone="ghost" label={t("angles.remove", { name: name(a, i) })} onClick={() => { if (a.from.kind === "peer") director.drop(a.from.peer); removeAngle(a.id); }} />}
+            </li>
+          );
+        })}
       </ul>
+      {link.code ? <Pairing code={link.code} until={link.codeUntil} /> : (
+        <Btn icon="phone" label={t("link.pair")} disabled={link.status === "starting"} onClick={() => director.openCode()} />
+      )}
+      {link.status === "error" && <p className="note warn">{t("link.offline")}</p>}
+      {project.multicam && !project.frames.length && (own ? list.length > 1 : true) && (
+        <Toggle label={t("link.shootHere")} icon="camera" value={own} onChange={setDirectorShoots} />
+      )}
       {free.length > 0 && (
         <label className="field"><span>{t("angles.add")}</span>
           <select value="" onChange={(e) => {
@@ -343,6 +386,25 @@ function Angles({ s }: { s: ShootApi }) {
         </label>
       )}
     </Group>
+  );
+}
+
+/** the open pairing code: three words to read out, and the same as a QR code */
+function Pairing({ code, until }: { code: number[]; until: number }) {
+  const t = useT();
+  const [left, setLeft] = useState(() => until - Date.now());
+  useEffect(() => { const k = setInterval(() => setLeft(until - Date.now()), 1000); return () => clearInterval(k); }, [until]);
+  const words = codeWords(code, currentLanguage());
+  const url = `${location.origin}${location.pathname}#/join/${words.join(".")}`;
+  const svg = useMemo(() => { const q = qrcode(0, "M"); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }, [url]);
+  return (
+    <div className="pairing" role="status">
+      <p className="note">{t("link.pairHelp")}</p>
+      <p className="pair-words" data-code={code.join(".")}>{words.map((w) => <b key={w}>{w}</b>)}</p>
+      <div className="pair-qr" aria-label={t("link.qr")} role="img" dangerouslySetInnerHTML={{ __html: svg }} />
+      <p className="note small">{t("link.until", { m: Math.max(1, Math.ceil(left / 60000)) })}</p>
+      <Btn icon="close" label={t("link.stop")} small onClick={() => director.closeCode()} />
+    </div>
   );
 }
 

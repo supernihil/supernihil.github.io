@@ -8,7 +8,7 @@ import { Btn, Modal, toast } from "./kit";
 import { Icon } from "./Icon";
 import { useThumb } from "./thumbs";
 import { HeroArt, IdeaArt, Mark, StepArt, type Idea } from "./art";
-import { openFilm } from "../App";
+import { beCamera, openFilm } from "../App";
 import { Settings } from "./Settings";
 import { promptInstall, useCanInstall, shouldShowIOSHint, dismissIOSHint } from "../pwa";
 import { importProjectZip, exportProjectZip } from "../export/project-file";
@@ -76,6 +76,14 @@ export function Home() {
           </div>
         </section>
       )}
+      <section className="be-cam" aria-labelledby="be-cam-title">
+        <Icon name="phone" size={40} />
+        <div>
+          <h2 id="be-cam-title">{t("cam.homeTitle")}</h2>
+          <p>{t("cam.homeText")}</p>
+        </div>
+        <Btn icon="camera" label={t("cam.title")} onClick={beCamera} />
+      </section>
       <How />
       <Ideas onPick={(name) => setCreating(name)} />
       {list && <Stand open={false} />}

@@ -6,9 +6,10 @@ import type { Peer, CxTopic } from "@sloev/corvax";
 import { makePeer, now, Wire } from "./net";
 import { Assembler, clockOffset, leadTime, LINK, type Msg } from "./protocol";
 import { newCode, pairTopic } from "./words";
-import { addAngle, addFrame, addShot, setProjectField, useStore } from "../state/store";
+import { addAngle, addFrame, addShot, commit, setProjectField, useStore } from "../state/store";
+import { batch, set } from "../model/ops";
 import { anglesOf, firstAngle } from "../model/resolve";
-import type { Shot } from "../model/types";
+import { MAIN_ANGLE, type Shot } from "../model/types";
 import { storage, P } from "../storage/storage";
 import { uid } from "../lib/id";
 import { t } from "../i18n";
@@ -283,3 +284,17 @@ class Director {
 }
 
 export const director = new Director();
+
+/** whether this device's own camera is one of the film's angles. Only before the first frame: the first angle's pictures are the frames themselves */
+export function setDirectorShoots(on: boolean) {
+  const p = useStore.getState().project;
+  if (!p || p.frames.length) return;
+  const list = anglesOf(p);
+  const has = list[0].id === MAIN_ANGLE;
+  if (on === has) { setProjectField("multicam", { ...(p.multicam || {}), directorShoots: on }, "multicam"); return; }
+  if (!on && list.length < 2) return;
+  const angles = on ? [{ id: MAIN_ANGLE, name: "", from: { kind: "here" as const } }, ...list] : list.slice(1);
+  commit(batch(set(["angles"], angles), set(["multicam"], { ...(p.multicam || {}), directorShoots: on })), "multicam");
+}
+/** does this device take a picture itself when the shutter is pressed */
+export const directorShoots = (p: { multicam?: { directorShoots: boolean } }) => p.multicam?.directorShoots !== false;

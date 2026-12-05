@@ -393,3 +393,34 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .angle-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .angle-list li { display: flex; align-items: center; gap: 8px; min-height: 40px; }
 .angle-list li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- paired cameras ---- */
+.pairing { display: grid; justify-items: center; gap: 8px; padding: 12px; border-radius: 14px; background: var(--panel); border: 2px dashed var(--accent); text-align: center; }
+.pair-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+.pair-words b { font-size: 1.6rem; padding: 4px 12px; border-radius: 10px; background: var(--accent-2); color: #1f2940; }
+.pair-qr { width: min(200px, 60vw); aspect-ratio: 1; background: #fff; border-radius: 8px; }
+.pair-qr svg { display: block; width: 100%; height: 100%; }
+.angle-list .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
+.angle-list .dot.on { background: var(--good); }
+.note.warn { color: var(--danger); }
+.be-cam { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; padding: 16px; border-radius: 18px; background: var(--panel); border: 2px solid var(--line); }
+.be-cam > svg { color: var(--accent); }
+.be-cam h2 { margin: 0; font-size: 1.15rem; }
+.be-cam p { margin: 2px 0 0; color: var(--ink-soft); }
+.be-cam .btn { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 640px) { .be-cam { grid-template-columns: auto 1fr auto; } .be-cam .btn { grid-column: auto; } }
+.camscreen.join { min-height: 100dvh; display: flex; flex-direction: column; }
+.join-card { margin: 12px auto; width: min(460px, calc(100% - 32px)); display: grid; gap: 14px; justify-items: center; text-align: center; }
+.join-card > svg { color: var(--accent); }
+.join-card form { display: grid; gap: 12px; width: 100%; }
+.join-card .field { text-align: left; }
+.pair-input { font-size: 1.4rem; text-align: center; }
+.cam-saved { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.cam-saved li { display: flex; gap: 6px; align-items: center; justify-content: center; }
+.camscreen .stage { display: grid; place-items: center; }
+.cam-frame { position: relative; max-width: 100%; max-height: 100%; overflow: hidden; }
+.cam-frame .cam-live { display: block; max-width: 100%; max-height: calc(100dvh - 200px); }
+.cam-onion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.cam-flash { position: absolute; inset: 0; background: #fff; opacity: .7; pointer-events: none; }
+.cam-chip { font-size: .85rem; padding: 4px 10px; border-radius: 99px; background: var(--panel-2); color: var(--ink-soft); white-space: nowrap; }
+.cam-chip.on { background: var(--good); color: #fff; }

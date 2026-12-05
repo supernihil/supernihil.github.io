@@ -18,6 +18,7 @@ import { ExportPanel } from "./modes/Export";
 import { Keys } from "./Settings";
 import { Voice, voiceSupported, type VoiceCommand, type VoiceStatus, type Privacy } from "../capture/voice";
 import { currentLanguage } from "../i18n";
+import { director, directorShoots } from "../link/director";
 
 const voice = new Voice();
 
@@ -76,6 +77,13 @@ export function Studio({ pid }: { pid: string }) {
   useEffect(() => { setDrawer(false); setPick(null); }, [mode]);
 
   const shoot = useShoot(mode === "shoot" && !!project);
+  // a film with paired cameras is online while it is open, so its cameras find it again
+  const multicam = useStore((s) => !!s.project?.multicam);
+  useEffect(() => { if (multicam) director.start(pid); }, [multicam, pid]);
+  useEffect(() => () => director.stop(), [pid]);
+  const onion = useStore((s) => s.prefs.onion);
+  useEffect(() => { director.setOnion(onion); }, [onion]);
+  const own = useStore((s) => (s.project ? directorShoots(s.project) : true));
   usePlayback();
   const v = useVoice(shoot);
 
@@ -109,7 +117,7 @@ export function Studio({ pid }: { pid: string }) {
 
   const hasSettings = mode !== "export";
   // shooting without a camera yet: the picture area asks for the camera instead of showing an empty frame
-  const camCard = mode === "shoot" && !shoot.camera;
+  const camCard = mode === "shoot" && !shoot.camera && own;
   const Bar = { shoot: () => <ShootBar shoot={shoot} />, film: FilmBar, draw: DrawBar, background: () => <BackgroundBar setPick={setPick} picking={!!pick} />, sound: SoundBar, export: () => null }[mode];
   const Drawer = { shoot: () => <ShootSettings shoot={shoot} />, film: FilmSettings, draw: DrawSettings, background: BackgroundSettings, sound: SoundSettings, export: () => null }[mode];
 

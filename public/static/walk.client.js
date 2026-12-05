@@ -1,7 +1,9 @@
 // WALK — a side-scrolling street through the archive, shared with everyone on the page.
 // Discovery: a CORVAX topic (signed presence). Movement + talk: direct encrypted WebRTC
 // DataChannels between visitors (CORVAX connect/accept), so there is no rate limit and no server.
-const CORVAX = "https://cdn.jsdelivr.net/npm/@sloev/corvax@0.1.20/dist/corvax.min.js";
+const CORVAX = "https://cdn.jsdelivr.net/npm/@sloev/corvax@0.1.27/dist/corvax.min.js";
+// walkers only take connections opened for the walk, nothing else that reaches this identity
+const PROTOCOL = "supernihil/walk";
 const TOPIC = "supernihil.party/walk";
 const MAX_LINKS = 16;
 
@@ -467,7 +469,7 @@ const dialing = new Set();
 async function dial(addr) {
   if (!peer || addr === myAddr || dialing.has(addr) || others.get(addr)?.ch || others.size >= MAX_LINKS) return;
   dialing.add(addr);
-  try { const { channel } = await peer.connect(addr, { timeout: 12000 }); attach(addr, channel); }
+  try { const { channel } = await peer.connect(addr, { timeout: 12000, protocol: PROTOCOL }); attach(addr, channel); }
   catch {}
   finally { dialing.delete(addr); }
 }
@@ -483,7 +485,7 @@ async function connect() {
     myAddr = peer.address;
     shape(me, myAddr);
     me.el.style.setProperty("--who", 0);
-    peer.accept(({ from, channel }) => attach(from, channel));
+    peer.accept(({ from, channel }) => attach(from, channel), { protocol: PROTOCOL });
     await peer.publish();
     const topic = await peer.topic(TOPIC);
     topic.subscribe({

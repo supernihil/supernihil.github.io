@@ -27,8 +27,8 @@ declare module "@sloev/corvax" {
     address: string;
     seed: string;
     publish(extra?: Record<string, unknown>): Promise<unknown>;
-    accept(fn: (x: { from: string; channel: CxChannel; kind: string }) => void): () => void;
-    connect(address: string, o?: { timeout?: number }): Promise<{ channel: CxChannel; kind: string; address: string }>;
+    accept(fn: (x: { from: string; channel: CxChannel; kind: string }) => void, o?: { protocol?: string }): () => void;
+    connect(address: string, o?: { timeout?: number; protocol?: string }): Promise<{ channel: CxChannel; kind: string; address: string }>;
     topic(name: string): Promise<CxTopic>;
     close(): Promise<void>;
   }

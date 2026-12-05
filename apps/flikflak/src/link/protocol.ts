@@ -3,6 +3,8 @@
 // transfer id and chunk number. Everything here is pure, so it is unit-tested without a network.
 
 export const PROTOCOL = 1;
+/** the CORVAX app protocol of a FlikFlak link: the director accepts only these connections */
+export const LINK = "flikflak/1";
 export const CHUNK = 15000;
 
 export type Msg =

@@ -4,7 +4,7 @@
 import { create } from "zustand";
 import type { Peer, CxTopic } from "@sloev/corvax";
 import { makePeer, now, Wire } from "./net";
-import { Assembler, clockOffset, leadTime, type Msg } from "./protocol";
+import { Assembler, clockOffset, leadTime, LINK, type Msg } from "./protocol";
 import { newCode, pairTopic } from "./words";
 import { addAngle, addFrame, addShot, setProjectField, useStore } from "../state/store";
 import { anglesOf, firstAngle } from "../model/resolve";
@@ -72,7 +72,7 @@ class Director {
         const peer = await makePeer(`film-${pid}`);
         if (this.pid !== pid) { peer.close(); return; }
         this.peer = peer;
-        peer.accept(({ from, channel }) => this.incoming(from, new Wire(channel, from)));
+        peer.accept(({ from, channel }) => this.incoming(from, new Wire(channel, from)), { protocol: LINK });
         await peer.publish();
         put({ status: "on" });
         this.refresh();

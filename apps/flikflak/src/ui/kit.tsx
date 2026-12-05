@@ -117,3 +117,28 @@ export function ToastHost() {
 export function Progress({ value, label }: { value: number; label: string }) {
   return <div className="progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}><i style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} /></div>;
 }
+
+/**
+ * A row that scrolls sideways when it does not fit. The edge where there is more to see fades out, so a
+ * cut-off button reads as "scroll for more", never as something hidden under the next control.
+ */
+export function ScrollRow({ children, className = "", ...rest }: { children: ReactNode; className?: string; role?: string; "aria-label"?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      el.toggleAttribute("data-more-l", el.scrollLeft > 2);
+      el.toggleAttribute("data-more-r", el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    for (const c of Array.from(el.children)) ro.observe(c);
+    const mo = new MutationObserver(update);
+    mo.observe(el, { childList: true });
+    return () => { el.removeEventListener("scroll", update); ro.disconnect(); mo.disconnect(); };
+  }, []);
+  return <div ref={ref} className={`bar-row scroll ${className}`} {...rest}>{children}</div>;
+}

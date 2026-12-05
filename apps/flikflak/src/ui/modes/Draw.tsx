@@ -8,7 +8,7 @@ import type { Blend, Clip, ShapeKind } from "../../model/types";
 import { storage, P } from "../../storage/storage";
 import { uid } from "../../lib/id";
 import { probeVideo } from "../../render/video";
-import { Btn, Group, Seg, Slider, Stepper, Swatches, Toggle, toast } from "../kit";
+import { Btn, Group, ScrollRow, Seg, Slider, Stepper, Swatches, Toggle, toast } from "../kit";
 
 const FONTS = [
   { value: "round", label: "Aa" },
@@ -74,7 +74,7 @@ export function DrawBar() {
     );
   }
   return (
-    <div className="bar-row scroll" role="toolbar" aria-label={t("draw.add")}>
+    <ScrollRow role="toolbar" aria-label={t("draw.add")}>
       <Btn icon="text" label={t("draw.addText")} onClick={() => addText()} />
       <Btn icon="bubble" label={t("draw.speech")} onClick={() => addText("speech")} />
       <Btn icon="thought" label={t("draw.thought")} onClick={() => addText("thought")} />
@@ -98,7 +98,7 @@ export function DrawBar() {
           addClip("overlay-video", { kind: "asset", id: a.id }, Math.max(1, Math.round(a.duration * fps)), {}, f.name);
         } catch { toast(t("draw.badVideo")); }
       }} />
-    </div>
+    </ScrollRow>
   );
 }
 

@@ -5,7 +5,7 @@ import { setMatte, setMatteParams, updateClip, updateTrack, useStore } from "../
 import type { MatteSource, Project } from "../../model/types";
 import { matteSourceOf } from "../../model/resolve";
 import { preview } from "../../render/preview";
-import { Btn, Group, Seg, Slider, Swatches, Toggle, toast, Progress } from "../kit";
+import { Btn, Group, ScrollRow, Seg, Slider, Swatches, Toggle, toast, Progress } from "../kit";
 import { importImage, importVideo } from "./Draw";
 import { autoDecide } from "./Shoot";
 
@@ -35,13 +35,13 @@ export function BackgroundBar({ setPick, picking }: { setPick: (f: ((c: string) 
   };
   return (
     <div className="bar-col">
-      <div className="bar-row scroll">
+      <ScrollRow>
         <Toggle label={t("bg.cutout")} icon="cut" value={keyed} onChange={toggle} />
         {keyed && (
           <Seg<"auto" | MatteSource> label={t("bg.method")} value={p.matte.mode === "off" ? "auto" : p.matte.mode} onChange={(v) => setMatte({ mode: v })}
             options={[{ value: "auto", label: t("bg.m.auto"), icon: "wand" }, { value: "plate", label: t("bg.m.plate"), icon: "plate" }, { value: "chroma", label: t("bg.m.chroma"), icon: "pipette" }, { value: "ml", label: t("bg.m.ml"), icon: "sparkle" }]} />
         )}
-      </div>
+      </ScrollRow>
       {keyed && p.matte.mode === "auto" && p.matte.decided && <p className="bar-note">{t("bg.decided", { m: t("bg.m." + p.matte.decided.source) })}</p>}
       {keyed && src === "plate" && !p.plates.length && <p className="bar-note warn">{t("bg.needPlate")}</p>}
       {keyed && src === "chroma" && (
@@ -51,7 +51,7 @@ export function BackgroundBar({ setPick, picking }: { setPick: (f: ((c: string) 
         </div>
       )}
       {keyed && (
-        <div className="bar-row scroll" role="radiogroup" aria-label={t("bg.behind")}>
+        <ScrollRow role="radiogroup" aria-label={t("bg.behind")}>
           <span className="bar-title">{t("bg.behind")}</span>
           <Btn icon="bg" label={t("bg.color")} active={kind === "solid"} onClick={() => setBg({ kind: "solid", color: kind === "solid" ? (bgClip!.src as any).color : "#7ad7ff" })} />
           <Btn icon="sparkle" label={t("bg.gradient")} active={kind === "gradient"} onClick={() => setBg({ kind: "gradient", a: "#ffd26f", b: "#ff5fa2", angle: 90 })} />
@@ -59,7 +59,7 @@ export function BackgroundBar({ setPick, picking }: { setPick: (f: ((c: string) 
           <Btn icon="video" label={t("bg.video")} active={kind === "video"} onClick={() => vid.current?.click()} />
           <Btn icon="camera" label={t("bg.cam2")} active={kind === "cam2"} onClick={() => { setBg({ kind: "cam2" }); if (!useStore.getState().prefs.cam2Id) toast(t("bg.cam2Help")); }} />
           <Btn icon="plate" label={t("bg.plate")} active={kind === "plate"} disabled={!p.plates.length} onClick={() => setBg({ kind: "plate" })} />
-        </div>
+        </ScrollRow>
       )}
       <input ref={img} type="file" accept="image/*" hidden onChange={async (e) => {
         const f = e.target.files?.[0]; e.target.value = "";

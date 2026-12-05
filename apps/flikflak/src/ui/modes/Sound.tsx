@@ -8,7 +8,7 @@ import { storage, P } from "../../storage/storage";
 import { uid } from "../../lib/id";
 import { bufferOf, playOnce, audioCtx } from "../../audio/engine";
 import { SFX, renderSfx, type Sfx } from "../../audio/sfx";
-import { Btn, Group, Seg, Slider, Toggle, toast } from "../kit";
+import { Btn, Group, ScrollRow, Seg, Slider, Toggle, toast } from "../kit";
 
 async function addAudioAsset(blob: Blob, name: string, ext: string) {
   const p = useStore.getState().project!;
@@ -91,7 +91,7 @@ export function SoundBar() {
   }
   return (
     <div className="bar-col">
-      <div className="bar-row">
+      <ScrollRow className="labels">
         <Btn icon={rec ? "stop" : "mic"} label={rec ? t("sound.stop", { s: secs.toFixed(1) }) : t("sound.record")} tone={rec ? "danger" : "primary"} onClick={record} className={rec ? "recording" : ""} />
         <Btn icon="upload" label={t("sound.file")} onClick={() => file.current?.click()} />
         {"showDirectoryPicker" in window && (
@@ -112,8 +112,8 @@ export function SoundBar() {
             catch { toast(t("sound.badFile")); }
           }
         }} />
-      </div>
-      <div className="bar-row scroll sfx-row" role="toolbar" aria-label={t("sound.library")}>
+      </ScrollRow>
+      <ScrollRow className="sfx-row" role="toolbar" aria-label={t("sound.library")}>
         {SFX.map((s) => (
           <button key={s.id} className="sfx" onClick={() => addSfx(s)} title={t("sfx." + s.id)} aria-label={t("sound.addSfx", { name: t("sfx." + s.id) })}>
             <span aria-hidden>{s.emoji}</span><small>{t("sfx." + s.id)}</small>
@@ -124,7 +124,7 @@ export function SoundBar() {
             <span aria-hidden>🎵</span><small>{f.name.replace(/\.[^.]+$/, "")}</small>
           </button>
         ))}
-      </div>
+      </ScrollRow>
     </div>
   );
 }

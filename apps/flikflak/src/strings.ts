@@ -59,7 +59,7 @@ const da: Record<string, string> = {
   "film.play": "Afspil", "film.pause": "Pause", "film.hold": "Hvor længe billedet vises", "film.shorter": "Kortere", "film.longer": "Længere",
   "film.moveLeft": "Flyt til venstre", "film.moveRight": "Flyt til højre", "film.copy": "Kopiér billede", "film.delete": "Slet billede",
   "film.speed": "Fart", "film.fps": "Billeder i sekundet", "film.fpsHelp": "Filmen varer {s} sekunder.", "film.view": "Vis",
-  "film.original": "Vis uden udklip", "film.name": "Navn",
+  "film.original": "Vis uden udklip", "film.name": "Navn", "film.frame": "Det valgte billede",
 
   "draw.add": "Tilføj", "draw.addText": "Tekst", "draw.speech": "Taleboble", "draw.thought": "Tankeboble", "draw.shout": "Råb",
   "draw.star": "Stjerne", "draw.heart": "Hjerte", "draw.picture": "Billede", "draw.video": "Video", "draw.text": "BAM!", "draw.bubbleText": "Hej!",
@@ -158,7 +158,7 @@ const en: Record<string, string> = {
   "film.play": "Play", "film.pause": "Pause", "film.hold": "How long the frame shows", "film.shorter": "Shorter", "film.longer": "Longer",
   "film.moveLeft": "Move left", "film.moveRight": "Move right", "film.copy": "Copy frame", "film.delete": "Delete frame",
   "film.speed": "Speed", "film.fps": "Frames per second", "film.fpsHelp": "The film lasts {s} seconds.", "film.view": "View",
-  "film.original": "Show without cut-out", "film.name": "Name",
+  "film.original": "Show without cut-out", "film.name": "Name", "film.frame": "The chosen frame",
 
   "draw.add": "Add", "draw.addText": "Text", "draw.speech": "Speech", "draw.thought": "Thought", "draw.shout": "Shout",
   "draw.star": "Star", "draw.heart": "Heart", "draw.picture": "Picture", "draw.video": "Video", "draw.text": "BAM!", "draw.bubbleText": "Hi!",

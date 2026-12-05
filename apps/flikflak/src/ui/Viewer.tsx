@@ -42,7 +42,10 @@ export function Viewer({ camera, pick }: ViewerProps) {
   useLayoutEffect(() => {
     const el = wrap.current!;
     const ro = new ResizeObserver(() => {
-      const W = el.clientWidth, H = el.clientHeight;
+      // clientWidth includes the padding: the picture fits inside it
+      const cs = getComputedStyle(el);
+      const W = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const H = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const k = Math.min(W / project.width, H / project.height);
       setBox({ w: Math.max(1, Math.floor(project.width * k)), h: Math.max(1, Math.floor(project.height * k)) });
     });

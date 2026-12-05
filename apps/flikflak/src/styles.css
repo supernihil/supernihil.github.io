@@ -177,12 +177,17 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .sel-handle { position: absolute; right: -16px; bottom: -16px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; pointer-events: auto; touch-action: none; cursor: nwse-resize; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
 
 .mode-bar { display: flex; align-items: center; gap: 8px; padding: 8px calc(8px + var(--safe-r)) 8px calc(8px + var(--safe-l)); background: var(--panel); border-top: 2px solid var(--line); min-height: 72px; }
-.mode-bar > .dots { margin-left: auto; flex-shrink: 0; }
+.mode-bar > .dots { margin-left: auto; flex-shrink: 0; align-self: flex-start; }
+.mode-bar > .bar-col { flex: 1; min-width: 0; }
 .mode-bar > :not(.dots) { min-width: 0; max-width: 100%; }
 .bar-row { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
 .bar-row.center { justify-content: center; flex-wrap: wrap; }
 .bar-row.scroll { overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .bar-row.scroll::-webkit-scrollbar { display: none; }
+/* the edge with more to scroll to fades out: a cut-off button reads as "more this way" */
+.bar-row.scroll[data-more-r] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.bar-row.scroll[data-more-l] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.bar-row.scroll[data-more-l][data-more-r] { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 .bar-col { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
 .bar-title { color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
 .bar-note { margin: 0; color: var(--ink-soft); font-size: .9rem; }
@@ -199,7 +204,13 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .meter.wide { width: 100%; height: 12px; }
 .meter.wide i { top: 0; bottom: 0; right: auto; transition: width .08s; }
 .film-row .counter { font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; min-width: 5ch; }
-.film-row { overflow-x: auto; scrollbar-width: none; }
+.film-row { flex: 0 0 auto; }
+.frame-tools { flex: 1 1 auto; flex-wrap: nowrap; }
+/* phones: the frame tools get a row of their own under play and ••• */
+@media (max-width: 560px) {
+  .mode-bar:has(> .frame-tools) { flex-wrap: wrap; row-gap: 4px; }
+  .mode-bar > .frame-tools { order: 3; flex-basis: 100%; justify-content: space-between; }
+}
 .hold { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .hold b { min-width: 3ch; text-align: center; }
 .key-chip { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--line); flex-shrink: 0; }
@@ -269,8 +280,8 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 }
 /* very small phones: buttons in the scrolling rows show icons only */
 @media (max-width: 360px) {
-  .bar-row.scroll .btn span { display: none; }
-  .bar-row.scroll .btn { padding: 0; width: var(--tap); }
+  .bar-row.scroll:not(.labels) .btn span { display: none; }
+  .bar-row.scroll:not(.labels) .btn { padding: 0; width: var(--tap); }
 }
 /* landscape tablets and laptops: controls go beside the picture */
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {

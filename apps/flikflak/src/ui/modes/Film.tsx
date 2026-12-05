@@ -51,11 +51,14 @@ export function FilmBar() {
   const f = p.frames[i];
   const starts = frameStarts(p.frames);
   return (
-    <div className="bar-row film-row">
-      <Btn icon={playing ? "pause" : "play"} label={playing ? t("film.pause") : t("film.play")} tone="primary" iconOnly onClick={() => setPlaying(!playing)} className="play" />
-      <span className="counter" aria-live="off">{time + 1}/{duration(p)}</span>
+    <>
+      <div className="bar-row film-row">
+        <Btn icon={playing ? "pause" : "play"} label={playing ? t("film.pause") : t("film.play")} tone="primary" iconOnly onClick={() => setPlaying(!playing)} className="play" />
+        <span className="counter" aria-live="off">{time + 1}/{duration(p)}</span>
+      </div>
+      {/* tools for the chosen frame: their own row on phones, so nothing scrolls under the ••• button */}
       {f && !playing && (
-        <>
+        <div className="bar-row frame-tools" role="group" aria-label={t("film.frame")}>
           <span className="hold" role="group" aria-label={t("film.hold")}>
             <Btn icon="minus" label={t("film.shorter")} iconOnly small disabled={f.hold <= 1} onClick={() => setHold(i, f.hold - 1)} />
             <b title={t("film.hold")}>×{f.hold}</b>
@@ -65,9 +68,9 @@ export function FilmBar() {
           <Btn icon="right" label={t("film.moveRight")} iconOnly small disabled={i >= p.frames.length - 1} onClick={() => { moveFrame(i, i + 1); setT(frameStarts(useStore.getState().project!.frames)[i + 1]); }} />
           <Btn icon="copy" label={t("film.copy")} iconOnly small onClick={() => duplicateFrame(i)} />
           <Btn icon="trash" label={t("film.delete")} iconOnly small tone="danger" onClick={() => deleteFrame(i)} />
-        </>
+        </div>
       )}
-    </div>
+    </>
   );
 }
 

@@ -26,8 +26,7 @@ const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
   await d.goto(URL);
   await d.click(".cta"); await d.fill(".modal input", "To kameraer"); await d.keyboard.press("Enter");
   await d.click("text=Giv adgang til kameraet"); await d.waitForTimeout(1200);
-  await d.click('[aria-label="Indstillinger"]');
-  await d.click("text=Forbind en telefon");
+  await d.click('.shoot-row [aria-label="Forbind en telefon"]'); // one tap next to the shutter
   ok(await until(d, () => document.querySelector(".pair-words")), "the director shows a code");
   const words = await d.$$eval(".pair-words b", (bs) => bs.map((b) => b.textContent));
   ok(words.length === 3 && await d.isVisible(".pair-qr svg"), `three words and a QR code (${words.join(" ")})`);
@@ -44,7 +43,7 @@ const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
   ok(pr0.angles.length === 2 && pr0.angles[1].from.kind === "peer" && !!pr0.multicam, "the film has a paired angle and is a multi-camera film");
   const peer = pr0.angles[1].id;
   await d.click("text=Luk koden").catch(() => {});
-  await d.keyboard.press("Escape");
+  await d.click('[aria-label="Indstillinger"]');
   await d.waitForTimeout(1500); // a few clock samples
 
   for (let i = 0; i < 5; i++) { await d.click(".shutter"); await d.waitForTimeout(900); }

@@ -303,6 +303,7 @@ export function ShootBar({ shoot: s }: { shoot: ShootApi }) {
       <button className={`shutter ${flashOn ? "flash" : ""}`} onClick={s.shoot} aria-label={t("shoot.shutter")} title={`${t("shoot.shutter")} (Space)`}>
         <span className="shutter-count" aria-live="polite">{frames}</span>
       </button>
+      <Btn icon="phone" label={t("link.pair")} iconOnly onClick={() => { director.openCode(); dispatchEvent(new Event("flikflak:drawer")); }} />
       {angles > 1 && <Btn icon="grid" label={t(layout === "grid" ? "angles.focusView" : "angles.gridView")} iconOnly active={layout === "grid"} onClick={toggleAngleLayout} />}
       {s.armed && <span className="meter" aria-label={t("shoot.match")} title={t("shoot.match")}><i style={{ height: `${Math.round(s.meter.score * 100)}%` }} className={s.meter.score >= s.sound.opts.threshold ? "hit" : ""} /></span>}
 
@@ -370,7 +371,7 @@ function Angles({ s }: { s: ShootApi }) {
           );
         })}
       </ul>
-      {link.code ? <Pairing code={link.code} until={link.codeUntil} /> : (
+      {!link.code && (
         <Btn icon="phone" label={t("link.pair")} disabled={link.status === "starting"} onClick={() => director.openCode()} />
       )}
       {link.status === "error" && <p className="note warn">{t("link.offline")}</p>}
@@ -428,8 +429,11 @@ export function ShootSettings({ shoot: s }: { shoot: ShootApi }) {
   const prefs = useStore((x) => x.prefs);
   const project = useStore((x) => x.project)!;
   const latencies = useStore((x) => x.latencies);
+  const code = useDirector((x) => x.code);
+  const until = useDirector((x) => x.codeUntil);
   return (
     <div className="settings">
+      {code && <Group title={t("link.pair")}><Pairing code={code} until={until} /></Group>}
       {voiceSupported() && <VoiceHelp />}
       <Group title={t("shoot.onion")}>
         <Stepper label={t("shoot.layers")} value={prefs.onion} min={0} max={10} onChange={(v) => setPrefs({ onion: v })} />

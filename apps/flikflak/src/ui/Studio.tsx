@@ -74,6 +74,8 @@ export function Studio({ pid }: { pid: string }) {
     load(pid).catch((e) => setError(String(e?.message || e)));
     return () => { close(); };
   }, [pid]);
+  // "connect a phone" opens the drawer, where the code is
+  useEffect(() => { const on = () => setDrawer(true); addEventListener("flikflak:drawer", on); return () => removeEventListener("flikflak:drawer", on); }, []);
   // changing mode closes the drawer and any colour picking
   useEffect(() => { setDrawer(false); setPick(null); }, [mode]);
 

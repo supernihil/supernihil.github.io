@@ -12,6 +12,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const size = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(2)} GB`;
 const show = (id) => { for (const s of document.querySelectorAll(".sh-step")) s.hidden = s.id !== id; };
+// .prominent-link sets display, which beats the hidden attribute: hide such buttons with style too
+const reveal = (el, on) => { el.hidden = !on; el.style.display = on ? "" : "none"; };
 const status = (id, text) => { $(id).textContent = text; };
 
 let lib;
@@ -86,6 +88,7 @@ function sender() {
 // ---- receiver -------------------------------------------------------------------
 async function receiver(addr) {
   show("sh-get");
+  reveal($("sh-dl"), false);                               // only once the file list is in and the button works
   status("sh-rstate", "finding the sender…");
   try {
     const { Peer, sinks, download } = await corvax();
@@ -105,7 +108,6 @@ async function receiver(addr) {
     });
     const total = t.files.reduce((a, f) => a + f.size, 0), many = t.files.length > 1;
     $("sh-incoming").innerHTML = t.files.map((f, i) => `<li id="sh-f${i}"><b>${esc(f.path || f.name)}</b><i>${size(f.size)}</i><span></span></li>`).join("");
-    $("sh-dl").hidden = false;
     status("sh-rstate", `${t.files.length} file${many ? "s" : ""} · ${size(total)} · ready`);
     $("sh-dl").addEventListener("click", async () => {
       // straight to disk where the browser lets us choose (Chromium); elsewhere the private disk (OPFS), then a download
@@ -133,6 +135,7 @@ async function receiver(addr) {
         status("sh-rstate", e.code === "gone" ? "the sender left before the transfer finished · press try again if they come back" : `stopped: ${e.message}`);
       }
     });
+    reveal($("sh-dl"), true);
   } catch (e) {
     status("sh-rstate", `Couldn't reach the sender. They may have closed their tab. (${e.code || e.message})`);
   }

@@ -17,6 +17,7 @@ class Preview {
   private liveBusy = false;
   private projectSent: Project | null = null;
   lastMs = 0;
+  kind: "webgl" | "2d" | "" = "";
   onModel?: (p: number) => void;
   onMatte?: (ms: number) => void;
   private waiters: (() => void)[] = [];
@@ -34,7 +35,9 @@ class Preview {
     });
     const off = canvas.transferControlToOffscreen();
     const cores = navigator.hardwareConcurrency || 4;
-    this.c.call("init", [off, Math.max(1, Math.min(3, cores - 2))], [off]);
+    this.c.call("init", [off, Math.max(1, Math.min(3, cores - 2)), only2d()], [off])
+      .then((r) => { this.kind = r.kind; console.info(`[flikflak] drawing with ${r.kind === "webgl" ? "WebGL2" : "the 2D canvas"}`); })
+      .catch((e) => console.error("[flikflak] the preview could not start:", e));
   }
 
   setProject(p: Project) {
@@ -78,6 +81,15 @@ class Preview {
   warmModel(model: "fast" | "best") { return this.c!.call("warmModel", [model]); }
   warmMattes(from: number, to: number, opts: ResolveOpts) { return this.c!.call("warmMattes", [from, to, opts]); }
   median(files: string[], out: string) { return this.c!.call("median", [files, out]); }
+}
+
+/** `?render=2d` (kept for the session) skips WebGL: for testing the fallback, or a machine where WebGL misbehaves */
+export function only2d() {
+  try {
+    const q = new URLSearchParams(location.search).get("render");
+    if (q) sessionStorage.setItem("stap.render", q);
+    return sessionStorage.getItem("stap.render") === "2d";
+  } catch { return false; }
 }
 
 export const preview = new Preview();

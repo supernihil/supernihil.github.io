@@ -1,6 +1,7 @@
 // The export worker. It renders with the same Renderer (same resolver, same compositor) as the preview, at
 // full resolution. Video is encoded with WebCodecs; encoded chunks go to OPFS with a checkpoint every 25
 // frames, so a render that was cancelled or interrupted resumes from the last checkpoint.
+import { force2d } from "../render/compositor";
 import { Muxer as Mp4Muxer, StreamTarget as Mp4Target } from "mp4-muxer";
 import { Muxer as WebmMuxer, StreamTarget as WebmTarget } from "webm-muxer";
 import { GIFEncoder, quantize, applyPalette } from "gifenc";
@@ -336,6 +337,7 @@ async function pdf(j: ExportJob) {
 }
 
 const handlers = {
+  only2d(on: boolean) { force2d(on); return true; },
   async run(j: ExportJob) {
     cancelled.delete(j.id);
     if (j.format === "mp4" || j.format === "webm") return video(j);

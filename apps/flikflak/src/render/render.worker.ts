@@ -2,7 +2,8 @@
 import { serve } from "../lib/rpc";
 import { resolveFrame, duration, PREVIEW_LONG, type ResolveOpts } from "../model/resolve";
 import type { Project } from "../model/types";
-import { MattePool, Renderer } from "./renderer";
+import { MattePool, Renderer, originalOf } from "./renderer";
+import { force2d } from "./compositor";
 import { medianStack, type Img } from "../matte/core";
 import { readFile, writeFile } from "../storage/opfs-core";
 
@@ -13,9 +14,15 @@ let lastLiveMatte = 0;
 const post = (m: any) => (self as any).postMessage(m);
 
 async function decode(path: string): Promise<Img> {
-  const f = await readFile(path);
-  if (!f) throw new Error(`missing ${path}`);
-  const bmp = await createImageBitmap(f);
+  // a proxy is written just after its original: right after the shutter it can be missing or half
+  // written, so fall back to the original
+  let bmp: ImageBitmap | null = null;
+  for (const p of [path, ...originalOf(path)]) {
+    const f = await readFile(p);
+    if (f?.size) bmp = await createImageBitmap(f).catch(() => null);
+    if (bmp) break;
+  }
+  if (!bmp) throw new Error(`missing ${path}`);
   const c = new OffscreenCanvas(bmp.width, bmp.height);
   const g = c.getContext("2d", { willReadFrequently: true })!;
   g.drawImage(bmp, 0, 0);
@@ -24,12 +31,13 @@ async function decode(path: string): Promise<Img> {
 }
 
 const handlers = {
-  init(canvas: OffscreenCanvas, poolSize: number) {
+  init(canvas: OffscreenCanvas, poolSize: number, only2d = false) {
+    force2d(only2d);
     pool = new MattePool(poolSize);
     pool.onModelProgress = (p) => post({ event: "model", p });
     r = new Renderer(canvas, pool);
     r.onMatte = (key, ms) => post({ event: "matte", key, ms });
-    return { float: r.gl.float };
+    return { float: r.gl.float, kind: r.gl.kind };
   },
   setProject(p: Project) { r!.setProject(p); return true; },
   /**

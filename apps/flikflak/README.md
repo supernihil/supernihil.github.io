@@ -135,7 +135,8 @@ Vite, React 18, TypeScript (strict) and Zustand. In short:
   `resolveAudio` does the same for sound.
 - **Compositor.** WebGL2 on an OffscreenCanvas in a worker. Each layer is blended into ping-pong
   half-float buffers in premultiplied alpha. Mattes, despill and light wrap are done in the shader.
-  `model/blend.ts` is the CPU reference that the GPU is tested against.
+  `model/blend.ts` is the CPU reference that the GPU is tested against. If WebGL2 fails a test draw,
+  `render/canvas2d.ts` draws the same thing on a 2D canvas (`render/compositor.ts` picks).
 - **Mattes.** A pool of workers reads frames straight from OPFS and caches mattes there. The AI is MODNet
   in fp16 on ONNX Runtime Web, on WebGPU when available and threaded WASM SIMD otherwise. The live view
   is keyed at up to 15 fps. Capture never waits for it.

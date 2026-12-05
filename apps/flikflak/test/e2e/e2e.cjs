@@ -29,11 +29,14 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   const p = await ctx.newPage();
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  const infos = [];
+  p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); else infos.push(m.text()); });
 
   await p.goto(URL);
   await p.waitForSelector("text=New film");
   check("cross-origin isolated", await p.evaluate(() => crossOriginIsolated));
+  // ?render=2d forces the fallback compositor (machines where WebGL2 is missing or broken)
+  const want2d = URL.includes("render=2d");
 
   // offline: wait for the service worker to take over, then reload with the network off
   await p.evaluate(() => navigator.serviceWorker.ready);
@@ -190,6 +193,8 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   });
   check("GPU blends match CPU reference (±2/255)", parity.worst <= 2, `worst ${parity.worst.toFixed(2)} ${parity.where}`);
 
+  const drew = infos.find((t) => t.includes("drawing with")) || "";
+  check(`draws with ${want2d ? "the 2D canvas" : "WebGL2"}`, want2d ? drew.includes("2D") : drew.includes("WebGL2"), drew.replace("[flikflak] ", ""));
   check("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await b.close();
   fs.rmSync(tmp, { recursive: true, force: true });

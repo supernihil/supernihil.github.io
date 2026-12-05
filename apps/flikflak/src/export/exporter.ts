@@ -1,5 +1,6 @@
 // Main-thread side of exporting: mixes the soundtrack (OfflineAudioContext lives only on the main thread),
 // then hands the render to the export worker and reports progress.
+import { only2d } from "../render/preview";
 import { client } from "../lib/rpc";
 import type { ExportHandlers, ExportJob, Format } from "./export.worker";
 import ExportWorker from "./export.worker?worker";
@@ -14,7 +15,11 @@ export interface ExportProgress { stage: "audio" | "matte" | "encode" | "mux"; d
 let c: ReturnType<typeof client<ExportHandlers>> | null = null;
 let onProgress: ((p: ExportProgress & { job: string }) => void) | null = null;
 function w() {
-  return (c ??= client<ExportHandlers>(new ExportWorker(), (e) => { if (e?.event === "progress") onProgress?.(e); }));
+  if (!c) {
+    c = client<ExportHandlers>(new ExportWorker(), (e) => { if (e?.event === "progress") onProgress?.(e); });
+    if (only2d()) c.call("only2d", [true]);
+  }
+  return c;
 }
 
 /** a job id that stays the same for the same film, format and size, so an interrupted render can resume */

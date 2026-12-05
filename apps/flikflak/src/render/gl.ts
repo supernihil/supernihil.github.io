@@ -132,16 +132,31 @@ export function keyChannel(hex: string) {
 }
 
 export type TexSource = TexImageSource | { raw: Uint8Array; w: number; h: number };
+/** a loaded picture or matte: a WebGLTexture here, a canvas in the 2D fallback */
+export type TexHandle = object;
 export interface Prepared {
-  tex?: WebGLTexture; // source picture (premultiplied)
+  tex?: TexHandle; // source picture (premultiplied)
   w?: number;
   h?: number;
-  matte?: WebGLTexture;
+  matte?: TexHandle;
   /** if set, the source is already scaled to output pixels (text and shapes): draw at scale 1 */
   rasterised?: boolean;
 }
 
-export class Compositor {
+/** what the renderer needs from a compositor: WebGL2 (Compositor) or the 2D fallback (Compositor2D) */
+export interface Drawer {
+  readonly kind: "webgl" | "2d";
+  canvas: OffscreenCanvas | HTMLCanvasElement;
+  float: boolean;
+  texture(src: TexSource, reuse?: TexHandle): TexHandle;
+  matteTexture(alpha: Uint8Array, w: number, h: number, reuse?: TexHandle): TexHandle;
+  free(t?: TexHandle): void;
+  draw(nodes: RenderNode[], prep: Prepared[], w: number, h: number, mode?: "preview" | "export" | "alpha"): void;
+  read(): Uint8Array;
+}
+
+export class Compositor implements Drawer {
+  readonly kind = "webgl";
   gl: WebGL2RenderingContext;
   private layer: WebGLProgram;
   private present: WebGLProgram;
@@ -200,9 +215,9 @@ export class Compositor {
   }
 
   /** upload a picture as a premultiplied RGBA texture with mipmaps */
-  texture(src: TexSource, reuse?: WebGLTexture): WebGLTexture {
+  texture(src: TexSource, reuse?: TexHandle): WebGLTexture {
     const gl = this.gl;
-    const t = reuse || gl.createTexture()!;
+    const t = (reuse as WebGLTexture) || gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -217,9 +232,9 @@ export class Compositor {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   }
-  matteTexture(alpha: Uint8Array, w: number, h: number, reuse?: WebGLTexture): WebGLTexture {
+  matteTexture(alpha: Uint8Array, w: number, h: number, reuse?: TexHandle): WebGLTexture {
     const gl = this.gl;
-    const t = reuse || gl.createTexture()!;
+    const t = (reuse as WebGLTexture) || gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, alpha);
@@ -231,7 +246,7 @@ export class Compositor {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   }
-  free(t?: WebGLTexture) { if (t) this.gl.deleteTexture(t); }
+  free(t?: TexHandle) { if (t) this.gl.deleteTexture(t as WebGLTexture); }
 
   private resize(w: number, h: number): void {
     if (w === this.w && h === this.h && this.acc.length) return;
@@ -291,8 +306,8 @@ export class Compositor {
       if (wrap > 0) { gl.bindTexture(gl.TEXTURE_2D, src.tex); gl.generateMipmap(gl.TEXTURE_2D); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.tex);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, p.tex || this.empty);
-      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, p.matte || this.emptyMatte);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, (p.tex as WebGLTexture) || this.empty);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, (p.matte as WebGLTexture) || this.emptyMatte);
       gl.uniform1i(this.u(L, "uKind"), kind);
       if (s.kind === "solid") gl.uniform4fv(this.u(L, "uColA"), pre(hexToRgba(s.color)));
       if (s.kind === "gradient") {

@@ -46,6 +46,11 @@ These are the choices the brief left open, and the places where FlikFlak departs
 - **WebGL2, not WebGPU, for compositing.** WebGL2 works everywhere FlikFlak has to run, including iPad
   Safari. Accumulation is RGBA16F where the device can render to it, RGBA8 otherwise. WebGPU is used for
   the AI model when available.
+- **A 2D-canvas fallback when WebGL2 is broken.** Some laptops (blocklisted or buggy graphics drivers)
+  hand out a WebGL2 context that then draws nothing, which showed as a black stage. WebGL2 now has to draw
+  a known colour correctly on a scratch canvas before the real canvas gets it; otherwise the same layers,
+  blend modes, mattes and despill are drawn with the 2D canvas (no light wrap, and slower). `?render=2d`
+  forces the fallback, and `npm run e2e:2d` runs the whole suite on it.
 - **"Normal" and "over" are the same math.** Both are premultiplied source-over. The UI shows only
   Normal.
 - **Auto-selection order:**

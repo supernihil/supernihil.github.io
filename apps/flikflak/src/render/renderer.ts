@@ -6,7 +6,8 @@ import { client } from "../lib/rpc";
 import { readFile } from "../storage/opfs-core";
 import type { MatteHandlers } from "../matte/matte.worker";
 import MatteWorker from "../matte/matte.worker?worker";
-import { Compositor, type Prepared } from "./gl";
+import { type Drawer, type Prepared, type TexHandle } from "./gl";
+import { makeCompositor } from "./compositor";
 import { loadFonts, rasterShape, rasterText } from "./raster";
 import { VideoSource } from "./video";
 
@@ -23,7 +24,7 @@ class Lru<V> {
   clear() { for (const v of this.m.values()) this.drop(v); this.m.clear(); }
 }
 
-type Tex = { tex: WebGLTexture; w: number; h: number };
+type Tex = { tex: TexHandle; w: number; h: number };
 
 /** a pool of matte workers; ML jobs always go to the first so its model loads once */
 export class MattePool {
@@ -54,14 +55,14 @@ export function decodeMatteFile(buf: ArrayBuffer) {
 }
 
 /** the original of a derived proxy path, for when a proxy is missing */
-function originalOf(path: string): string[] {
+export function originalOf(path: string): string[] {
   const m = path.match(/^projects\/([^/]+)\/cache\/proxy\/([^/]+)\.jpg$/);
   if (!m) return [];
   return [`projects/${m[1]}/frames/${m[2]}.jpg`, `projects/${m[1]}/plates/${m[2]}.jpg`];
 }
 
 export class Renderer {
-  gl: Compositor;
+  gl: Drawer;
   project: Project | null = null;
   private pics: Lru<Tex>;
   private texts: Lru<Tex>;
@@ -74,7 +75,7 @@ export class Renderer {
   onMatte?: (key: string, ms: number) => void;
 
   constructor(canvas: OffscreenCanvas, public pool: MattePool, cacheSize = 48) {
-    this.gl = new Compositor(canvas);
+    this.gl = makeCompositor(canvas);
     const drop = (t: Tex) => this.gl.free(t.tex);
     this.pics = new Lru(cacheSize, drop);
     this.texts = new Lru(64, drop);

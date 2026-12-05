@@ -32,14 +32,14 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin || !url.pathname.startsWith(base)) return;
   const rel = url.pathname.slice(base.length);
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then((r) => r.ok ? r : caches.match("./", { ignoreSearch: true }).then((m) => m || r)).catch(() => caches.match("./", { ignoreSearch: true })));
+    e.respondWith(fetch(req).then((r) => r.ok ? r : caches.match("./", { ignoreSearch: true, ignoreVary: true }).then((m) => m || r)).catch(() => caches.match("./", { ignoreSearch: true, ignoreVary: true })));
     return;
   }
   if (rel.endsWith(".wasm") || rel.startsWith("models/")) {
-    e.respondWith(caches.open(RUNTIME).then((c) => c.match(req, { ignoreSearch: true }).then((m) => m || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    e.respondWith(caches.open(RUNTIME).then((c) => c.match(req, { ignoreSearch: true, ignoreVary: true }).then((m) => m || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((m) => m || fetch(req)));
+  e.respondWith(caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((m) => m || fetch(req)));
 });
 `);
 console.log(`sw.js: ${urls.length} files, cache flikflak-${version}`);

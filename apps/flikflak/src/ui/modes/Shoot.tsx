@@ -7,7 +7,7 @@ import { voiceSupported } from "../../capture/voice";
 import { Camera, cameras } from "../../capture/camera";
 import { keyTrigger, midiTrigger } from "../../capture/triggers";
 import { SoundShutter, type Meter } from "../../audio/sound-shutter";
-import { addFrame, commit, flush, logLatency, setMatte, setPrefs, useStore } from "../../state/store";
+import { addFrame, commit, flush, followCamera, logLatency, setMatte, setPrefs, setShape, useStore } from "../../state/store";
 import { storage, P } from "../../storage/storage";
 import { uid } from "../../lib/id";
 import { ins, set } from "../../model/ops";
@@ -104,6 +104,15 @@ export function useShoot(active: boolean): ShootApi {
   // restart with or without the microphone / other camera when those settings change
   useEffect(() => { if (active && camRef.current) start(); }, [prefs.cameraId, prefs.soundShutter, prefs.cam2Id]);
   useEffect(() => () => { camRef.current?.stop(); cam2.current?.stop(); sound.disconnect(); }, []);
+  // turning the phone turns the camera picture: an "auto" film with no pictures yet turns with it
+  useEffect(() => {
+    if (!camera) return;
+    const v = camera.video;
+    const follow = () => followCamera(camera.size);
+    follow();
+    v.addEventListener("resize", follow);
+    return () => v.removeEventListener("resize", follow);
+  }, [camera]);
 
   function shoot() {
     const c = camRef.current;
@@ -293,6 +302,11 @@ export function ShootSettings({ shoot: s }: { shoot: ShootApi }) {
         <Toggle label={t("shoot.thirds")} icon="grid" value={prefs.guides.thirds} onChange={(v) => setPrefs({ guides: { ...prefs.guides, thirds: v } })} />
         <Toggle label={t("shoot.centre")} icon="plus" value={prefs.guides.centre} onChange={(v) => setPrefs({ guides: { ...prefs.guides, centre: v } })} />
         <Toggle label={t("shoot.safe")} icon="film" value={prefs.guides.safe} onChange={(v) => setPrefs({ guides: { ...prefs.guides, safe: v } })} />
+      </Group>
+      <Group title={t("shape.title")}>
+        <Seg label={t("shape.title")} value={project.shape || "auto"} onChange={(v) => setShape(v, s.camera?.size)}
+          options={[{ value: "auto", label: t("shape.auto") }, { value: "landscape", label: t("shape.landscape") }, { value: "portrait", label: t("shape.portrait") }, { value: "square", label: t("shape.square") }]} />
+        <p className="note">{t(project.shape && project.shape !== "auto" ? "shape.fixedHelp" : project.frames.length ? "shape.autoDone" : "shape.autoHelp")}</p>
       </Group>
       <Group title={t("shoot.frame")}>
         <Seg label={t("shoot.hold")} value={prefs.hold} onChange={(v) => setPrefs({ hold: v })} options={[{ value: 1, label: t("shoot.ones") }, { value: 2, label: t("shoot.twos") }, { value: 3, label: t("shoot.threes") }]} />

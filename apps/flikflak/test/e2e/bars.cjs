@@ -1,16 +1,26 @@
 // Layout check: at phone, tablet and laptop sizes, nothing in a mode's control bar overlaps another control,
 // sticks out of the bar, or is cut off without a fade, and the picture stays inside the stage.
-// Run against a preview: node test/e2e/bars.cjs [url]   (sizes: 360×800, 412×915, 820×1180, 1366×768)
+// Run against a preview: node test/e2e/bars.cjs [url]
+// Sizes: phones upright and sideways, a tablet and a laptop; each with a landscape and a portrait film.
 const { chromium } = require("playwright");
+const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
 const SHOTS = fs.mkdtempSync(path.join(os.tmpdir(), "flikflak-bars-"));
+const TALL = path.join(SHOTS, "tall.y4m");
+execFileSync("ffmpeg", ["-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=1080x1920:rate=10:duration=1", "-pix_fmt", "yuv420p", "-y", TALL]);
 (async () => {
   let total = 0;
-  for (const [W, H] of [[360, 800], [412, 915], [820, 1180], [1366, 768]]) {
-  const b = await chromium.launch({ args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
+  for (const film of ["landscape", "portrait"])
+  for (const [W, H] of [[360, 800], [412, 915], [844, 390], [820, 1180], [1366, 768]]) {
+  const b = await chromium.launch({ args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", ...(film === "portrait" ? [`--use-file-for-fake-video-capture=${TALL}`] : [])] });
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "da-DK", permissions: ["camera", "microphone"] });
   await ctx.addInitScript(() => { class F { start() {} abort() {} stop() {} } window.SpeechRecognition = window.webkitSpeechRecognition = F; });
+  // a portrait film: the fake camera hands over its upright picture as a phone does (see shape.cjs)
+  if (film === "portrait") await ctx.addInitScript(() => {
+    const md = navigator.mediaDevices, gum = md.getUserMedia.bind(md);
+    md.getUserMedia = (c) => { if (c && typeof c.video === "object") { const v = { ...c.video }; delete v.width; delete v.height; c = { ...c, video: v }; } return gum(c); };
+  });
   const p = await ctx.newPage();
   await p.goto(URL);
   await p.click("text=Ny film"); await p.fill(".modal input", "Foo"); await p.keyboard.press("Enter");
@@ -45,10 +55,10 @@ const SHOTS = fs.mkdtempSync(path.join(os.tmpdir(), "flikflak-bars-"));
       return [...new Set(out)];
     });
     bad += issues.length;
-    if (issues.length) console.log(`✗ ${W}×${H} ${mode}`, issues);
-    await p.screenshot({ path: path.join(SHOTS, `${W}-${mode}.png`) });
+    if (issues.length) console.log(`✗ ${film} film, ${W}×${H} ${mode}`, issues);
+    await p.screenshot({ path: path.join(SHOTS, `${film}-${W}x${H}-${mode}.png`) });
   }
-  console.log(`${bad ? "✗" : "✓"} control bars at ${W}×${H}${bad ? `: ${bad} issues` : ""}`);
+  console.log(`${bad ? "✗" : "✓"} ${film} film at ${W}×${H}${bad ? `: ${bad} issues` : ""}`);
   total += bad;
   await b.close();
   }

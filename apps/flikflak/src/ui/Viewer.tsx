@@ -59,7 +59,7 @@ export function Viewer({ camera, pick }: ViewerProps) {
   const opts = (live: boolean): ResolveOpts => {
     const k = Math.min(1, (box.w * dpr) / project.width, 1280 / Math.max(project.width, project.height));
     return {
-      width: Math.max(2, Math.round(project.width * k)), height: Math.max(2, Math.round(project.height * k)), quality: "preview", live,
+      width: Math.max(2, Math.round(project.width * k)), height: Math.max(2, Math.round(project.height * k)), quality: "preview", live, liveSize: live && camera ? camera.size : undefined,
       onion: (live || (mode === "shoot" && !playing)) && prefs.onion > 0 ? { count: prefs.onion, opacity: prefs.onionOpacity, decay: 0.45 } : undefined,
       noMatte: showOriginal,
     };

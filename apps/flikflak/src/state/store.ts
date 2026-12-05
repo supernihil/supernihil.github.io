@@ -3,8 +3,8 @@
 import { create } from "zustand";
 import { batch, del, ins, mov, set, type Op } from "../model/ops";
 import { duration, frameIndexAt, frameStarts } from "../model/resolve";
-import type { Clip, ClipSource, Frame, Project, Track, TrackType } from "../model/types";
-import { IDENTITY } from "../model/types";
+import type { Clip, ClipSource, Frame, Project, Shape, Track, TrackType } from "../model/types";
+import { IDENTITY, SHAPES } from "../model/types";
 import { openProject, type OpenProject } from "../storage/projects";
 import { uid } from "../lib/id";
 
@@ -99,15 +99,40 @@ export function logLatency(ms: number) { patch({ latencies: [...S().latencies.sl
 export function addFrame(f: Frame, sizeFromCamera?: { w: number; h: number }) {
   const p = S().project!;
   const ops: Op[] = [];
-  if (!p.frames.length && sizeFromCamera) {
-    // the film takes the shape of the first picture, at most 1920 on the long side
-    const k = Math.min(1, 1920 / Math.max(sizeFromCamera.w, sizeFromCamera.h));
-    const w = Math.round((sizeFromCamera.w * k) / 2) * 2, h = Math.round((sizeFromCamera.h * k) / 2) * 2;
+  if (!p.frames.length && sizeFromCamera && (!p.shape || p.shape === "auto")) {
+    // an "auto" film takes the shape of the first picture
+    const { w, h } = sizeFor(sizeFromCamera.w, sizeFromCamera.h);
     if (w !== p.width || h !== p.height) ops.push(set(["width"], w), set(["height"], h));
   }
   ops.push(ins(["frames"], p.frames.length, f));
   commit(ops.length === 1 ? ops[0] : batch(...ops), "shoot");
   setT(frameStarts(S().project!.frames)[S().project!.frames.length - 1]);
+}
+
+/** the film's size for a camera picture of w×h: the same shape, at most 1920 on the long side */
+export function sizeFor(w: number, h: number) {
+  const k = Math.min(1, 1920 / Math.max(w, h));
+  return { w: Math.round((w * k) / 2) * 2, h: Math.round((h * k) / 2) * 2 };
+}
+
+/** choose the film's shape. Pictures of another shape are cropped to fill it; the originals stay whole */
+export function setShape(shape: Shape, camera?: { w: number; h: number }) {
+  const p = S().project!;
+  let size: { w: number; h: number } | null = null;
+  if (shape !== "auto") { const [w, h] = SHAPES[shape]; size = { w, h }; }
+  else if (!p.frames.length && camera?.w) size = sizeFor(camera.w, camera.h);
+  const ops: Op[] = [set(["shape"], shape)];
+  if (size && (size.w !== p.width || size.h !== p.height)) ops.push(set(["width"], size.w), set(["height"], size.h));
+  commit(ops.length === 1 ? ops[0] : batch(...ops), "shape");
+}
+
+/** before the first picture an "auto" film follows the camera, so turning the phone turns the film */
+export function followCamera(camera: { w: number; h: number }) {
+  const p = S().project;
+  if (!p || p.frames.length || (p.shape && p.shape !== "auto") || !camera.w) return;
+  const { w, h } = sizeFor(camera.w, camera.h);
+  if (w === p.width && h === p.height) return;
+  commitMerged(batch(set(["width"], w), set(["height"], h)), "shape", "follow-camera");
 }
 
 export const currentFrameIndex = () => { const p = S().project; return p ? frameIndexAt(p.frames, S().t) : -1; };

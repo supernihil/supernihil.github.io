@@ -121,6 +121,10 @@ export interface MatteSettings {
   params: MatteParams;
 }
 
+/** the film's shape. "auto" follows the camera until the first picture, then stays */
+export type Shape = "auto" | "landscape" | "portrait" | "square";
+export const SHAPES: Record<Exclude<Shape, "auto">, [number, number]> = { landscape: [1920, 1080], portrait: [1080, 1920], square: [1440, 1440] };
+
 export interface Project {
   v: 1;
   id: Id;
@@ -128,6 +132,7 @@ export interface Project {
   fps: number;
   width: number;
   height: number;
+  shape?: Shape; // missing = "auto"
   created: number;
   frames: Frame[];
   plates: Plate[];

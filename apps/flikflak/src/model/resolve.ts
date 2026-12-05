@@ -13,6 +13,8 @@ export interface ResolveOpts {
   onion?: { count: number; opacity: number; decay: number };
   /** skip the matte (the "show original" toggle) */
   noMatte?: boolean;
+  /** size of the live camera picture (it can differ from the film's shape: a phone turned on its side) */
+  liveSize?: { w: number; h: number };
 }
 
 export type NodeSource =
@@ -162,6 +164,8 @@ export function resolveFrame(p: Project, t: number, opts: ResolveOpts): RenderNo
   const fi = frameIndexAt(p.frames, t);
   const asset = (id: string) => p.assets.find((a) => a.id === id);
   const fitScale = (w: number, h: number) => Math.min(opts.width / w, opts.height / h);
+  // camera pictures fill the film's shape: a picture of another shape is cropped (the original stays whole)
+  const fillScale = (w: number, h: number) => Math.max(opts.width / w, opts.height / h);
   const place = (c: Clip, track: Track, source: NodeSource, natural: number, key: string, matte: MatteRef | null = null): RenderNode => ({
     key, source,
     cx: opts.width / 2 + c.transform.x * k,
@@ -182,15 +186,15 @@ export function resolveFrame(p: Project, t: number, opts: ResolveOpts): RenderNo
       if (c.src.kind === "frames") {
         // live view: the camera picture stands in for the frame being shot (one past the end)
         if (opts.live) {
-          const w = p.width, h = p.height;
+          const w = opts.liveSize?.w || p.width, h = opts.liveSize?.h || p.height;
           const matte = track.keyed ? matteFor(p, "live", "live", opts) : null;
-          nodes.push(place(c, track, { kind: "live", w, h }, fitScale(w, h), "live", matte));
+          nodes.push(place(c, track, { kind: "live", w, h }, fillScale(w, h), "live", matte));
           continue;
         }
         if (fi < 0) continue;
         const f = p.frames[fi];
         const matte = track.keyed ? matteFor(p, f.id, pic(f.file), opts) : null;
-        nodes.push(place(c, track, { kind: "image", file: pic(f.file), w: f.w, h: f.h }, fitScale(f.w, f.h), `f:${f.id}:${opts.quality}`, matte));
+        nodes.push(place(c, track, { kind: "image", file: pic(f.file), w: f.w, h: f.h }, fillScale(f.w, f.h), `f:${f.id}:${opts.quality}`, matte));
         continue;
       }
       if (!clipActive(c, t)) continue;
@@ -203,21 +207,23 @@ export function resolveFrame(p: Project, t: number, opts: ResolveOpts): RenderNo
         case "plate": {
           const file = platePath(p, opts.quality);
           const pl = p.plates[p.plates.length - 1];
-          if (file && pl) nodes.push(place(c, track, { kind: "image", file, w: pl.w, h: pl.h }, fitScale(pl.w, pl.h), `plate:${file}`));
+          if (file && pl) nodes.push(place(c, track, { kind: "image", file, w: pl.w, h: pl.h }, fillScale(pl.w, pl.h), `plate:${file}`));
           break;
         }
         case "cam2": {
           const f = opts.live ? p.frames[p.frames.length - 1] : p.frames[fi];
-          if (f?.bg) nodes.push(place(c, track, { kind: "image", file: pic(f.bg), w: f.w, h: f.h }, fitScale(f.w, f.h), `cam2:${f.id}:${opts.quality}`));
+          if (f?.bg) nodes.push(place(c, track, { kind: "image", file: pic(f.bg), w: f.w, h: f.h }, fillScale(f.w, f.h), `cam2:${f.id}:${opts.quality}`));
           break;
         }
         case "asset": {
           const a = asset(s.id);
           if (!a || !a.w || !a.h) break;
-          if (a.kind === "image") nodes.push(place(c, track, { kind: "image", file: a.file, w: a.w, h: a.h }, fitScale(a.w, a.h), `img:${c.id}`));
+          // a backdrop fills the film; a picture or video laid on top fits inside it
+          const sc = track.type === "background" ? fillScale(a.w, a.h) : fitScale(a.w, a.h);
+          if (a.kind === "image") nodes.push(place(c, track, { kind: "image", file: a.file, w: a.w, h: a.h }, sc, `img:${c.id}`));
           else if (a.kind === "video") {
             const time = sourceTime(c, t, p.fps, a.duration);
-            nodes.push(place(c, track, { kind: "video", file: a.file, w: a.w, h: a.h, time }, fitScale(a.w, a.h), `vid:${c.id}`));
+            nodes.push(place(c, track, { kind: "video", file: a.file, w: a.w, h: a.h, time }, sc, `vid:${c.id}`));
           }
           break;
         }
@@ -243,7 +249,7 @@ export function resolveFrame(p: Project, t: number, opts: ResolveOpts): RenderNo
       if (!f || !clip || !cam) continue;
       const a = alphas[n - 1];
       const file = proxyOf(p.id, f.file); // ghosts are always drawn from proxies
-      nodes.push({ ...place(clip, cam, { kind: "image", file, w: f.w, h: f.h }, fitScale(f.w, f.h), `f:${f.id}:preview`), opacity: clamp01(a), blend: "normal", matte: null, lightWrap: 0, onion: true });
+      nodes.push({ ...place(clip, cam, { kind: "image", file, w: f.w, h: f.h }, fillScale(f.w, f.h), `f:${f.id}:preview`), opacity: clamp01(a), blend: "normal", matte: null, lightWrap: 0, onion: true });
     }
   }
   return nodes;

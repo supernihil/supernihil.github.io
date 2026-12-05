@@ -43,8 +43,8 @@ describe("resolveFrame", () => {
     expect((b[1].source as any).file).toBe("projects/p/frames/f1.jpg");
     expect(a[1].matte?.source).toBe("chroma");
     expect(a[1].matte?.key).not.toBe(b[1].matte?.key);
-    // the image fills the canvas at scale 1 in both
-    expect((a[1].source as any).w * a[1].scale).toBeCloseTo(Math.min(854 / 1920, 480 / 1080) * 1920);
+    // the image fills the canvas in both (cropped, never letterboxed)
+    expect((a[1].source as any).w * a[1].scale).toBeCloseTo(Math.max(854 / 1920, 480 / 1080) * 1920);
     expect((b[1].source as any).w * b[1].scale).toBeCloseTo(1920);
   });
   it("is deterministic", () => {
@@ -109,5 +109,22 @@ describe("onion skin", () => {
     }
     expect(onionAlphas(1, 0.45, 0.45)[0]).toBeCloseTo(0.45, 6);
     expect(onionAlphas(0, 0.45, 0.45)).toEqual([]);
+  });
+
+  it("camera pictures fill the film's shape whatever their own shape", () => {
+    const p = proj();
+    // a portrait film with a landscape picture (phone turned on its side) and the other way round
+    for (const [pw, ph, fw, fh] of [[1080, 1920, 1920, 1080], [1920, 1080, 1080, 1920], [1080, 1080, 1920, 1080]]) {
+      const q = { ...p, width: pw, height: ph, frames: p.frames.map((f) => ({ ...f, w: fw, h: fh })) };
+      const opts = { width: pw / 2, height: ph / 2, quality: "export" as const };
+      const n = resolveFrame(q, 0, opts).find((x) => x.key.startsWith("f:"))!;
+      const w = fw * n.scale, h = fh * n.scale;
+      expect(w).toBeGreaterThanOrEqual(opts.width - 0.01);
+      expect(h).toBeGreaterThanOrEqual(opts.height - 0.01);
+      expect(Math.min(w - opts.width, h - opts.height)).toBeCloseTo(0); // one side fits exactly, the other is cropped
+      // the live view does the same with the camera's real size
+      const live = resolveFrame(q, 0, { ...opts, live: true, liveSize: { w: fw, h: fh } }).find((x) => x.key === "live")!;
+      expect(fw * live.scale).toBeCloseTo(w);
+    }
   });
 });

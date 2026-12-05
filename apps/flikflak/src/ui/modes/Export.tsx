@@ -38,7 +38,7 @@ export function ExportPanel() {
   }, [format, height]);
 
   const ok = (f: Format) => (f === "mp4" ? caps?.mp4 : f === "webm" ? caps?.webm : true);
-  const sizes = [1080, 720, 480].filter((h) => h <= Math.max(480, p.height));
+  const sizes = [1080, 720, 480].filter((h) => h <= Math.max(480, Math.min(p.width, p.height))); // by the short side
 
   async function go() {
     setBusy(true);

@@ -42,6 +42,11 @@ let pool: MattePool | null = null;
 const b64 = (u: Uint8Array) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
+/** output size for a film whose short side is `short` pixels (1080p portrait is 1080×1920) */
+function sized(p: Project, short: number) {
+  const k = short / Math.min(p.width, p.height);
+  return { w: even(p.width * k), h: even(p.height * k) };
+}
 const dir = (j: ExportJob) => `projects/${j.project.id}/export/${j.id}`;
 
 /** a writer for one OPFS file at arbitrary positions (muxers seek back to patch headers) */
@@ -86,7 +91,7 @@ async function chooseVideo(j: ExportJob, w: number, h: number, fps: number) {
   const bitrate = Math.round(w * h * fps * 0.12);
   const tries: { codec: string; mux: string }[] =
     j.format === "webm" ? [{ codec: "vp09.00.40.08", mux: "V_VP9" }, { codec: "vp8", mux: "V_VP8" }]
-    : [...(j.hevc ? [{ codec: "hvc1.1.6.L123.B0", mux: "hevc" }] : []), { codec: "avc1.640028", mux: "avc" }, { codec: "avc1.4d0028", mux: "avc" }, { codec: "avc1.42e028", mux: "avc" }];
+    : [...(j.hevc ? [{ codec: "hvc1.1.6.L123.B0", mux: "hevc" }] : []), { codec: "avc1.640028", mux: "avc" }, { codec: "avc1.64002a", mux: "avc" }, { codec: "avc1.640032", mux: "avc" }, { codec: "avc1.4d0028", mux: "avc" }, { codec: "avc1.42e028", mux: "avc" }];
   for (const t of tries) {
     for (const hardwareAcceleration of ["prefer-hardware", "no-preference"] as const) {
       const config: VideoEncoderConfig = { codec: t.codec, width: w, height: h, bitrate, framerate: fps, hardwareAcceleration, latencyMode: "quality", ...(t.mux === "avc" ? { avc: { format: "avc" } } : {}) } as any;
@@ -98,7 +103,7 @@ async function chooseVideo(j: ExportJob, w: number, h: number, fps: number) {
 
 async function video(j: ExportJob) {
   const p = j.project, fps = p.fps;
-  const h = even(j.height), w = even((h * p.width) / p.height);
+  const { w, h } = sized(p, j.height);
   const total = duration(p);
   const opts: ResolveOpts = { width: w, height: h, quality: "export" };
   const r = makeRenderer(w, h);
@@ -231,7 +236,7 @@ async function muxVideo(j: ExportJob, cp: Checkpoint, mux: string, binPath: stri
 
 async function gif(j: ExportJob) {
   const p = j.project;
-  const h = even(Math.min(j.height, 480)), w = even((h * p.width) / p.height);
+  const { w, h } = sized(p, Math.min(j.height, 480));
   const total = duration(p);
   const opts: ResolveOpts = { width: w, height: h, quality: "export" };
   const r = makeRenderer(w, h);
@@ -270,7 +275,7 @@ async function zipTo(out: string, fill: (add: (name: string, data: Uint8Array) =
 
 async function png(j: ExportJob) {
   const p = j.project;
-  const h = even(j.height), w = even((h * p.width) / p.height);
+  const { w, h } = sized(p, j.height);
   const total = duration(p);
   const opts: ResolveOpts = { width: w, height: h, quality: "export" };
   const r = makeRenderer(w, h);
@@ -297,13 +302,15 @@ async function png(j: ExportJob) {
 async function pdf(j: ExportJob) {
   const p = j.project;
   const total = duration(p);
-  const cellW = 340, cellH = Math.round((cellW * p.height) / p.width); // points
+  // cells: 340 pt wide for a landscape film, 330 pt tall for a portrait one (points)
+  const land = p.width >= p.height;
+  const cellW = land ? 340 : Math.round((330 * p.width) / p.height), cellH = land ? Math.round((cellW * p.height) / p.width) : 330;
   const strip = 70; // glue/hold strip, points
   const pageW = 595.28, pageH = 841.89, margin = 28;
   const cols = Math.max(1, Math.floor((pageW - 2 * margin) / (cellW + strip)));
   const rows = Math.max(1, Math.floor((pageH - 2 * margin) / (cellH + 8)));
-  const ph = 540, pw = Math.round((ph * p.width) / p.height);
-  const opts: ResolveOpts = { width: even(pw), height: even(ph), quality: "export" };
+  const cell = sized(p, 540);
+  const opts: ResolveOpts = { width: cell.w, height: cell.h, quality: "export" };
   const r = makeRenderer(opts.width, opts.height);
   r.setProject(p);
   try {

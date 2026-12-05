@@ -157,7 +157,7 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 
 /* ---------- studio ---------- */
 .studio { height: 100%; display: grid; grid-template-rows: auto minmax(160px, 1fr) minmax(0, auto) auto auto; grid-template-areas: "bar" "stage" "controls" "timeline" "modes"; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
-.controls { grid-area: controls; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--panel); }
+.controls { container: controls / inline-size; grid-area: controls; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--panel); }
 .controls > .mode-bar { flex-shrink: 0; }
 .controls > .drawer, .controls > .export { flex: 0 1 auto; min-height: 0; }
 .studio.loading { display: grid; place-items: center; }
@@ -218,8 +218,9 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .film-row .counter { font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; min-width: 5ch; }
 .film-row { flex: 0 0 auto; }
 .frame-tools { flex: 1 1 auto; flex-wrap: nowrap; }
-/* phones: the frame tools get a row of their own under play and ••• */
-@media (max-width: 560px) {
+/* a narrow control area (phone upright, or the side column of a phone on its side): the frame tools get
+   a row of their own under play and ••• */
+@container controls (max-width: 560px) {
   .mode-bar:has(> .frame-tools) { flex-wrap: wrap; row-gap: 4px; }
   .mode-bar > .frame-tools { order: 3; flex-basis: 100%; justify-content: space-between; }
 }

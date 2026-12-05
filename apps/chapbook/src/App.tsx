@@ -7,7 +7,7 @@ import { ExportModal } from "./Export";
 import { buildChapbook, canSaveInPlace, saveToFile } from "./fileio";
 import { currentLanguage, LANGUAGES, setLanguage, useT } from "./i18n";
 import { closeAll, memState, refreshQuota, releaseVisible, setOpenBookBytes, useMemory } from "./memory";
-import { dismissIOSHint, promptInstall, shouldShowIOSHint, useCanInstall } from "./pwa";
+import { dismissIOSHint, promptInstall, reloadIfUpdated, shouldShowIOSHint, useCanInstall } from "./pwa";
 import { Reader } from "./Reader";
 import { Shelf } from "./shelf/Shelf";
 import type { BookDoc } from "./types";
@@ -40,6 +40,15 @@ export function App() {
   }, []);
 
   useEffect(() => { refreshQuota(); }, [view.kind]);
+
+  // a newer Chapbook arrived while this tab was open: switch to it the moment we are on the shelf
+  useEffect(() => {
+    if (view.kind !== "shelf") return;
+    reloadIfUpdated();
+    const f = () => reloadIfUpdated();
+    const id = setInterval(f, 3000);
+    return () => clearInterval(id);
+  }, [view.kind]);
 
   // release decoded media when the app is hidden; it comes back on its own when shown again
   useEffect(() => {

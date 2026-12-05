@@ -23,9 +23,13 @@ interface Props {
   multi: boolean;
 }
 
+// where a drag began, in screen pixels, with the page scale at that moment. Movement is measured on the
+// screen, so the page shifting or rescaling under a still finger (the style sheet opening, the typing
+// zoom) is never mistaken for a drag.
+type Grab = { x: number; y: number; s: number };
 type Op =
-  | { kind: "drag"; start: { x: number; y: number }; orig: Map<string, Block>; moved: boolean; pid: number; tapToEdit?: { id: string; x: number; y: number } }
-  | { kind: "resize"; handle: "se" | "e" | "s"; id: string; orig: Block; start: { x: number; y: number } }
+  | { kind: "drag"; start: Grab; orig: Map<string, Block>; moved: boolean; pid: number; tapToEdit?: { id: string; x: number; y: number } }
+  | { kind: "resize"; handle: "se" | "e" | "s"; id: string; orig: Block; start: Grab }
   | { kind: "rotate"; id: string; orig: Block; center: { x: number; y: number } }
   | { kind: "tail"; id: string; orig: Block }
   | { kind: "pinch"; orig: Map<string, Block>; d0: number; a0: number; c0: { x: number; y: number } }
@@ -65,6 +69,14 @@ export function Canvas(p: Props) {
     return () => ro.disconnect();
   }, [W, H]);
   useEffect(() => { setZoom(1); setPan({ x: 0, y: 0 }); penSession.current = null; }, [page.id]);
+  // rescue: anything that ended up completely off the page (older versions let it be dragged away)
+  // is brought back to the nearest edge when the page opens
+  useEffect(() => {
+    const lost = blocks.filter((b) => b.x >= W || b.y >= H || b.x + b.w <= 0 || b.y + b.h <= 0);
+    if (lost.length) store.setBlocks(lost.map((b) => b.id), (b) => ({
+      x: Math.min(Math.max(b.x, 0), Math.max(0, W - b.w)), y: Math.min(Math.max(b.y, 0), Math.max(0, H - b.h)),
+    }));
+  }, [page.id]);
 
   // Typing: on-screen keyboards cover the bottom of the screen. Zoom in until the text is big enough to read
   // and move the page so the caret stays inside what is still visible; put the view back afterwards.
@@ -176,9 +188,9 @@ export function Canvas(p: Props) {
       else if (h === "tail") op.current = { kind: "tail", id, orig: b };
       else if (h === "move") {
         const movable = expandGroups(blocks, [id]).map(byId).filter((x): x is Block => !!x && !x.styleJson.locked);
-        op.current = { kind: "drag", start: pt, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId };
+        op.current = { kind: "drag", start: { x: e.clientX, y: e.clientY, s: scale }, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId };
       }
-      else op.current = { kind: "resize", handle: h as "se" | "e" | "s", id, orig: b, start: pt };
+      else op.current = { kind: "resize", handle: h as "se" | "e" | "s", id, orig: b, start: { x: e.clientX, y: e.clientY, s: scale } };
       return;
     }
     const edge = target.closest<HTMLElement>("[data-edge]");
@@ -206,7 +218,7 @@ export function Canvas(p: Props) {
       p.setPanel(null);
       if (p.editing && p.editing !== id) p.setEditing(null);
       const movable = blocks.filter((x) => sel.includes(x.id) && !x.styleJson.locked);
-      op.current = { kind: "drag", start: pt, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId, tapToEdit };
+      op.current = { kind: "drag", start: { x: e.clientX, y: e.clientY, s: scale }, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId, tapToEdit };
       clearTimeout(longPress.current!);
       longPress.current = window.setTimeout(() => {
         // long press = add to selection (multi-select without the toggle)
@@ -265,19 +277,26 @@ export function Canvas(p: Props) {
     if (!o) return;
     if (o.kind === "drag") {
       if (e.pointerId !== o.pid) return;
-      const dx = pt.x - o.start.x, dy = pt.y - o.start.y;
-      if (!o.moved && Math.hypot(dx, dy) * scale < 4) return;
+      const dx = (e.clientX - o.start.x) / o.start.s, dy = (e.clientY - o.start.y) / o.start.s;
+      // fingers wobble: a touch has to travel a little further than a mouse before it counts as a drag
+      if (!o.moved && Math.hypot(e.clientX - o.start.x, e.clientY - o.start.y) < (e.pointerType === "touch" ? 10 : 4)) return;
       o.moved = true;
       clearTimeout(longPress.current!);
       const orig = [...o.orig.values()];
       if (!orig.length) return;
       const s = snapMove(orig, dx, dy);
       setGuides({ x: s.gx, y: s.gy });
-      store.setBlocks([...o.orig.keys()], (b) => ({ x: o.orig.get(b.id)!.x + s.dx, y: o.orig.get(b.id)!.y + s.dy }), "drag");
+      // things stay on the page: dragged to an edge they stop there (something bigger than the page
+      // can slide around but never uncover the page completely)
+      const x0 = Math.min(...orig.map((b) => b.x)), y0 = Math.min(...orig.map((b) => b.y));
+      const x1 = Math.max(...orig.map((b) => b.x + b.w)), y1 = Math.max(...orig.map((b) => b.y + b.h));
+      const fit = (d: number, lo: number, hi: number, size: number) => { const a = -lo, z = size - hi; return Math.min(Math.max(d, Math.min(a, z)), Math.max(a, z)); };
+      const mx = fit(s.dx, x0, x1, W), my = fit(s.dy, y0, y1, H);
+      store.setBlocks([...o.orig.keys()], (b) => ({ x: o.orig.get(b.id)!.x + mx, y: o.orig.get(b.id)!.y + my }), "drag");
       if (page.layout === "comic") setDropPanel(panelAt(page.panelGrid || [], W, H, page.gutter, pt.x, pt.y)?.id ?? null);
     } else if (o.kind === "resize") {
       const b = o.orig, a = (b.rotation * Math.PI) / 180;
-      const dx = pt.x - o.start.x, dy = pt.y - o.start.y;
+      const dx = (e.clientX - o.start.x) / o.start.s, dy = (e.clientY - o.start.y) / o.start.s;
       const lx = dx * Math.cos(a) + dy * Math.sin(a), ly = -dx * Math.sin(a) + dy * Math.cos(a);
       let w = o.handle === "s" ? b.w : Math.max(20, b.w + lx), h = o.handle === "e" ? b.h : Math.max(20, b.h + ly);
       if (o.handle === "se" && (b.type === "image" || b.type === "audio" || b.type === "pen")) { const k = Math.max(w / b.w, h / b.h); w = b.w * k; h = b.h * k; }

@@ -6,10 +6,19 @@ let deferred: any = null;
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 
+// a new version took over while this tab was open: the code running here is the old one
+export let updateReady = false;
 export function registerSW() {
   if (!("serviceWorker" in navigator) || location.hostname === "localhost" && !location.search.includes("sw")) return;
-  navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) updateReady = true; });
+  navigator.serviceWorker.register("./sw.js", { scope: "./" }).then((reg) => {
+    // tabs stay open for days on tablets: look for a new version whenever the app comes back
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+  }).catch(() => {});
 }
+// switch to the new version, but only when nothing is open (the shelf), so no work is interrupted
+export function reloadIfUpdated() { if (updateReady) location.reload(); }
 
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; emit(); });
 addEventListener("appinstalled", () => { deferred = null; emit(); });

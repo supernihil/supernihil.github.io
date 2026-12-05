@@ -39,10 +39,10 @@ const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
       // an idea card starts a film with its name filled in
       await p.click(".idea-clay");
       const name = await p.inputValue(".modal input");
-      ok(name === "Ler-monstre", `${tag}: an idea card fills in the name`, name);
+      ok(name === "Lerfigurer", `${tag}: an idea card fills in the name`, name);
       await p.keyboard.press("Enter");
       await p.waitForSelector(".studio-title");
-      ok((await p.textContent(".studio-title")) === "Ler-monstre", `${tag}: and makes the film`);
+      ok((await p.textContent(".studio-title")) === "Lerfigurer", `${tag}: and makes the film`);
       await p.click('[aria-label="Tilbage"]');
       await p.waitForSelector(".films-sec");
       const back = await p.evaluate(() => ({ cta: document.querySelector(".cta").textContent, films: document.querySelectorAll(".film-card").length, filmsTop: document.querySelector(".films-sec").getBoundingClientRect().top }));

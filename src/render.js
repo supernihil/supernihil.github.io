@@ -336,6 +336,8 @@ export function renderNewsletter(q, latest) {
 
 // ---- tools ---------------------------------------------------------------------
 // A tool is a work with `tool: <id>` in its front matter; its page lives at /tools/<id>.
+// Tools that are whole separate apps (own layout, PWA), served by the worker from R2.
+const APP_TOOLS = new Set(["chapbook"]);
 const TOOL_UI = {
   tape: `<div class="tool-card">
   <div class="tp-drop" id="tp-drop" role="button" tabindex="0" aria-label="Choose audio files">
@@ -426,10 +428,10 @@ const TOOL_UI = {
 };
 
 export function renderTools(c) {
-  const tools = c.works.filter((w) => w.tool && TOOL_UI[w.tool]);
+  const tools = c.works.filter((w) => w.tool && (TOOL_UI[w.tool] || APP_TOOLS.has(w.tool)));
   const cards = tools.map((w) => `
   <div class="work-item tool-item" style="--tilt:${tilt(w.slug)}deg">
-    <a href="/tools/${enc(w.tool)}">
+    <a href="/tools/${enc(w.tool)}${APP_TOOLS.has(w.tool) ? "/" : ""}">
       ${stillImg(w, { cls: "grid-thumb", alt: w.title })}
       <div class="work-info">
         <span class="work-title">${esc(w.title)}</span>

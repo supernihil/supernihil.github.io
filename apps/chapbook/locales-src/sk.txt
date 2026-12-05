@@ -1,0 +1,281 @@
+Chapbook vznikol v spolupráci s Andrea the WhaleBear
+Ulož svoju knihu ako súbor .chapbook, aby bola v bezpečí alebo aby si ju preniesol na iné zariadenie.
+Vytváraj vlastné knihy zo slov, kresieb, fotiek, zvukov a komiksov.
+Po prvom otvorení funguje bez internetu.
+Všetko zostáva v tomto zariadení. Nikto iný tvoje knihy nevidí.
+O Chapbooku
+Dole
+Na stred
+Doľava
+Do stredu
+Doprava
+Hore
+Široká
+Vysoká
+Štvorec
+Zvuk pridaný!
+Koniec
+Zvuk sa nepodarilo pridať.
+Žiadny mikrofón. Skontroluj, či ho Chapbook smie používať.
+Nahrať
+Ukladám zvuk…
+Zvuk je menší: {delta}
+Začiatok
+Stop
+Ťukni a počúvaj
+Orezať zvuk
+Vybrať zvukový súbor
+Smer
+Farba
+Vyplniť stranu
+Ukázať celú fotku
+Od
+Dúhový prechod
+Vzor
+Farba vzoru
+Fotka
+Jedna farba
+Pozadie
+Do
+Zvuk
+Obrázok
+Kresba
+Tvar
+Šípka
+Kruh
+Čiara
+Rámik
+Bublina
+Bum!
+Myšlienková bublina
+Text
+O tejto knihe
+Späť do knižnice
+Uložiť / zdieľať
+Čítať
+Veľkosť: {size}
+Moja kniha
+Žiadny
+Vlnitý
+Hrubý
+Tenký
+Zrušiť
+Orezané
+Zavrieť
+Vybrať ľubovoľnú farbu
+Bez farby
+Rámik
+Farba rámika
+{n} políčok
+Medzera medzi políčkami
+Komiksové políčka
+Orezať dole
+Orezať vľavo
+Orezať vpravo
+Orezať hore
+Hotovo
+Stiahnuť súbor .chapbook
+Súbor je v tvojich stiahnutých súboroch.
+Uloženie sa nepodarilo. Skús to znova.
+Súbor .chapbook uchová všetko: strany, fotky aj zvuky. Neskôr ho môžeš znova otvoriť.
+Súbor knihy
+Na iPade a iPhone sa súbor uloží do Stiahnutých v aplikácii Súbory.
+Uložiť znova
+Uložiť ako nový súbor
+Uložiť súbor
+Uložené!
+Uložiť a zdieľať
+Opíš obrázok
+Pomôže to ľuďom, ktorí obrázok nevidia.
+Čo je na obrázku?
+Povedz nám o svojom obrázku
+Rámik
+Farba rámika
+Orezať okraje
+Obrázok sa nepodarilo pridať.
+Obrázok je menší: {delta}
+Pripravujem obrázok…
+Vymeniť obrázok
+Obrázok je príliš veľký (viac ako 25 MB).
+Tento súbor knihy je poškodený.
+Kniha je v tvojej knižnici!
+Tento súbor nie je kniha Chapbook.
+Kniha bola vytvorená v novšom Chapbooku. Najprv aktualizuj aplikáciu.
+Toto nie je súbor .chapbook.
+Nainštalovať
+Tip: ťukni na Zdieľať a potom „Pridať na plochu“ a budeš mať Chapbook ako aplikáciu.
+Komiks
+Políčka, bubliny a BUM!
+Denník
+Píš o svojich dňoch
+Bádateľský zošit
+Pokusy, poznámky a fotky
+Obrázková kniha
+Veľké obrázky a krátky text
+Neskôr
+Toto otvorí webovú stránku mimo Chapbooku.
+Otvoriť odkaz
+Otvoriť odkaz?
+Kniha je stále uložená v tomto zariadení. Zavrieť ju teraz?
+Zavrieť bez uloženia súboru
+Áno, zavrieť
+Kniha uložená a zatvorená. Uf!
+Tvoja otvorená kniha zaberá asi {used} z {budget}. Keď je priveľa plno, aplikácia sa môže spomaliť.
+Uložiť súbor a zavrieť
+Nebolo dosť miesta. Niečo zavri a skús to znova.
+Plno!
+Kniha je teraz veľmi veľká. Ulož ju ako súbor a zavri, aby sa nič nestratilo.
+Pamäť je takmer plná
+Pamäť: {used} z {budget}
+Takmer plno
+Tvoja kniha rastie. Čoskoro ju ulož ako súbor.
+Teraz nie
+OK
+Pamäť je príliš plná na PDF. Najprv knihu ulož a zavri.
+Skúšam znova s menšou pamäťou…
+Toto zariadenie používa {usage} z {quota} pre aplikácie.
+Pamäť
+Akýkoľvek hlas
+Hlasy závisia od zariadenia. Niektoré jazyky môžu znieť smiešne.
+Na tejto strane zatiaľ nie sú slová na čítanie.
+Napíš, čo má strana povedať, keď sa číta nahlas.
+Jazyk
+Vypočuť
+Pre tento jazyk nie sú hlasy.
+Čítať nahlas
+Text na čítanie
+Čítať nahlas
+Toto zariadenie nevie čítať nahlas.
+Hlas
+Tvoje meno
+Kto napísal knihu
+Vytvoriť knihu!
+Nová kniha
+Aká kniha?
+Strany
+Políčok na stranu
+Kniha zostane v tomto zariadení. Nikto iný ju nevidí.
+Tvar strany
+Názov
+Ako sa volá tvoja kniha?
+OK
+Pridať stranu
+Strana
+Obálka
+Vymazať stranu
+Všetko na tejto strane zmizne.
+Vymazať túto stranu?
+Kopírovať stranu
+Typ strany
+Urobiť komiksovú stranu
+Urobiť voľnú stranu
+Políčka zmiznú, ale tvoje veci na strane zostanú.
+Áno, odstrániť políčka
+Strana {n}
+Strany
+Posledné políčko sa nedá vymazať.
+Vymazať políčko
+Posunúť skôr
+Ťahaj ružové bodky a políčka sa zväčšia alebo zmenšia.
+Posunúť neskôr
+Rozdeliť naprieč
+Rozdeliť pozdĺžne
+Políčko {n}
+Kocky
+Bodky
+Mriežka
+Linky
+Pruhy
+PDF je hotové ({size})
+Asi {size}
+PDF sa nepodarilo. Skús „Menší súbor“.
+Menší súbor
+Urobiť PDF
+Robím tvoje PDF…
+Najlepšia kvalita
+Strana {n} z {m}
+PDF sa dá vytlačiť alebo poslať. Nedá sa upravovať.
+PDF na tlač
+Kniha je veľmi veľká. Je vybraný „Menší súbor“.
+Kreslím
+Guma
+Gumujem
+Kresli prstom alebo perom.
+Pero
+Hrúbka
+Odfotiť
+Fotky sa zmenšujú, aby kniha nebola priveľká.
+Vybrať fotku
+Farba
+Okrúhle rohy
+Výplň
+Čiara
+Odkaz
+Priehľadnosť
+Hrúbka
+Späť
+Ďalšia strana
+{n} / {m}
+Predchádzajúca strana
+Znova
+Uložiť
+Neuložené!
+Uložené
+Ukladám…
+Usporiadať
+Vymazať
+Kopírovať
+Zlepiť dokopy
+Zamknúť
+{n} vecí
+Rozlepiť
+Odomknúť
+Nastavenia
+Ľahko čitateľné písmená
+Jazyk
+Čítanie
+Farby
+veľká
+Vymazať
+„{title}“ bude vymazaná navždy. Ak si ju chceš nechať, najprv ulož súbor.
+Vymazať knihu?
+Áno, vymazať
+Upraviť
+Ťukni na „Nová kniha“ a urob prvú!
+Tvoja knižnica je prázdna
+Otvoriť súbor knihy
+Vytváraj knihy zo slov, kresieb, fotiek, zvukov a komiksov.
+Nová kniha
+Otvoriť {title}
+Otvorené {date}
+Zoradiť
+Najnovšie
+Najväčšie
+Moja knižnica
+Tučné
+Farba textu
+Písať
+Písmo
+Zvýrazniť
+Šikmé
+Obrys
+BUM!
+Veľkosť
+Automaticky
+Tmavý
+Svetlý
+Bubliny
+Kresliť
+Vybrať viac
+Strana
+Fotka
+Zvukový efekt
+Tvary
+Zvuk
+Text
+Nástroje
+Späť
+Úplne dozadu
+O jedno dozadu
+Úplne dopredu
+O jedno dopredu

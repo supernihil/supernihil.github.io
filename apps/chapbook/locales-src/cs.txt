@@ -1,0 +1,281 @@
+Chapbook vznikl ve spolupráci s Andrea the WhaleBear
+Ulož svou knihu jako soubor .chapbook, aby byla v bezpečí nebo abys ji přenesl na jiné zařízení.
+Vytvářej vlastní knihy ze slov, kreseb, fotek, zvuků a komiksů.
+Po prvním otevření funguje bez internetu.
+Všechno zůstává v tomto zařízení. Nikdo jiný tvoje knihy nevidí.
+O Chapbooku
+Dolů
+Na střed
+Doleva
+Doprostřed
+Doprava
+Nahoru
+Široká
+Vysoká
+Čtverec
+Zvuk přidán!
+Konec
+Zvuk se nepodařilo přidat.
+Žádný mikrofon. Zkontroluj, jestli ho Chapbook smí používat.
+Nahrát
+Ukládám zvuk…
+Zvuk je menší: {delta}
+Začátek
+Stop
+Klepni a poslouchej
+Zastřihnout zvuk
+Vybrat zvukový soubor
+Směr
+Barva
+Vyplnit stránku
+Ukázat celou fotku
+Od
+Duhový přechod
+Vzor
+Barva vzoru
+Fotka
+Jedna barva
+Pozadí
+Do
+Zvuk
+Obrázek
+Kresba
+Tvar
+Šipka
+Kruh
+Čára
+Rámeček
+Bublina
+Bum!
+Myšlenková bublina
+Text
+O této knize
+Zpět do knihovničky
+Uložit / sdílet
+Číst
+Velikost: {size}
+Moje kniha
+Žádný
+Vlnitý
+Tlustý
+Tenký
+Zrušit
+Oříznuto
+Zavřít
+Vybrat libovolnou barvu
+Bez barvy
+Rámeček
+Barva rámečku
+{n} políček
+Mezera mezi políčky
+Komiksová políčka
+Oříznout dole
+Oříznout vlevo
+Oříznout vpravo
+Oříznout nahoře
+Hotovo
+Stáhnout soubor .chapbook
+Soubor je ve tvých stažených souborech.
+Uložení se nepovedlo. Zkus to znovu.
+Soubor .chapbook uchová všechno: stránky, fotky i zvuky. Později ho můžeš znovu otevřít.
+Soubor knihy
+Na iPadu a iPhonu se soubor uloží do Stažených v aplikaci Soubory.
+Uložit znovu
+Uložit jako nový soubor
+Uložit soubor
+Uloženo!
+Uložit a sdílet
+Popiš obrázek
+Pomůže to lidem, kteří obrázek nevidí.
+Co je na obrázku?
+Řekni nám o svém obrázku
+Rámeček
+Barva rámečku
+Oříznout okraje
+Obrázek se nepodařilo přidat.
+Obrázek je menší: {delta}
+Připravuji obrázek…
+Vyměnit obrázek
+Obrázek je moc velký (přes 25 MB).
+Tento soubor knihy je poškozený.
+Kniha je v tvé knihovničce!
+Tento soubor není kniha Chapbook.
+Kniha byla vytvořena v novějším Chapbooku. Nejdřív aktualizuj aplikaci.
+Tohle není soubor .chapbook.
+Nainstalovat
+Tip: klepni na Sdílet a pak na „Přidat na plochu“ a budeš mít Chapbook jako aplikaci.
+Komiks
+Políčka, bubliny a BUM!
+Deník
+Piš o svých dnech
+Badatelský sešit
+Pokusy, poznámky a fotky
+Obrázková kniha
+Velké obrázky a krátký text
+Později
+Tohle otevře webovou stránku mimo Chapbook.
+Otevřít odkaz
+Otevřít odkaz?
+Kniha je pořád uložená v tomto zařízení. Zavřít ji teď?
+Zavřít bez uložení souboru
+Ano, zavřít
+Kniha uložena a zavřena. Uf!
+Tvoje otevřená kniha zabírá asi {used} z {budget}. Když je moc plno, aplikace se může zpomalit.
+Uložit soubor a zavřít
+Nebylo dost místa. Něco zavři a zkus to znovu.
+Plno!
+Kniha je teď hodně velká. Ulož ji jako soubor a zavři, ať se nic neztratí.
+Paměť je skoro plná
+Paměť: {used} z {budget}
+Skoro plno
+Tvoje kniha roste. Brzy ji ulož jako soubor.
+Teď ne
+OK
+Paměť je moc plná na PDF. Nejdřív knihu ulož a zavři.
+Zkouším to znovu s menší pamětí…
+Toto zařízení používá {usage} z {quota} pro aplikace.
+Paměť
+Jakýkoli hlas
+Hlasy záleží na zařízení. Některé jazyky můžou znít legračně.
+Na této stránce zatím nejsou slova ke čtení.
+Napiš, co má stránka říct, když se čte nahlas.
+Jazyk
+Poslechnout
+Pro tento jazyk nejsou hlasy.
+Číst nahlas
+Text ke čtení
+Číst nahlas
+Toto zařízení neumí číst nahlas.
+Hlas
+Tvoje jméno
+Kdo knihu napsal
+Vytvořit knihu!
+Nová kniha
+Jaká kniha?
+Stránky
+Políček na stránku
+Kniha zůstane v tomto zařízení. Nikdo jiný ji nevidí.
+Tvar stránky
+Název
+Jak se tvoje kniha jmenuje?
+OK
+Přidat stránku
+Stránka
+Obálka
+Smazat stránku
+Všechno na této stránce zmizí.
+Smazat tuto stránku?
+Kopírovat stránku
+Typ stránky
+Udělat komiksovou stránku
+Udělat volnou stránku
+Políčka zmizí, ale tvoje věci na stránce zůstanou.
+Ano, odstranit políčka
+Stránka {n}
+Stránky
+Poslední políčko nejde smazat.
+Smazat políčko
+Posunout dřív
+Tahej za růžové tečky a políčka se zvětší nebo zmenší.
+Posunout později
+Rozdělit napříč
+Rozdělit podélně
+Políčko {n}
+Kostičky
+Puntíky
+Mřížka
+Linky
+Proužky
+PDF je hotové ({size})
+Asi {size}
+PDF se nepovedlo. Zkus „Menší soubor“.
+Menší soubor
+Udělat PDF
+Dělám tvoje PDF…
+Nejlepší kvalita
+Stránka {n} z {m}
+PDF se dá vytisknout nebo poslat. Nedá se upravovat.
+PDF pro tisk
+Kniha je hodně velká. Je vybrán „Menší soubor“.
+Kreslím
+Guma
+Gumuju
+Kresli prstem nebo perem.
+Pero
+Tloušťka
+Vyfotit
+Fotky se zmenšují, aby kniha nebyla moc velká.
+Vybrat fotku
+Barva
+Kulaté rohy
+Výplň
+Čára
+Odkaz
+Průhlednost
+Tloušťka
+Zpět
+Další stránka
+{n} / {m}
+Předchozí stránka
+Znovu
+Uložit
+Neuloženo!
+Uloženo
+Ukládám…
+Uspořádat
+Smazat
+Kopírovat
+Slepit dohromady
+Zamknout
+{n} věcí
+Rozlepit
+Odemknout
+Nastavení
+Snadno čitelná písmena
+Jazyk
+Čtení
+Barvy
+velká
+Smazat
+„{title}“ bude smazána navždy. Pokud si ji chceš nechat, nejdřív ulož soubor.
+Smazat knihu?
+Ano, smazat
+Upravit
+Klepni na „Nová kniha“ a udělej první!
+Tvoje knihovnička je prázdná
+Otevřít soubor knihy
+Vytvářej knihy ze slov, kreseb, fotek, zvuků a komiksů.
+Nová kniha
+Otevřít {title}
+Otevřeno {date}
+Řadit
+Nejnovější
+Největší
+Moje knihovnička
+Tučně
+Barva textu
+Psát
+Písmo
+Zvýraznit
+Kurzíva
+Obrys
+BUM!
+Velikost
+Automaticky
+Tmavý
+Světlý
+Bubliny
+Kreslit
+Vybrat více
+Stránka
+Fotka
+Zvukový efekt
+Tvary
+Zvuk
+Text
+Nástroje
+Zpět
+Úplně dozadu
+O jedno dozadu
+Úplně dopředu
+O jedno dopředu

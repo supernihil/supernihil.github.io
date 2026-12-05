@@ -1,0 +1,281 @@
+Chapbook is gemaakt in samenwerking met Andrea the WhaleBear
+Bewaar je boek als .chapbook-bestand om het veilig te houden of naar een ander apparaat te verplaatsen.
+Maak je eigen boeken met woorden, tekeningen, foto's, geluiden en strips.
+Het werkt zonder internet zodra het één keer is geopend.
+Alles blijft op dit apparaat. Niemand anders kan je boeken zien.
+Over Chapbook
+Onder
+Midden
+Links
+Midden
+Rechts
+Boven
+Breed
+Hoog
+Vierkant
+Geluid toegevoegd!
+Einde
+Het geluid kon niet worden toegevoegd.
+Geen microfoon. Kijk of Chapbook hem mag gebruiken.
+Opnemen
+Geluid opslaan…
+Geluid kleiner gemaakt: {delta}
+Begin
+Stop
+Tik om af te spelen
+Geluid knippen
+Kies een geluidsbestand
+Richting
+Kleur
+Pagina vullen
+Hele foto tonen
+Van
+Regenboogverloop
+Patroon
+Patroonkleur
+Foto
+Eén kleur
+Achtergrond
+Naar
+Geluid
+Plaatje
+Tekening
+Vorm
+Pijl
+Cirkel
+Lijn
+Vak
+Tekstballon
+Boem!
+Denkwolkje
+Tekst
+Over dit boek
+Terug naar de boekenkast
+Opslaan / delen
+Lezen
+Grootte: {size}
+Mijn boek
+Geen
+Wiebelig
+Dik
+Dun
+Annuleren
+Afgeknipt
+Sluiten
+Kies een kleur
+Geen kleur
+Rand
+Randkleur
+{n} vakjes
+Ruimte tussen vakjes
+Stripvakjes
+Onder afknippen
+Links afknippen
+Rechts afknippen
+Boven afknippen
+Klaar
+.chapbook-bestand downloaden
+Het bestand staat bij je downloads.
+Opslaan lukte niet. Probeer het nog eens.
+Een .chapbook-bestand bewaart alles: pagina's, foto's en geluiden. Je kunt het later weer openen.
+Boekbestand
+Op iPad en iPhone komt het bestand bij Downloads in de app Bestanden.
+Opnieuw opslaan
+Opslaan als nieuw bestand
+Bestand opslaan
+Opgeslagen!
+Opslaan en delen
+Beschrijf het plaatje
+Dat helpt mensen die het plaatje niet kunnen zien.
+Wat staat er op het plaatje?
+Vertel over je plaatje
+Rand
+Randkleur
+Randen afknippen
+Het plaatje kon niet worden toegevoegd.
+Plaatje kleiner gemaakt: {delta}
+Plaatje klaarmaken…
+Plaatje wisselen
+Dat plaatje is te groot (meer dan 25 MB).
+Dit boekbestand is kapot.
+Het boek staat in je boekenkast!
+Dit bestand is geen Chapbook-boek.
+Dit boek is gemaakt met een nieuwere Chapbook. Werk de app eerst bij.
+Dit is geen .chapbook-bestand.
+Installeren
+Tip: tik op Deel en dan op 'Zet op beginscherm' om Chapbook als app te hebben.
+Strip
+Vakjes, tekstballonnen en BOEM!
+Dagboek
+Schrijf over je dagen
+Onderzoeksboek
+Proefjes, aantekeningen en foto's
+Prentenboek
+Grote plaatjes en korte tekst
+Later
+Dit opent een website buiten Chapbook.
+Link openen
+Link openen?
+Het boek is nog steeds bewaard op dit apparaat. Nu sluiten?
+Sluiten zonder bestand op te slaan
+Ja, sluiten
+Boek opgeslagen en gesloten. Pfoe!
+Je open boek gebruikt ongeveer {used} van {budget}. Als het te vol wordt, kan de app traag worden.
+Bestand opslaan en sluiten
+Er was niet genoeg ruimte. Sluit iets en probeer het nog eens.
+Vol!
+Dit boek is nu heel groot. Sla het op als bestand en sluit het, zodat er niets kwijtraakt.
+Het geheugen is bijna vol
+Geheugen: {used} van {budget}
+Bijna vol
+Je boek wordt groot. Sla het misschien snel op als bestand.
+Niet nu
+OK
+Het geheugen is te vol voor een pdf. Sla het boek eerst op en sluit het.
+Opnieuw proberen met minder geheugen…
+Dit apparaat gebruikt {usage} van {quota} voor apps.
+Geheugen
+Elke stem
+Stemmen hangen af van je apparaat. Sommige talen klinken misschien grappig.
+Deze pagina heeft nog geen woorden om voor te lezen.
+Schrijf wat de pagina zegt als hij wordt voorgelezen.
+Taal
+Luisteren
+Geen stemmen gevonden voor deze taal.
+Voorlezen
+Voorleestekst
+Voorlezen
+Dit apparaat kan niet voorlezen.
+Stem
+Je naam
+Wie het boek heeft geschreven
+Maak het boek!
+Nieuw boek
+Wat voor boek?
+Pagina's
+Stripvakjes per pagina
+Je boek blijft op dit apparaat. Niemand anders kan het zien.
+Vorm van de pagina
+Titel
+Hoe heet je boek?
+OK
+Pagina toevoegen
+Pagina
+Voorkant
+Pagina verwijderen
+Alles op deze pagina verdwijnt.
+Deze pagina verwijderen?
+Pagina kopiëren
+Soort pagina
+Strippagina maken
+Vrije pagina maken
+De stripvakjes verdwijnen, maar je spullen blijven op de pagina.
+Ja, vakjes weghalen
+Pagina {n}
+Pagina's
+Het laatste vakje kan niet weg.
+Vakje verwijderen
+Naar voren
+Sleep aan de roze bolletjes om vakjes groter of kleiner te maken.
+Naar achteren
+Splitsen in de breedte
+Splitsen in de hoogte
+Vakje {n}
+Ruitjes
+Stippen
+Raster
+Lijnen
+Strepen
+Pdf klaar ({size})
+Ongeveer {size}
+De pdf lukte niet. Probeer 'Kleiner bestand'.
+Kleiner bestand
+Pdf maken
+Je pdf wordt gemaakt…
+Beste kwaliteit
+Pagina {n} van {m}
+Een pdf kun je printen of naar anderen sturen. Je kunt hem niet aanpassen.
+Pdf om te printen
+Dit boek is heel groot. 'Kleiner bestand' is gekozen.
+Tekenen
+Gum
+Gummen
+Teken met je vinger of een pen.
+Pen
+Dikte
+Foto maken
+Foto's worden kleiner gemaakt, zodat je boek niet te groot wordt.
+Foto kiezen
+Kleur
+Ronde hoeken
+Vulling
+Lijn
+Link
+Doorzichtig
+Dikte
+Terug
+Volgende pagina
+{n} / {m}
+Vorige pagina
+Opnieuw
+Opslaan
+Niet opgeslagen!
+Opgeslagen
+Opslaan…
+Schikken
+Verwijderen
+Kopiëren
+Aan elkaar plakken
+Vastzetten
+{n} dingen
+Losmaken
+Losmaken
+Instellingen
+Makkelijk leesbare letters
+Taal
+Lezen
+Kleuren
+groot
+Verwijderen
+'{title}' wordt voor altijd verwijderd. Sla eerst een bestand op als je het wilt houden.
+Boek verwijderen?
+Ja, verwijderen
+Bewerken
+Tik op 'Nieuw boek' om je eerste te maken!
+Je boekenkast is leeg
+Boekbestand openen
+Maak boeken met woorden, tekeningen, foto's, geluiden en strips.
+Nieuw boek
+{title} openen
+Geopend {date}
+Sorteren
+Nieuwste
+Grootste
+Mijn boekenkast
+Vet
+Tekstkleur
+Schrijven
+Letters
+Markeren
+Schuin
+Omlijning
+BOEM!
+Grootte
+Automatisch
+Donker
+Licht
+Ballonnen
+Tekenen
+Meer kiezen
+Pagina
+Foto
+Geluidseffect
+Vormen
+Geluid
+Tekst
+Gereedschap
+Ongedaan maken
+Helemaal naar achter
+Eén naar achter
+Helemaal naar voren
+Eén naar voren

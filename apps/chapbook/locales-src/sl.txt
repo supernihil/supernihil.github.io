@@ -1,0 +1,281 @@
+Chapbook je nastal v sodelovanju z Andrea the WhaleBear
+Shrani svojo knjigo kot datoteko .chapbook, da bo varna ali da jo preneseš na drugo napravo.
+Ustvari svoje knjige z besedami, risbami, fotografijami, zvoki in stripi.
+Ko ga enkrat odpreš, deluje brez interneta.
+Vse ostane na tej napravi. Nihče drug ne vidi tvojih knjig.
+O Chapbooku
+Spodaj
+Na sredino
+Levo
+Na sredino
+Desno
+Zgoraj
+Široka
+Visoka
+Kvadrat
+Zvok je dodan!
+Konec
+Zvoka ni bilo mogoče dodati.
+Ni mikrofona. Preveri, ali ga Chapbook sme uporabljati.
+Posnemi
+Shranjujem zvok…
+Zvok je manjši: {delta}
+Začetek
+Ustavi
+Tapni za poslušanje
+Obreži zvok
+Izberi zvočno datoteko
+Smer
+Barva
+Zapolni stran
+Pokaži celo fotko
+Od
+Mavrični prehod
+Vzorec
+Barva vzorca
+Fotka
+Ena barva
+Ozadje
+Do
+Zvok
+Slika
+Risba
+Oblika
+Puščica
+Krog
+Črta
+Okvir
+Oblaček
+Bum!
+Oblaček misli
+Besedilo
+O tej knjigi
+Nazaj na polico
+Shrani / deli
+Beri
+Velikost: {size}
+Moja knjiga
+Brez
+Valovit
+Debel
+Tanek
+Prekliči
+Odrezano
+Zapri
+Izberi katero koli barvo
+Brez barve
+Okvir
+Barva okvirja
+{n} sličic
+Razmik med sličicami
+Sličice stripa
+Obreži spodaj
+Obreži levo
+Obreži desno
+Obreži zgoraj
+Končano
+Prenesi datoteko .chapbook
+Datoteka je med tvojimi prenosi.
+Shranjevanje ni uspelo. Poskusi znova.
+Datoteka .chapbook shrani vse: strani, fotke in zvoke. Pozneje jo lahko znova odpreš.
+Datoteka knjige
+Na iPadu in iPhonu gre datoteka v Prenose v aplikaciji Datoteke.
+Shrani znova
+Shrani kot novo datoteko
+Shrani datoteko
+Shranjeno!
+Shrani in deli
+Opiši sliko
+To pomaga ljudem, ki slike ne vidijo.
+Kaj je na sliki?
+Povej nam o svoji sliki
+Okvir
+Barva okvirja
+Obreži robove
+Slike ni bilo mogoče dodati.
+Slika je manjša: {delta}
+Pripravljam sliko…
+Zamenjaj sliko
+Slika je prevelika (več kot 25 MB).
+Ta datoteka knjige je pokvarjena.
+Knjiga je na tvoji polici!
+Ta datoteka ni knjiga Chapbook.
+Knjiga je bila narejena v novejšem Chapbooku. Najprej posodobi aplikacijo.
+To ni datoteka .chapbook.
+Namesti
+Namig: tapni Deli in nato »Dodaj na začetni zaslon«, da imaš Chapbook kot aplikacijo.
+Strip
+Sličice, oblački in BUM!
+Dnevnik
+Piši o svojih dneh
+Raziskovalni zvezek
+Poskusi, zapiski in fotke
+Slikanica
+Velike slike in kratko besedilo
+Pozneje
+To odpre spletno stran zunaj Chapbooka.
+Odpri povezavo
+Odprem povezavo?
+Knjiga je še vedno shranjena na tej napravi. Jo zaprem zdaj?
+Zapri brez shranjevanja datoteke
+Ja, zapri
+Knjiga je shranjena in zaprta. Uf!
+Tvoja odprta knjiga porabi približno {used} od {budget}. Če je preveč polno, je aplikacija lahko počasna.
+Shrani datoteko in zapri
+Ni bilo dovolj prostora. Zapri kaj in poskusi znova.
+Polno!
+Knjiga je zdaj zelo velika. Shrani jo kot datoteko in zapri, da se nič ne izgubi.
+Pomnilnik je skoraj poln
+Pomnilnik: {used} od {budget}
+Skoraj polno
+Tvoja knjiga postaja velika. Kmalu jo shrani kot datoteko.
+Ne zdaj
+V redu
+Pomnilnik je preveč poln za PDF. Najprej shrani in zapri knjigo.
+Poskušam znova z manj pomnilnika…
+Ta naprava porabi {usage} od {quota} za aplikacije.
+Pomnilnik
+Kateri koli glas
+Glasovi so odvisni od naprave. Nekateri jeziki lahko zvenijo smešno.
+Na tej strani še ni besed za branje.
+Napiši, kaj naj stran pove, ko jo beremo na glas.
+Jezik
+Poslušaj
+Za ta jezik ni glasov.
+Beri na glas
+Besedilo za branje
+Beri na glas
+Ta naprava ne zna brati na glas.
+Glas
+Tvoje ime
+Kdo je napisal knjigo
+Ustvari knjigo!
+Nova knjiga
+Kakšna knjiga?
+Strani
+Sličic na stran
+Tvoja knjiga ostane na tej napravi. Nihče drug je ne vidi.
+Oblika strani
+Naslov
+Kako je ime tvoji knjigi?
+V redu
+Dodaj stran
+Stran
+Naslovnica
+Izbriši stran
+Vse na tej strani bo izginilo.
+Izbrišem to stran?
+Kopiraj stran
+Vrsta strani
+Naredi stran stripa
+Naredi prosto stran
+Sličice izginejo, tvoje stvari pa ostanejo na strani.
+Ja, odstrani sličice
+Stran {n}
+Strani
+Zadnje sličice ni mogoče izbrisati.
+Izbriši sličico
+Premakni prej
+Povleci rožnate pikice, da bodo sličice večje ali manjše.
+Premakni pozneje
+Razdeli počez
+Razdeli navpično
+Sličica {n}
+Karo
+Pikice
+Mreža
+Črte
+Proge
+PDF je pripravljen ({size})
+Približno {size}
+PDF ni uspel. Poskusi »Manjša datoteka«.
+Manjša datoteka
+Naredi PDF
+Delam tvoj PDF…
+Najboljša kakovost
+Stran {n} od {m}
+PDF lahko natisneš ali pošlješ. Spreminjati ga ni mogoče.
+PDF za tiskanje
+Knjiga je zelo velika. Izbrana je »Manjša datoteka«.
+Rišem
+Radirka
+Radiram
+Riši s prstom ali pisalom.
+Pisalo
+Debelina
+Fotografiraj
+Fotke se pomanjšajo, da knjiga ne postane prevelika.
+Izberi fotko
+Barva
+Okrogli vogali
+Polnilo
+Črta
+Povezava
+Prosojnost
+Debelina
+Nazaj
+Naslednja stran
+{n} / {m}
+Prejšnja stran
+Uveljavi znova
+Shrani
+Ni shranjeno!
+Shranjeno
+Shranjujem…
+Razporedi
+Izbriši
+Kopiraj
+Zlepi skupaj
+Zakleni
+{n} stvari
+Razlepi
+Odkleni
+Nastavitve
+Lahko berljive črke
+Jezik
+Branje
+Barve
+velika
+Izbriši
+»{title}« bo izbrisana za vedno. Najprej shrani datoteko, če jo želiš obdržati.
+Izbrišem knjigo?
+Ja, izbriši
+Uredi
+Tapni »Nova knjiga« in naredi prvo!
+Tvoja polica je prazna
+Odpri datoteko knjige
+Ustvari knjige z besedami, risbami, fotkami, zvoki in stripi.
+Nova knjiga
+Odpri {title}
+Odprto {date}
+Razvrsti
+Najnovejše
+Največje
+Moja polica
+Krepko
+Barva besedila
+Piši
+Črke
+Označi
+Poševno
+Obroba
+BUM!
+Velikost
+Samodejno
+Temno
+Svetlo
+Oblački
+Riši
+Izberi več
+Stran
+Fotka
+Zvočni učinek
+Oblike
+Zvok
+Besedilo
+Orodja
+Razveljavi
+Čisto zadaj
+Eno nazaj
+Čisto spredaj
+Eno naprej

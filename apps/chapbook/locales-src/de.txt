@@ -1,0 +1,281 @@
+Chapbook entstand in Zusammenarbeit mit Andrea the WhaleBear
+Speichere dein Buch als .chapbook-Datei, damit es sicher ist oder auf ein anderes Gerät kann.
+Mach deine eigenen Bücher mit Wörtern, Zeichnungen, Fotos, Tönen und Comics.
+Es funktioniert ohne Internet, sobald es einmal geöffnet wurde.
+Alles bleibt auf diesem Gerät. Niemand sonst kann deine Bücher sehen.
+Über Chapbook
+Unten
+Mitte
+Links
+Mitte
+Rechts
+Oben
+Breit
+Hoch
+Quadrat
+Ton hinzugefügt!
+Ende
+Der Ton konnte nicht hinzugefügt werden.
+Kein Mikrofon. Prüfe, ob Chapbook es benutzen darf.
+Aufnehmen
+Ton wird gespeichert…
+Ton verkleinert: {delta}
+Anfang
+Stopp
+Tippen zum Abspielen
+Ton schneiden
+Tondatei wählen
+Richtung
+Farbe
+Seite füllen
+Ganzes Foto zeigen
+Von
+Regenbogen-Verlauf
+Muster
+Musterfarbe
+Foto
+Eine Farbe
+Hintergrund
+Nach
+Ton
+Bild
+Zeichnung
+Form
+Pfeil
+Kreis
+Linie
+Kasten
+Sprechblase
+Bumm!
+Denkblase
+Text
+Über dieses Buch
+Zurück zum Bücherregal
+Speichern / teilen
+Lesen
+Größe: {size}
+Mein Buch
+Keiner
+Wackelig
+Dick
+Dünn
+Abbrechen
+Abgeschnitten
+Schließen
+Beliebige Farbe wählen
+Keine Farbe
+Rahmen
+Rahmenfarbe
+{n} Felder
+Abstand zwischen Feldern
+Comic-Felder
+Unten abschneiden
+Links abschneiden
+Rechts abschneiden
+Oben abschneiden
+Fertig
+.chapbook-Datei herunterladen
+Die Datei ist in deinen Downloads.
+Speichern hat nicht geklappt. Versuch es nochmal.
+Eine .chapbook-Datei enthält alles: Seiten, Fotos und Töne. Du kannst sie später wieder öffnen.
+Buchdatei
+Auf iPad und iPhone landet die Datei in der Dateien-App unter Downloads.
+Nochmal speichern
+Als neue Datei speichern
+Datei speichern
+Gespeichert!
+Speichern und teilen
+Beschreibe das Bild
+Das hilft Menschen, die das Bild nicht sehen können.
+Was ist auf dem Bild?
+Erzähl von deinem Bild
+Rahmen
+Rahmenfarbe
+Ränder abschneiden
+Das Bild konnte nicht hinzugefügt werden.
+Bild verkleinert: {delta}
+Bild wird vorbereitet…
+Bild tauschen
+Das Bild ist zu groß (über 25 MB).
+Diese Buchdatei ist kaputt.
+Das Buch steht in deinem Bücherregal!
+Diese Datei ist kein Chapbook-Buch.
+Dieses Buch wurde mit einem neueren Chapbook gemacht. Aktualisiere zuerst die App.
+Das ist keine .chapbook-Datei.
+Installieren
+Tipp: Tippe auf Teilen und dann auf „Zum Home-Bildschirm“, um Chapbook wie eine App zu haben.
+Comic
+Felder, Sprechblasen und BUMM!
+Tagebuch
+Schreib über deine Tage
+Forscherbuch
+Experimente, Notizen und Fotos
+Bilderbuch
+Große Bilder und kurzer Text
+Später
+Das öffnet eine Webseite außerhalb von Chapbook.
+Link öffnen
+Link öffnen?
+Das Buch ist weiter auf diesem Gerät gespeichert. Jetzt schließen?
+Schließen ohne Datei zu speichern
+Ja, schließen
+Buch gespeichert und geschlossen. Puh!
+Dein offenes Buch braucht etwa {used} von {budget}. Wenn es zu voll wird, kann die App langsam werden.
+Datei speichern und schließen
+Es war nicht genug Platz. Schließ etwas und versuch es nochmal.
+Voll!
+Dieses Buch ist jetzt sehr groß. Speichere es als Datei und schließe es, damit nichts verloren geht.
+Der Speicher ist fast voll
+Speicher: {used} von {budget}
+Wird voll
+Dein Buch wird groß. Speichere es bald als Datei.
+Nicht jetzt
+OK
+Der Speicher ist zu voll für ein PDF. Speichere und schließe das Buch zuerst.
+Neuer Versuch mit weniger Speicher…
+Dieses Gerät nutzt {usage} von {quota} für Apps.
+Speicher
+Beliebige Stimme
+Die Stimmen hängen von deinem Gerät ab. Manche Sprachen klingen vielleicht lustig.
+Auf dieser Seite gibt es noch nichts zum Vorlesen.
+Schreib, was die Seite beim Vorlesen sagen soll.
+Sprache
+Anhören
+Keine Stimmen für diese Sprache gefunden.
+Vorlesen
+Vorlesetext
+Vorlesen
+Dieses Gerät kann nicht vorlesen.
+Stimme
+Dein Name
+Wer hat das Buch geschrieben
+Buch machen!
+Neues Buch
+Was für ein Buch?
+Seiten
+Comic-Felder pro Seite
+Dein Buch bleibt auf diesem Gerät. Niemand sonst kann es sehen.
+Seitenform
+Titel
+Wie heißt dein Buch?
+OK
+Seite hinzufügen
+Seite
+Titelseite
+Seite löschen
+Alles auf dieser Seite verschwindet.
+Diese Seite löschen?
+Seite kopieren
+Seitenart
+Comic-Seite machen
+Freie Seite machen
+Die Comic-Felder verschwinden, aber deine Sachen bleiben auf der Seite.
+Ja, Felder entfernen
+Seite {n}
+Seiten
+Das letzte Feld kann nicht gelöscht werden.
+Feld löschen
+Nach vorne
+Zieh an den rosa Punkten, um Felder größer oder kleiner zu machen.
+Nach hinten
+Quer teilen
+Längs teilen
+Feld {n}
+Karos
+Punkte
+Gitter
+Linien
+Streifen
+PDF fertig ({size})
+Etwa {size}
+Das PDF hat nicht geklappt. Versuch „Kleinere Datei“.
+Kleinere Datei
+PDF machen
+Dein PDF wird gemacht…
+Beste Qualität
+Seite {n} von {m}
+Ein PDF kann gedruckt oder verschickt werden. Man kann es nicht bearbeiten.
+PDF zum Drucken
+Dieses Buch ist sehr groß. „Kleinere Datei“ ist ausgewählt.
+Zeichnen
+Radiergummi
+Radieren
+Zeichne mit dem Finger oder einem Stift.
+Stift
+Dicke
+Foto machen
+Fotos werden verkleinert, damit dein Buch nicht zu groß wird.
+Foto wählen
+Farbe
+Runde Ecken
+Füllung
+Linie
+Link
+Durchsichtig
+Dicke
+Zurück
+Nächste Seite
+{n} / {m}
+Vorige Seite
+Wiederholen
+Speichern
+Nicht gespeichert!
+Gespeichert
+Speichert…
+Anordnen
+Löschen
+Kopieren
+Zusammenkleben
+Sperren
+{n} Dinge
+Auseinander
+Entsperren
+Einstellungen
+Leicht lesbare Buchstaben
+Sprache
+Lesen
+Farben
+groß
+Löschen
+„{title}“ wird für immer gelöscht. Speichere zuerst eine Datei, wenn du es behalten willst.
+Buch löschen?
+Ja, löschen
+Bearbeiten
+Tippe auf „Neues Buch“, um dein erstes zu machen!
+Dein Bücherregal ist leer
+Buchdatei öffnen
+Mach Bücher mit Wörtern, Zeichnungen, Fotos, Tönen und Comics.
+Neues Buch
+{title} öffnen
+Geöffnet am {date}
+Sortieren
+Neueste
+Größte
+Mein Bücherregal
+Fett
+Textfarbe
+Schreiben
+Buchstaben
+Markieren
+Schräg
+Umriss
+BUMM!
+Größe
+Automatisch
+Dunkel
+Hell
+Blasen
+Zeichnen
+Mehrere wählen
+Seite
+Foto
+Geräusch
+Formen
+Ton
+Text
+Werkzeuge
+Rückgängig
+Ganz nach hinten
+Eins nach hinten
+Ganz nach vorne
+Eins nach vorne

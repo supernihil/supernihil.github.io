@@ -1,0 +1,281 @@
+Chapbook está creado en colaboración con Andrea the WhaleBear
+Guarda tu libro como archivo .chapbook para tenerlo a salvo o pasarlo a otro dispositivo.
+Haz tus propios libros con palabras, dibujos, fotos, sonidos y cómics.
+Funciona sin internet una vez abierto.
+Todo se queda en este dispositivo. Nadie más puede ver tus libros.
+Sobre Chapbook
+Abajo
+Centro
+Izquierda
+Centro
+Derecha
+Arriba
+Ancho
+Alto
+Cuadrado
+¡Sonido añadido!
+Final
+No se pudo añadir el sonido.
+No hay micrófono. Mira si Chapbook puede usarlo.
+Grabar
+Guardando sonido…
+Sonido más pequeño: {delta}
+Inicio
+Parar
+Toca para escuchar
+Recortar el sonido
+Elegir un archivo de sonido
+Dirección
+Color
+Llenar la página
+Ver toda la foto
+De
+Degradado arcoíris
+Estampado
+Color del estampado
+Foto
+Un color
+Fondo
+A
+Sonido
+Imagen
+Dibujo
+Forma
+Flecha
+Círculo
+Línea
+Caja
+Bocadillo
+¡Bum!
+Nube de pensamiento
+Texto
+Sobre este libro
+Volver a la estantería
+Guardar / compartir
+Leer
+Tamaño: {size}
+Mi libro
+Ninguno
+Temblón
+Grueso
+Fino
+Cancelar
+Cortado
+Cerrar
+Elegir cualquier color
+Sin color
+Marco
+Color del marco
+{n} viñetas
+Espacio entre viñetas
+Viñetas de cómic
+Recortar abajo
+Recortar izquierda
+Recortar derecha
+Recortar arriba
+Hecho
+Descargar archivo .chapbook
+El archivo está en tus descargas.
+No se pudo guardar. Inténtalo otra vez.
+Un archivo .chapbook guarda todo: páginas, fotos y sonidos. Puedes abrirlo otra vez más tarde.
+Archivo del libro
+En iPad y iPhone el archivo va a Descargas en la app Archivos.
+Guardar otra vez
+Guardar como archivo nuevo
+Guardar archivo
+¡Guardado!
+Guardar y compartir
+Describe la imagen
+Esto ayuda a las personas que no pueden ver la imagen.
+¿Qué hay en la imagen?
+Cuéntanos sobre tu imagen
+Marco
+Color del marco
+Recortar los bordes
+No se pudo añadir la imagen.
+Imagen más pequeña: {delta}
+Preparando la imagen…
+Cambiar imagen
+Esa imagen es demasiado grande (más de 25 MB).
+Este archivo de libro está roto.
+¡El libro está en tu estantería!
+Este archivo no es un libro de Chapbook.
+Este libro se hizo con un Chapbook más nuevo. Actualiza la app primero.
+Esto no es un archivo .chapbook.
+Instalar
+Truco: toca Compartir y luego «Añadir a pantalla de inicio» para tener Chapbook como app.
+Cómic
+¡Viñetas, bocadillos y BUM!
+Diario
+Escribe sobre tus días
+Cuaderno de ciencias
+Experimentos, notas y fotos
+Libro ilustrado
+Imágenes grandes y poco texto
+Más tarde
+Esto abre una página web fuera de Chapbook.
+Abrir enlace
+¿Abrir el enlace?
+El libro sigue guardado en este dispositivo. ¿Cerrarlo ahora?
+Cerrar sin guardar archivo
+Sí, cerrar
+Libro guardado y cerrado. ¡Uf!
+Tu libro abierto usa unos {used} de {budget}. Si se llena demasiado, la app puede ir lenta.
+Guardar archivo y cerrar
+No había espacio suficiente. Cierra algo e inténtalo otra vez.
+¡Lleno!
+Este libro es muy grande ahora. Guárdalo como archivo y ciérralo para no perder nada.
+La memoria está casi llena
+Memoria: {used} de {budget}
+Casi lleno
+Tu libro se está haciendo grande. Guárdalo pronto como archivo.
+Ahora no
+OK
+La memoria está demasiado llena para hacer un PDF. Guarda y cierra el libro primero.
+Probando otra vez con menos memoria…
+Este dispositivo usa {usage} de {quota} para apps.
+Memoria
+Cualquier voz
+Las voces dependen de tu dispositivo. Algunos idiomas pueden sonar raros.
+Esta página aún no tiene palabras para leer.
+Escribe lo que dirá la página cuando se lea en voz alta.
+Idioma
+Escuchar
+No hay voces para este idioma.
+Leer en voz alta
+Texto para leer
+Leer en voz alta
+Este dispositivo no puede leer en voz alta.
+Voz
+Tu nombre
+Quién escribió el libro
+¡Crear el libro!
+Libro nuevo
+¿Qué tipo de libro?
+Páginas
+Viñetas por página
+Tu libro se queda en este dispositivo. Nadie más puede verlo.
+Forma de la página
+Título
+¿Cómo se llama tu libro?
+OK
+Añadir una página
+Página
+Portada
+Borrar página
+Todo lo de esta página desaparecerá.
+¿Borrar esta página?
+Copiar página
+Tipo de página
+Hacer página de cómic
+Hacer página libre
+Las viñetas desaparecen, pero tus cosas se quedan en la página.
+Sí, quitar viñetas
+Página {n}
+Páginas
+La última viñeta no se puede borrar.
+Borrar viñeta
+Mover antes
+Arrastra los puntos rosas para hacer las viñetas más grandes o pequeñas.
+Mover después
+Dividir a lo ancho
+Dividir a lo alto
+Viñeta {n}
+Cuadros
+Lunares
+Cuadrícula
+Líneas
+Rayas
+PDF listo ({size})
+Unos {size}
+El PDF no funcionó. Prueba «Archivo más pequeño».
+Archivo más pequeño
+Hacer PDF
+Haciendo tu PDF…
+Mejor calidad
+Página {n} de {m}
+Un PDF se puede imprimir o enviar. No se puede editar.
+PDF para imprimir
+Este libro es muy grande. Se ha elegido «Archivo más pequeño».
+Dibujando
+Goma
+Borrando
+Dibuja con el dedo o un lápiz.
+Lápiz
+Grosor
+Hacer una foto
+Las fotos se hacen más pequeñas para que tu libro no sea demasiado grande.
+Elegir una foto
+Color
+Esquinas redondas
+Relleno
+Línea
+Enlace
+Transparente
+Grosor
+Atrás
+Página siguiente
+{n} / {m}
+Página anterior
+Rehacer
+Guardar
+¡No guardado!
+Guardado
+Guardando…
+Ordenar
+Borrar
+Copiar
+Pegar juntos
+Bloquear
+{n} cosas
+Separar
+Desbloquear
+Ajustes
+Letras fáciles de leer
+Idioma
+Lectura
+Colores
+grande
+Borrar
+«{title}» se borrará para siempre. Guarda un archivo primero si quieres conservarlo.
+¿Borrar el libro?
+Sí, borrar
+Editar
+¡Toca «Libro nuevo» para hacer el primero!
+Tu estantería está vacía
+Abrir un archivo de libro
+Haz libros con palabras, dibujos, fotos, sonidos y cómics.
+Libro nuevo
+Abrir {title}
+Abierto el {date}
+Ordenar
+Más nuevos
+Más grandes
+Mi estantería
+Negrita
+Color del texto
+Escribir
+Letras
+Resaltar
+Inclinada
+Contorno
+¡BUM!
+Tamaño
+Automático
+Oscuro
+Claro
+Bocadillos
+Dibujar
+Elegir varios
+Página
+Foto
+Efecto de sonido
+Formas
+Sonido
+Texto
+Herramientas
+Deshacer
+Al fondo
+Uno atrás
+Al frente
+Uno adelante

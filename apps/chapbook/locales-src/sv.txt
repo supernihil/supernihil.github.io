@@ -1,0 +1,281 @@
+Chapbook är skapad i samarbete med Andrea the WhaleBear
+Spara din bok som en .chapbook-fil för att hålla den säker eller flytta den till en annan enhet.
+Gör dina egna böcker med ord, teckningar, foton, ljud och serier.
+Den fungerar utan internet när den väl har öppnats.
+Allt stannar på den här enheten. Ingen annan kan se dina böcker.
+Om Chapbook
+Botten
+Mitten
+Vänster
+Mitten
+Höger
+Toppen
+Bred
+Hög
+Kvadrat
+Ljud tillagt!
+Slut
+Ljudet kunde inte läggas till.
+Ingen mikrofon. Kolla att Chapbook får använda den.
+Spela in
+Sparar ljud…
+Ljudet blev mindre: {delta}
+Start
+Stopp
+Tryck för att spela
+Klipp ljudet
+Välj en ljudfil
+Riktning
+Färg
+Fyll sidan
+Visa hela fotot
+Från
+Regnbågstoning
+Mönster
+Mönsterfärg
+Foto
+En färg
+Bakgrund
+Till
+Ljud
+Bild
+Teckning
+Form
+Pil
+Cirkel
+Linje
+Ruta
+Pratbubbla
+Pang!
+Tankebubbla
+Text
+Om den här boken
+Tillbaka till bokhyllan
+Spara / dela
+Läs
+Storlek: {size}
+Min bok
+Ingen
+Vinglig
+Tjock
+Tunn
+Avbryt
+Avklippt
+Stäng
+Välj vilken färg som helst
+Ingen färg
+Ram
+Ramfärg
+{n} rutor
+Avstånd mellan rutor
+Serierutor
+Klipp botten
+Klipp vänster
+Klipp höger
+Klipp toppen
+Klar
+Ladda ner .chapbook-fil
+Filen ligger bland dina nedladdningar.
+Det gick inte att spara. Försök igen.
+En .chapbook-fil sparar allt: sidor, foton och ljud. Du kan öppna den igen senare.
+Bokfil
+På iPad och iPhone hamnar filen under Hämtade filer i appen Filer.
+Spara igen
+Spara som ny fil
+Spara fil
+Sparat!
+Spara och dela
+Beskriv bilden
+Det hjälper personer som inte kan se bilden.
+Vad finns på bilden?
+Berätta om din bild
+Ram
+Ramfärg
+Klipp kanterna
+Bilden kunde inte läggas till.
+Bilden blev mindre: {delta}
+Gör bilden klar…
+Byt bild
+Bilden är för stor (över 25 MB).
+Den här bokfilen är trasig.
+Boken står i din bokhylla!
+Den här filen är inte en Chapbook-bok.
+Boken gjordes med en nyare Chapbook. Uppdatera appen först.
+Det här är inte en .chapbook-fil.
+Installera
+Tips: tryck på Dela och sedan ”Lägg till på hemskärmen” för att ha Chapbook som en app.
+Serie
+Rutor, pratbubblor och PANG!
+Dagbok
+Skriv om dina dagar
+Forskarbok
+Experiment, anteckningar och foton
+Bilderbok
+Stora bilder och kort text
+Senare
+Det här öppnar en webbsida utanför Chapbook.
+Öppna länk
+Öppna länken?
+Boken är fortfarande sparad på enheten. Stänga den nu?
+Stäng utan att spara en fil
+Ja, stäng
+Boken är sparad och stängd. Puh!
+Din öppna bok använder ungefär {used} av {budget}. Om det blir för fullt kan appen bli långsam.
+Spara fil och stäng
+Det fanns inte tillräckligt med plats. Stäng något och försök igen.
+Fullt!
+Boken är väldigt stor nu. Spara den som fil och stäng den så att inget försvinner.
+Minnet är nästan fullt
+Minne: {used} av {budget}
+Börjar bli fullt
+Din bok börjar bli stor. Spara den kanske som fil snart.
+Inte nu
+OK
+Minnet är för fullt för att göra en PDF. Spara och stäng boken först.
+Försöker igen med mindre minne…
+Den här enheten har använt {usage} av {quota} för appar.
+Minne
+Vilken röst som helst
+Rösterna beror på din enhet. Vissa språk kan låta roliga.
+Den här sidan har inga ord att läsa än.
+Skriv vad sidan ska säga när den läses upp.
+Språk
+Lyssna
+Inga röster hittades för det här språket.
+Läs upp
+Uppläsningstext
+Läs upp
+Den här enheten kan inte läsa upp.
+Röst
+Ditt namn
+Vem som skrev boken
+Gör boken!
+Ny bok
+Vilken sorts bok?
+Sidor
+Serierutor per sida
+Din bok stannar på den här enheten. Ingen annan kan se den.
+Sidans form
+Titel
+Vad heter din bok?
+OK
+Lägg till en sida
+Sida
+Omslag
+Ta bort sida
+Allt på den här sidan försvinner.
+Ta bort den här sidan?
+Kopiera sida
+Sidtyp
+Gör seriesida
+Gör fri sida
+Serierutorna försvinner, men dina saker stannar på sidan.
+Ja, ta bort rutorna
+Sida {n}
+Sidor
+Den sista rutan kan inte tas bort.
+Ta bort ruta
+Flytta tidigare
+Dra i de rosa prickarna för att göra rutorna större eller mindre.
+Flytta senare
+Dela på bredden
+Dela på höjden
+Ruta {n}
+Rutor
+Prickar
+Rutnät
+Linjer
+Ränder
+PDF klar ({size})
+Ungefär {size}
+PDF:en fungerade inte. Prova ”Mindre fil”.
+Mindre fil
+Gör PDF
+Gör din PDF…
+Bästa kvalitet
+Sida {n} av {m}
+En PDF kan skrivas ut eller skickas till andra. Den går inte att ändra.
+PDF för utskrift
+Boken är väldigt stor. ”Mindre fil” är vald.
+Ritar
+Suddgummi
+Suddar
+Rita med fingret eller en penna.
+Penna
+Tjocklek
+Ta ett foto
+Foton görs mindre så att din bok inte blir för stor.
+Välj ett foto
+Färg
+Runda hörn
+Fyllning
+Linje
+Länk
+Genomskinlig
+Tjocklek
+Tillbaka
+Nästa sida
+{n} / {m}
+Förra sidan
+Gör om
+Spara
+Inte sparat!
+Sparat
+Sparar…
+Ordna
+Ta bort
+Kopiera
+Limma ihop
+Lås
+{n} saker
+Ta isär
+Lås upp
+Inställningar
+Lättlästa bokstäver
+Språk
+Läsning
+Färger
+stor
+Ta bort
+”{title}” tas bort för alltid. Spara en fil först om du vill behålla den.
+Ta bort boken?
+Ja, ta bort
+Redigera
+Tryck på ”Ny bok” för att göra din första!
+Din bokhylla är tom
+Öppna en bokfil
+Gör böcker med ord, teckningar, foton, ljud och serier.
+Ny bok
+Öppna {title}
+Öppnad {date}
+Sortera
+Nyaste
+Största
+Min bokhylla
+Fet
+Textfärg
+Skriv
+Bokstäver
+Markera
+Lutande
+Kontur
+PANG!
+Storlek
+Automatiskt
+Mörkt
+Ljust
+Bubblor
+Rita
+Välj flera
+Sida
+Foto
+Ljudeffekt
+Former
+Ljud
+Text
+Verktyg
+Ångra
+Längst bak
+Ett steg bak
+Längst fram
+Ett steg fram

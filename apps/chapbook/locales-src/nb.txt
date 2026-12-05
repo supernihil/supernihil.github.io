@@ -1,0 +1,281 @@
+Chapbook er laget i samarbeid med Andrea the WhaleBear
+Lagre boka di som en .chapbook-fil for å ta vare på den eller flytte den til en annen enhet.
+Lag dine egne bøker med ord, tegninger, bilder, lyder og tegneserier.
+Den virker uten internett når den først er åpnet.
+Alt blir på denne enheten. Ingen andre kan se bøkene dine.
+Om Chapbook
+Bunn
+Midt
+Venstre
+Midt
+Høyre
+Topp
+Bred
+Høy
+Kvadrat
+Lyd lagt til!
+Slutt
+Lyden kunne ikke legges til.
+Ingen mikrofon. Sjekk at Chapbook får bruke den.
+Ta opp
+Lagrer lyd…
+Lyden ble gjort mindre: {delta}
+Start
+Stopp
+Trykk for å spille
+Klipp lyden
+Velg en lydfil
+Retning
+Farge
+Fyll siden
+Vis hele bildet
+Fra
+Regnbueovergang
+Mønster
+Mønsterfarge
+Bilde
+Én farge
+Bakgrunn
+Til
+Lyd
+Bilde
+Tegning
+Form
+Pil
+Sirkel
+Strek
+Boks
+Snakkeboble
+Bang!
+Tankeboble
+Tekst
+Om denne boka
+Tilbake til bokhylla
+Lagre / del
+Les
+Størrelse: {size}
+Boka mi
+Ingen
+Bølgete
+Tykk
+Tynn
+Avbryt
+Klippet av
+Lukk
+Velg hvilken som helst farge
+Ingen farge
+Ramme
+Rammefarge
+{n} ruter
+Mellomrom mellom rutene
+Tegneserieruter
+Klipp bunnen
+Klipp venstre
+Klipp høyre
+Klipp toppen
+Ferdig
+Last ned .chapbook-fil
+Fila ligger i nedlastingene dine.
+Lagring virket ikke. Prøv igjen.
+En .chapbook-fil tar vare på alt: sider, bilder og lyder. Du kan åpne den igjen senere.
+Bokfil
+På iPad og iPhone havner fila under Nedlastinger i Filer-appen.
+Lagre igjen
+Lagre som ny fil
+Lagre fil
+Lagret!
+Lagre og del
+Beskriv bildet
+Det hjelper folk som ikke kan se bildet.
+Hva er på bildet?
+Fortell om bildet ditt
+Ramme
+Rammefarge
+Klipp kantene
+Bildet kunne ikke legges til.
+Bildet ble gjort mindre: {delta}
+Gjør bildet klart…
+Bytt bilde
+Bildet er for stort (over 25 MB).
+Denne bokfila er ødelagt.
+Boka står i bokhylla di!
+Denne fila er ikke en Chapbook-bok.
+Boka ble laget med en nyere Chapbook. Oppdater appen først.
+Dette er ikke en .chapbook-fil.
+Installer
+Tips: trykk på Del og så «Legg til på Hjem-skjerm» for å ha Chapbook som en app.
+Tegneserie
+Ruter, snakkebobler og BANG!
+Dagbok
+Skriv om dagene dine
+Forskerbok
+Forsøk, notater og bilder
+Bildebok
+Store bilder og kort tekst
+Senere
+Dette åpner en nettside utenfor Chapbook.
+Åpne lenke
+Åpne lenken?
+Boka er fortsatt lagret på denne enheten. Lukke den nå?
+Lukk uten å lagre en fil
+Ja, lukk
+Boka er lagret og lukket. Puh!
+Den åpne boka di bruker omtrent {used} av {budget}. Hvis den blir for full, kan appen bli treg.
+Lagre fil og lukk
+Det var ikke nok plass. Lukk noe og prøv igjen.
+Full!
+Boka er veldig stor nå. Lagre den som fil og lukk den så ingenting blir borte.
+Minnet er nesten fullt
+Minne: {used} av {budget}
+Blir fullt
+Boka di blir stor. Lagre den kanskje som fil snart.
+Ikke nå
+OK
+Minnet er for fullt til å lage PDF. Lagre og lukk boka først.
+Prøver igjen med mindre minne…
+Denne enheten har brukt {usage} av {quota} til apper.
+Minne
+Hvilken som helst stemme
+Stemmene avhenger av enheten din. Noen språk kan høres rare ut.
+Denne siden har ingen ord å lese ennå.
+Skriv hva siden skal si når den leses høyt.
+Språk
+Lytt
+Fant ingen stemmer for dette språket.
+Les høyt
+Høytlesingstekst
+Les høyt
+Denne enheten kan ikke lese høyt.
+Stemme
+Navnet ditt
+Hvem som skrev boka
+Lag boka!
+Ny bok
+Hva slags bok?
+Sider
+Tegneserieruter per side
+Boka di blir på denne enheten. Ingen andre kan se den.
+Sidens form
+Tittel
+Hva heter boka di?
+OK
+Legg til en side
+Side
+Forside
+Slett side
+Alt på denne siden forsvinner.
+Slette denne siden?
+Kopier side
+Sidetype
+Lag tegneserieside
+Lag fri side
+Tegneserierutene forsvinner, men tingene dine blir på siden.
+Ja, fjern rutene
+Side {n}
+Sider
+Den siste ruta kan ikke slettes.
+Slett rute
+Flytt fram
+Dra i de rosa prikkene for å gjøre rutene større eller mindre.
+Flytt bak
+Del på tvers
+Del på langs
+Rute {n}
+Ruter
+Prikker
+Rutenett
+Linjer
+Striper
+PDF klar ({size})
+Omtrent {size}
+PDF-en virket ikke. Prøv «Mindre fil».
+Mindre fil
+Lag PDF
+Lager PDF-en din…
+Beste kvalitet
+Side {n} av {m}
+En PDF kan skrives ut eller sendes til andre. Den kan ikke endres.
+PDF for utskrift
+Boka er veldig stor. «Mindre fil» er valgt.
+Tegner
+Viskelær
+Visker ut
+Tegn med fingeren eller en penn.
+Penn
+Tykkelse
+Ta et bilde
+Bilder blir gjort mindre så boka di ikke blir for stor.
+Velg et bilde
+Farge
+Runde hjørner
+Fyll
+Strek
+Lenke
+Gjennomsiktig
+Tykkelse
+Tilbake
+Neste side
+{n} / {m}
+Forrige side
+Gjør om
+Lagre
+Ikke lagret!
+Lagret
+Lagrer…
+Plassering
+Slett
+Kopier
+Lim sammen
+Lås
+{n} ting
+Ta fra hverandre
+Lås opp
+Innstillinger
+Lettleste bokstaver
+Språk
+Lesing
+Farger
+stor
+Slett
+«{title}» blir slettet for alltid. Lagre en fil først hvis du vil beholde den.
+Slette boka?
+Ja, slett
+Rediger
+Trykk på «Ny bok» for å lage din første!
+Bokhylla di er tom
+Åpne en bokfil
+Lag bøker med ord, tegninger, bilder, lyder og tegneserier.
+Ny bok
+Åpne {title}
+Åpnet {date}
+Sorter
+Nyeste
+Største
+Bokhylla mi
+Fet
+Tekstfarge
+Skriv
+Bokstaver
+Marker
+Skrå
+Kant
+BANG!
+Størrelse
+Automatisk
+Mørk
+Lys
+Bobler
+Tegn
+Velg flere
+Side
+Bilde
+Lydeffekt
+Former
+Lyd
+Tekst
+Verktøy
+Angre
+Bakerst
+Ett bak
+Forrest
+Ett fram

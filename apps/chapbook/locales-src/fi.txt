@@ -1,0 +1,281 @@
+Chapbook on tehty yhteistyössä Andrea the WhaleBearin kanssa
+Tallenna kirjasi .chapbook-tiedostoksi, niin se pysyy tallessa tai voit siirtää sen toiselle laitteelle.
+Tee omia kirjoja sanoilla, piirroksilla, kuvilla, äänillä ja sarjakuvilla.
+Se toimii ilman nettiä, kun se on kerran avattu.
+Kaikki pysyy tällä laitteella. Kukaan muu ei näe kirjojasi.
+Tietoa Chapbookista
+Alas
+Keskelle
+Vasemmalle
+Keskelle
+Oikealle
+Ylös
+Leveä
+Korkea
+Neliö
+Ääni lisätty!
+Loppu
+Ääntä ei voitu lisätä.
+Ei mikrofonia. Tarkista, että Chapbook saa käyttää sitä.
+Nauhoita
+Tallennetaan ääntä…
+Ääni pieneni: {delta}
+Alku
+Seis
+Napauta kuunnellaksesi
+Leikkaa ääntä
+Valitse äänitiedosto
+Suunta
+Väri
+Täytä sivu
+Näytä koko kuva
+Mistä
+Sateenkaariliukuväri
+Kuvio
+Kuvion väri
+Kuva
+Yksi väri
+Tausta
+Mihin
+Ääni
+Kuva
+Piirros
+Muoto
+Nuoli
+Ympyrä
+Viiva
+Laatikko
+Puhekupla
+Pam!
+Ajatuskupla
+Teksti
+Tietoa kirjasta
+Takaisin kirjahyllyyn
+Tallenna / jaa
+Lue
+Koko: {size}
+Minun kirjani
+Ei mitään
+Heiluva
+Paksu
+Ohut
+Peruuta
+Leikattu
+Sulje
+Valitse mikä tahansa väri
+Ei väriä
+Kehys
+Kehyksen väri
+{n} ruutua
+Väli ruutujen välissä
+Sarjakuvaruudut
+Leikkaa alhaalta
+Leikkaa vasemmalta
+Leikkaa oikealta
+Leikkaa ylhäältä
+Valmis
+Lataa .chapbook-tiedosto
+Tiedosto on latauksissasi.
+Tallennus ei onnistunut. Yritä uudelleen.
+.chapbook-tiedostossa on kaikki: sivut, kuvat ja äänet. Voit avata sen myöhemmin uudelleen.
+Kirjatiedosto
+iPadissa ja iPhonessa tiedosto menee Tiedostot-apin Lataukset-kansioon.
+Tallenna uudelleen
+Tallenna uutena tiedostona
+Tallenna tiedosto
+Tallennettu!
+Tallenna ja jaa
+Kuvaile kuvaa
+Tämä auttaa ihmisiä, jotka eivät näe kuvaa.
+Mitä kuvassa on?
+Kerro kuvastasi
+Kehys
+Kehyksen väri
+Leikkaa reunoja
+Kuvaa ei voitu lisätä.
+Kuva pieneni: {delta}
+Valmistellaan kuvaa…
+Vaihda kuva
+Kuva on liian iso (yli 25 Mt).
+Tämä kirjatiedosto on rikki.
+Kirja on kirjahyllyssäsi!
+Tämä tiedosto ei ole Chapbook-kirja.
+Kirja tehtiin uudemmalla Chapbookilla. Päivitä sovellus ensin.
+Tämä ei ole .chapbook-tiedosto.
+Asenna
+Vinkki: napauta Jaa ja sitten ”Lisää Koti-valikkoon”, niin Chapbook on kuin sovellus.
+Sarjakuva
+Ruutuja, puhekuplia ja PAM!
+Päiväkirja
+Kirjoita päivistäsi
+Tutkijan kirja
+Kokeita, muistiinpanoja ja kuvia
+Kuvakirja
+Isoja kuvia ja vähän tekstiä
+Myöhemmin
+Tämä avaa nettisivun Chapbookin ulkopuolella.
+Avaa linkki
+Avataanko linkki?
+Kirja on yhä tallessa tällä laitteella. Suljetaanko se nyt?
+Sulje tallentamatta tiedostoa
+Kyllä, sulje
+Kirja tallennettu ja suljettu. Huh!
+Avoin kirjasi käyttää noin {used} / {budget}. Jos se täyttyy liikaa, sovellus voi hidastua.
+Tallenna tiedosto ja sulje
+Tilaa ei ollut tarpeeksi. Sulje jotain ja yritä uudelleen.
+Täynnä!
+Kirja on nyt tosi iso. Tallenna se tiedostoksi ja sulje se, ettei mitään katoa.
+Muisti on melkein täynnä
+Muisti: {used} / {budget}
+Täyttymässä
+Kirjasi kasvaa isoksi. Tallenna se pian tiedostoksi.
+Ei nyt
+OK
+Muisti on liian täynnä PDF:n tekoon. Tallenna ja sulje kirja ensin.
+Yritetään uudelleen pienemmällä muistilla…
+Tämä laite käyttää {usage} / {quota} sovelluksille.
+Muisti
+Mikä tahansa ääni
+Äänet riippuvat laitteestasi. Jotkut kielet voivat kuulostaa hassuilta.
+Tällä sivulla ei ole vielä luettavaa.
+Kirjoita, mitä sivu sanoo, kun se luetaan ääneen.
+Kieli
+Kuuntele
+Tälle kielelle ei löytynyt ääniä.
+Lue ääneen
+Ääneen luettava teksti
+Lue ääneen
+Tämä laite ei osaa lukea ääneen.
+Ääni
+Nimesi
+Kuka kirjan kirjoitti
+Tee kirja!
+Uusi kirja
+Millainen kirja?
+Sivut
+Sarjakuvaruutuja sivulla
+Kirjasi pysyy tällä laitteella. Kukaan muu ei näe sitä.
+Sivun muoto
+Nimi
+Mikä kirjasi nimi on?
+OK
+Lisää sivu
+Sivu
+Kansi
+Poista sivu
+Kaikki tällä sivulla katoaa.
+Poistetaanko tämä sivu?
+Kopioi sivu
+Sivun tyyppi
+Tee sarjakuvasivu
+Tee vapaa sivu
+Sarjakuvaruudut katoavat, mutta tavarasi jäävät sivulle.
+Kyllä, poista ruudut
+Sivu {n}
+Sivut
+Viimeistä ruutua ei voi poistaa.
+Poista ruutu
+Siirrä aiemmaksi
+Vedä vaaleanpunaisista pisteistä, niin ruudut kasvavat tai pienenevät.
+Siirrä myöhemmäksi
+Jaa vaakaan
+Jaa pystyyn
+Ruutu {n}
+Ruudut
+Pallot
+Ruudukko
+Viivat
+Raidat
+PDF valmis ({size})
+Noin {size}
+PDF ei onnistunut. Kokeile ”Pienempi tiedosto”.
+Pienempi tiedosto
+Tee PDF
+Teen PDF:ää…
+Paras laatu
+Sivu {n} / {m}
+PDF:n voi tulostaa tai lähettää muille. Sitä ei voi muokata.
+PDF tulostamiseen
+Kirja on tosi iso. ”Pienempi tiedosto” on valittu.
+Piirretään
+Pyyhekumi
+Pyyhitään
+Piirrä sormella tai kynällä.
+Kynä
+Paksuus
+Ota kuva
+Kuvia pienennetään, jotta kirjasta ei tule liian iso.
+Valitse kuva
+Väri
+Pyöreät kulmat
+Täyttö
+Viiva
+Linkki
+Läpinäkyvä
+Paksuus
+Takaisin
+Seuraava sivu
+{n} / {m}
+Edellinen sivu
+Tee uudelleen
+Tallenna
+Ei tallennettu!
+Tallennettu
+Tallennetaan…
+Järjestä
+Poista
+Kopioi
+Liimaa yhteen
+Lukitse
+{n} juttua
+Irrota
+Avaa lukitus
+Asetukset
+Helppolukuiset kirjaimet
+Kieli
+Lukeminen
+Värit
+iso
+Poista
+”{title}” poistetaan ikuisiksi ajoiksi. Tallenna ensin tiedosto, jos haluat pitää sen.
+Poistetaanko kirja?
+Kyllä, poista
+Muokkaa
+Napauta ”Uusi kirja” ja tee ensimmäinen!
+Kirjahyllysi on tyhjä
+Avaa kirjatiedosto
+Tee kirjoja sanoilla, piirroksilla, kuvilla, äänillä ja sarjakuvilla.
+Uusi kirja
+Avaa {title}
+Avattu {date}
+Järjestä
+Uusimmat
+Suurimmat
+Minun kirjahyllyni
+Lihavoitu
+Tekstin väri
+Kirjoita
+Kirjaimet
+Korosta
+Kalteva
+Ääriviiva
+PAM!
+Koko
+Automaattinen
+Tumma
+Vaalea
+Kuplat
+Piirrä
+Valitse monta
+Sivu
+Kuva
+Ääniefekti
+Muodot
+Ääni
+Teksti
+Työkalut
+Kumoa
+Taimmaiseksi
+Yksi taakse
+Päällimmäiseksi
+Yksi eteen

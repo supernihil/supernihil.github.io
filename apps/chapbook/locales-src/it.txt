@@ -1,0 +1,281 @@
+Chapbook è creato in collaborazione con Andrea the WhaleBear
+Salva il tuo libro come file .chapbook per tenerlo al sicuro o spostarlo su un altro dispositivo.
+Crea i tuoi libri con parole, disegni, foto, suoni e fumetti.
+Funziona senza internet dopo la prima apertura.
+Tutto resta su questo dispositivo. Nessun altro può vedere i tuoi libri.
+Informazioni su Chapbook
+In basso
+Al centro
+A sinistra
+Al centro
+A destra
+In alto
+Largo
+Alto
+Quadrato
+Suono aggiunto!
+Fine
+Non è stato possibile aggiungere il suono.
+Nessun microfono. Controlla che Chapbook possa usarlo.
+Registra
+Salvo il suono…
+Suono rimpicciolito: {delta}
+Inizio
+Stop
+Tocca per ascoltare
+Taglia il suono
+Scegli un file audio
+Direzione
+Colore
+Riempi la pagina
+Mostra tutta la foto
+Da
+Sfumatura arcobaleno
+Motivo
+Colore del motivo
+Foto
+Un colore
+Sfondo
+A
+Suono
+Immagine
+Disegno
+Forma
+Freccia
+Cerchio
+Linea
+Riquadro
+Fumetto
+Bum!
+Nuvoletta pensiero
+Testo
+Informazioni sul libro
+Torna alla libreria
+Salva / condividi
+Leggi
+Dimensione: {size}
+Il mio libro
+Nessuno
+Tremolante
+Spesso
+Sottile
+Annulla
+Tagliato
+Chiudi
+Scegli un colore qualsiasi
+Nessun colore
+Cornice
+Colore della cornice
+{n} vignette
+Spazio tra le vignette
+Vignette
+Taglia sotto
+Taglia a sinistra
+Taglia a destra
+Taglia sopra
+Fatto
+Scarica il file .chapbook
+Il file è nei tuoi download.
+Il salvataggio non è riuscito. Riprova.
+Un file .chapbook conserva tutto: pagine, foto e suoni. Puoi riaprirlo più tardi.
+File del libro
+Su iPad e iPhone il file va in Download nell'app File.
+Salva di nuovo
+Salva come nuovo file
+Salva file
+Salvato!
+Salva e condividi
+Descrivi l'immagine
+Aiuta chi non può vedere l'immagine.
+Cosa c'è nell'immagine?
+Raccontaci la tua immagine
+Cornice
+Colore della cornice
+Taglia i bordi
+Non è stato possibile aggiungere l'immagine.
+Immagine rimpicciolita: {delta}
+Preparo l'immagine…
+Cambia immagine
+L'immagine è troppo grande (più di 25 MB).
+Questo file del libro è rotto.
+Il libro è nella tua libreria!
+Questo file non è un libro Chapbook.
+Questo libro è stato fatto con un Chapbook più nuovo. Aggiorna prima l'app.
+Questo non è un file .chapbook.
+Installa
+Consiglio: tocca Condividi e poi «Aggiungi alla schermata Home» per avere Chapbook come un'app.
+Fumetto
+Vignette, nuvolette e BUM!
+Diario
+Scrivi delle tue giornate
+Quaderno di scienze
+Esperimenti, appunti e foto
+Libro illustrato
+Immagini grandi e testo breve
+Dopo
+Questo apre una pagina web fuori da Chapbook.
+Apri il link
+Aprire il link?
+Il libro resta salvato su questo dispositivo. Chiuderlo adesso?
+Chiudi senza salvare un file
+Sì, chiudi
+Libro salvato e chiuso. Uff!
+Il tuo libro aperto usa circa {used} su {budget}. Se è troppo pieno, l'app può rallentare.
+Salva file e chiudi
+Non c'era abbastanza spazio. Chiudi qualcosa e riprova.
+Pieno!
+Questo libro ora è molto grande. Salvalo come file e chiudilo, così non si perde niente.
+La memoria è quasi piena
+Memoria: {used} su {budget}
+Quasi pieno
+Il tuo libro sta diventando grande. Salvalo presto come file.
+Non ora
+OK
+La memoria è troppo piena per fare un PDF. Salva e chiudi prima il libro.
+Riprovo con meno memoria…
+Questo dispositivo usa {usage} su {quota} per le app.
+Memoria
+Qualsiasi voce
+Le voci dipendono dal tuo dispositivo. Alcune lingue possono suonare buffe.
+Questa pagina non ha ancora parole da leggere.
+Scrivi cosa deve dire la pagina quando viene letta ad alta voce.
+Lingua
+Ascolta
+Nessuna voce trovata per questa lingua.
+Leggi ad alta voce
+Testo da leggere
+Leggi ad alta voce
+Questo dispositivo non sa leggere ad alta voce.
+Voce
+Il tuo nome
+Chi ha scritto il libro
+Crea il libro!
+Nuovo libro
+Che tipo di libro?
+Pagine
+Vignette per pagina
+Il tuo libro resta su questo dispositivo. Nessun altro può vederlo.
+Forma della pagina
+Titolo
+Come si chiama il tuo libro?
+OK
+Aggiungi una pagina
+Pagina
+Copertina
+Elimina pagina
+Tutto ciò che c'è su questa pagina sparirà.
+Eliminare questa pagina?
+Copia pagina
+Tipo di pagina
+Crea pagina a fumetti
+Crea pagina libera
+Le vignette spariscono, ma le tue cose restano sulla pagina.
+Sì, togli le vignette
+Pagina {n}
+Pagine
+L'ultima vignetta non si può eliminare.
+Elimina vignetta
+Sposta prima
+Trascina i puntini rosa per ingrandire o rimpicciolire le vignette.
+Sposta dopo
+Dividi in larghezza
+Dividi in altezza
+Vignetta {n}
+Quadretti
+Pois
+Griglia
+Righe
+Strisce
+PDF pronto ({size})
+Circa {size}
+Il PDF non è riuscito. Prova «File più piccolo».
+File più piccolo
+Crea PDF
+Creo il tuo PDF…
+Qualità migliore
+Pagina {n} di {m}
+Un PDF si può stampare o mandare ad altri. Non si può modificare.
+PDF da stampare
+Questo libro è molto grande. È scelto «File più piccolo».
+Disegno
+Gomma
+Cancello
+Disegna con il dito o una penna.
+Penna
+Spessore
+Scatta una foto
+Le foto vengono rimpicciolite così il libro non diventa troppo grande.
+Scegli una foto
+Colore
+Angoli arrotondati
+Riempimento
+Linea
+Link
+Trasparente
+Spessore
+Indietro
+Pagina successiva
+{n} / {m}
+Pagina precedente
+Ripeti
+Salva
+Non salvato!
+Salvato
+Salvataggio…
+Disponi
+Elimina
+Copia
+Incolla insieme
+Blocca
+{n} cose
+Separa
+Sblocca
+Impostazioni
+Lettere facili da leggere
+Lingua
+Lettura
+Colori
+grande
+Elimina
+«{title}» sarà eliminato per sempre. Salva prima un file se vuoi tenerlo.
+Eliminare il libro?
+Sì, elimina
+Modifica
+Tocca «Nuovo libro» per creare il primo!
+La tua libreria è vuota
+Apri un file libro
+Crea libri con parole, disegni, foto, suoni e fumetti.
+Nuovo libro
+Apri {title}
+Aperto il {date}
+Ordina
+Più recenti
+Più grandi
+La mia libreria
+Grassetto
+Colore del testo
+Scrivi
+Lettere
+Evidenzia
+Inclinato
+Contorno
+BUM!
+Dimensione
+Automatico
+Scuro
+Chiaro
+Nuvolette
+Disegna
+Scegli più cose
+Pagina
+Foto
+Effetto sonoro
+Forme
+Suono
+Testo
+Strumenti
+Annulla
+In fondo
+Uno indietro
+Davanti a tutto
+Uno avanti

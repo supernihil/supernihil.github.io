@@ -1,0 +1,281 @@
+O Chapbook foi criado em colaboração com Andrea the WhaleBear
+Guarda o teu livro como ficheiro .chapbook para o manter seguro ou passá-lo para outro aparelho.
+Faz os teus próprios livros com palavras, desenhos, fotos, sons e banda desenhada.
+Funciona sem internet depois de aberto uma vez.
+Tudo fica neste aparelho. Mais ninguém pode ver os teus livros.
+Sobre o Chapbook
+Em baixo
+Ao meio
+À esquerda
+Ao meio
+À direita
+Em cima
+Largo
+Alto
+Quadrado
+Som adicionado!
+Fim
+Não foi possível adicionar o som.
+Sem microfone. Vê se o Chapbook o pode usar.
+Gravar
+A guardar o som…
+Som ficou mais pequeno: {delta}
+Início
+Parar
+Toca para ouvir
+Cortar o som
+Escolher um ficheiro de som
+Direção
+Cor
+Encher a página
+Mostrar a foto toda
+De
+Degradê arco-íris
+Padrão
+Cor do padrão
+Foto
+Uma cor
+Fundo
+Para
+Som
+Imagem
+Desenho
+Forma
+Seta
+Círculo
+Linha
+Caixa
+Balão de fala
+Bum!
+Balão de pensamento
+Texto
+Sobre este livro
+Voltar à estante
+Guardar / partilhar
+Ler
+Tamanho: {size}
+O meu livro
+Nenhum
+Tremido
+Grosso
+Fino
+Cancelar
+Cortado
+Fechar
+Escolher qualquer cor
+Sem cor
+Moldura
+Cor da moldura
+{n} quadradinhos
+Espaço entre quadradinhos
+Quadradinhos de BD
+Cortar em baixo
+Cortar à esquerda
+Cortar à direita
+Cortar em cima
+Feito
+Descarregar ficheiro .chapbook
+O ficheiro está nas tuas transferências.
+Não deu para guardar. Tenta outra vez.
+Um ficheiro .chapbook guarda tudo: páginas, fotos e sons. Podes abri-lo outra vez mais tarde.
+Ficheiro do livro
+No iPad e no iPhone o ficheiro vai para Transferências na app Ficheiros.
+Guardar outra vez
+Guardar como ficheiro novo
+Guardar ficheiro
+Guardado!
+Guardar e partilhar
+Descreve a imagem
+Isto ajuda as pessoas que não conseguem ver a imagem.
+O que há na imagem?
+Fala-nos da tua imagem
+Moldura
+Cor da moldura
+Cortar as margens
+Não foi possível adicionar a imagem.
+Imagem ficou mais pequena: {delta}
+A preparar a imagem…
+Trocar imagem
+Essa imagem é grande demais (mais de 25 MB).
+Este ficheiro de livro está estragado.
+O livro está na tua estante!
+Este ficheiro não é um livro do Chapbook.
+Este livro foi feito com um Chapbook mais novo. Atualiza a app primeiro.
+Isto não é um ficheiro .chapbook.
+Instalar
+Dica: toca em Partilhar e depois em «Adicionar ao ecrã principal» para teres o Chapbook como app.
+Banda desenhada
+Quadradinhos, balões e BUM!
+Diário
+Escreve sobre os teus dias
+Caderno de ciências
+Experiências, notas e fotos
+Livro ilustrado
+Imagens grandes e texto curto
+Mais tarde
+Isto abre uma página web fora do Chapbook.
+Abrir ligação
+Abrir a ligação?
+O livro continua guardado neste aparelho. Fechar agora?
+Fechar sem guardar ficheiro
+Sim, fechar
+Livro guardado e fechado. Ufa!
+O teu livro aberto usa cerca de {used} de {budget}. Se ficar cheio demais, a app pode ficar lenta.
+Guardar ficheiro e fechar
+Não havia espaço suficiente. Fecha alguma coisa e tenta outra vez.
+Cheio!
+Este livro está muito grande. Guarda-o como ficheiro e fecha-o para não perder nada.
+A memória está quase cheia
+Memória: {used} de {budget}
+Quase cheio
+O teu livro está a ficar grande. Guarda-o em breve como ficheiro.
+Agora não
+OK
+A memória está cheia demais para fazer um PDF. Guarda e fecha o livro primeiro.
+A tentar outra vez com menos memória…
+Este aparelho usa {usage} de {quota} para apps.
+Memória
+Qualquer voz
+As vozes dependem do teu aparelho. Algumas línguas podem soar engraçadas.
+Esta página ainda não tem palavras para ler.
+Escreve o que a página deve dizer quando for lida em voz alta.
+Língua
+Ouvir
+Não há vozes para esta língua.
+Ler em voz alta
+Texto para ler
+Ler em voz alta
+Este aparelho não consegue ler em voz alta.
+Voz
+O teu nome
+Quem escreveu o livro
+Criar o livro!
+Livro novo
+Que tipo de livro?
+Páginas
+Quadradinhos por página
+O teu livro fica neste aparelho. Mais ninguém o pode ver.
+Forma da página
+Título
+Como se chama o teu livro?
+OK
+Adicionar uma página
+Página
+Capa
+Apagar página
+Tudo nesta página vai desaparecer.
+Apagar esta página?
+Copiar página
+Tipo de página
+Fazer página de BD
+Fazer página livre
+Os quadradinhos desaparecem, mas as tuas coisas ficam na página.
+Sim, tirar quadradinhos
+Página {n}
+Páginas
+O último quadradinho não pode ser apagado.
+Apagar quadradinho
+Mover para antes
+Arrasta os pontos cor-de-rosa para aumentar ou diminuir os quadradinhos.
+Mover para depois
+Dividir na largura
+Dividir na altura
+Quadradinho {n}
+Xadrez
+Bolinhas
+Grelha
+Linhas
+Riscas
+PDF pronto ({size})
+Cerca de {size}
+O PDF não funcionou. Experimenta «Ficheiro mais pequeno».
+Ficheiro mais pequeno
+Fazer PDF
+A fazer o teu PDF…
+Melhor qualidade
+Página {n} de {m}
+Um PDF pode ser impresso ou enviado. Não pode ser alterado.
+PDF para imprimir
+Este livro é muito grande. Foi escolhido «Ficheiro mais pequeno».
+A desenhar
+Borracha
+A apagar
+Desenha com o dedo ou uma caneta.
+Caneta
+Espessura
+Tirar uma foto
+As fotos ficam mais pequenas para o teu livro não ficar grande demais.
+Escolher uma foto
+Cor
+Cantos redondos
+Preenchimento
+Linha
+Ligação
+Transparente
+Espessura
+Voltar
+Página seguinte
+{n} / {m}
+Página anterior
+Refazer
+Guardar
+Não guardado!
+Guardado
+A guardar…
+Arrumar
+Apagar
+Copiar
+Colar juntos
+Trancar
+{n} coisas
+Separar
+Destrancar
+Definições
+Letras fáceis de ler
+Língua
+Leitura
+Cores
+grande
+Apagar
+«{title}» vai ser apagado para sempre. Guarda primeiro um ficheiro se o quiseres manter.
+Apagar o livro?
+Sim, apagar
+Editar
+Toca em «Livro novo» para fazeres o primeiro!
+A tua estante está vazia
+Abrir ficheiro de livro
+Faz livros com palavras, desenhos, fotos, sons e banda desenhada.
+Livro novo
+Abrir {title}
+Aberto a {date}
+Ordenar
+Mais novos
+Maiores
+A minha estante
+Negrito
+Cor do texto
+Escrever
+Letras
+Destacar
+Inclinado
+Contorno
+BUM!
+Tamanho
+Automático
+Escuro
+Claro
+Balões
+Desenhar
+Escolher vários
+Página
+Foto
+Efeito sonoro
+Formas
+Som
+Texto
+Ferramentas
+Desfazer
+Para trás de tudo
+Um para trás
+Para a frente de tudo
+Um para a frente

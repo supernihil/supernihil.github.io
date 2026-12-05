@@ -1,0 +1,281 @@
+Chapbook powstał we współpracy z Andrea the WhaleBear
+Zapisz książkę jako plik .chapbook, żeby była bezpieczna albo żeby przenieść ją na inne urządzenie.
+Twórz własne książki ze słowami, rysunkami, zdjęciami, dźwiękami i komiksami.
+Działa bez internetu, gdy raz go otworzysz.
+Wszystko zostaje na tym urządzeniu. Nikt inny nie widzi twoich książek.
+O Chapbooku
+Na dół
+Na środek
+Do lewej
+Na środek
+Do prawej
+Na górę
+Szeroka
+Wysoka
+Kwadrat
+Dźwięk dodany!
+Koniec
+Nie udało się dodać dźwięku.
+Brak mikrofonu. Sprawdź, czy Chapbook może go używać.
+Nagraj
+Zapisuję dźwięk…
+Dźwięk jest mniejszy: {delta}
+Początek
+Stop
+Dotknij, żeby odtworzyć
+Przytnij dźwięk
+Wybierz plik dźwiękowy
+Kierunek
+Kolor
+Wypełnij stronę
+Pokaż całe zdjęcie
+Od
+Tęczowe przejście
+Wzór
+Kolor wzoru
+Zdjęcie
+Jeden kolor
+Tło
+Do
+Dźwięk
+Obrazek
+Rysunek
+Kształt
+Strzałka
+Koło
+Linia
+Prostokąt
+Dymek
+Bum!
+Chmurka myśli
+Tekst
+O tej książce
+Wróć na półkę
+Zapisz / udostępnij
+Czytaj
+Rozmiar: {size}
+Moja książka
+Brak
+Falista
+Gruba
+Cienka
+Anuluj
+Ucięte
+Zamknij
+Wybierz dowolny kolor
+Bez koloru
+Ramka
+Kolor ramki
+{n} kadry
+Odstęp między kadrami
+Kadry komiksu
+Przytnij dół
+Przytnij lewo
+Przytnij prawo
+Przytnij górę
+Gotowe
+Pobierz plik .chapbook
+Plik jest w pobranych.
+Nie udało się zapisać. Spróbuj jeszcze raz.
+Plik .chapbook zachowuje wszystko: strony, zdjęcia i dźwięki. Możesz go później znowu otworzyć.
+Plik książki
+Na iPadzie i iPhonie plik trafia do Pobranych w aplikacji Pliki.
+Zapisz ponownie
+Zapisz jako nowy plik
+Zapisz plik
+Zapisano!
+Zapisz i udostępnij
+Opisz obrazek
+To pomaga osobom, które nie widzą obrazka.
+Co jest na obrazku?
+Opowiedz o swoim obrazku
+Ramka
+Kolor ramki
+Przytnij brzegi
+Nie udało się dodać obrazka.
+Obrazek jest mniejszy: {delta}
+Przygotowuję obrazek…
+Zamień obrazek
+Ten obrazek jest za duży (ponad 25 MB).
+Ten plik książki jest uszkodzony.
+Książka jest na twojej półce!
+Ten plik nie jest książką Chapbook.
+Ta książka powstała w nowszym Chapbooku. Najpierw zaktualizuj aplikację.
+To nie jest plik .chapbook.
+Zainstaluj
+Wskazówka: dotknij Udostępnij, a potem „Do ekranu początkowego”, żeby mieć Chapbook jak aplikację.
+Komiks
+Kadry, dymki i BUM!
+Pamiętnik
+Pisz o swoich dniach
+Zeszyt badacza
+Doświadczenia, notatki i zdjęcia
+Książka obrazkowa
+Duże obrazki i krótki tekst
+Później
+To otworzy stronę internetową poza Chapbookiem.
+Otwórz link
+Otworzyć link?
+Książka nadal jest zapisana na tym urządzeniu. Zamknąć ją teraz?
+Zamknij bez zapisywania pliku
+Tak, zamknij
+Książka zapisana i zamknięta. Uff!
+Twoja otwarta książka zajmuje około {used} z {budget}. Gdy będzie za pełno, aplikacja może zwolnić.
+Zapisz plik i zamknij
+Zabrakło miejsca. Zamknij coś i spróbuj jeszcze raz.
+Pełno!
+Ta książka jest już bardzo duża. Zapisz ją jako plik i zamknij, żeby nic nie zginęło.
+Pamięć jest prawie pełna
+Pamięć: {used} z {budget}
+Robi się pełno
+Twoja książka robi się duża. Zapisz ją wkrótce jako plik.
+Nie teraz
+OK
+Pamięć jest za pełna, żeby zrobić PDF. Najpierw zapisz i zamknij książkę.
+Próbuję jeszcze raz z mniejszą pamięcią…
+To urządzenie używa {usage} z {quota} na aplikacje.
+Pamięć
+Dowolny głos
+Głosy zależą od urządzenia. Niektóre języki mogą brzmieć zabawnie.
+Na tej stronie nie ma jeszcze słów do czytania.
+Napisz, co strona ma powiedzieć, gdy będzie czytana na głos.
+Język
+Posłuchaj
+Brak głosów dla tego języka.
+Czytaj na głos
+Tekst do czytania
+Czytaj na głos
+To urządzenie nie umie czytać na głos.
+Głos
+Twoje imię
+Kto napisał książkę
+Zrób książkę!
+Nowa książka
+Jaka to książka?
+Strony
+Kadry na stronie
+Twoja książka zostaje na tym urządzeniu. Nikt inny jej nie widzi.
+Kształt strony
+Tytuł
+Jak nazywa się twoja książka?
+OK
+Dodaj stronę
+Strona
+Okładka
+Usuń stronę
+Wszystko na tej stronie zniknie.
+Usunąć tę stronę?
+Kopiuj stronę
+Rodzaj strony
+Zrób stronę komiksu
+Zrób wolną stronę
+Kadry znikną, ale twoje rzeczy zostaną na stronie.
+Tak, usuń kadry
+Strona {n}
+Strony
+Ostatniego kadru nie można usunąć.
+Usuń kadr
+Przesuń wcześniej
+Przeciągnij różowe kropki, żeby powiększyć albo zmniejszyć kadry.
+Przesuń później
+Podziel w poprzek
+Podziel wzdłuż
+Kadr {n}
+Kratka
+Kropki
+Siatka
+Linie
+Paski
+PDF gotowy ({size})
+Około {size}
+PDF się nie udał. Spróbuj „Mniejszy plik”.
+Mniejszy plik
+Zrób PDF
+Robię twój PDF…
+Najlepsza jakość
+Strona {n} z {m}
+PDF można wydrukować albo wysłać. Nie można go zmieniać.
+PDF do druku
+Ta książka jest bardzo duża. Wybrano „Mniejszy plik”.
+Rysowanie
+Gumka
+Gumowanie
+Rysuj palcem albo rysikiem.
+Pisak
+Grubość
+Zrób zdjęcie
+Zdjęcia są zmniejszane, żeby książka nie była za duża.
+Wybierz zdjęcie
+Kolor
+Zaokrąglone rogi
+Wypełnienie
+Linia
+Link
+Przezroczystość
+Grubość
+Wróć
+Następna strona
+{n} / {m}
+Poprzednia strona
+Ponów
+Zapisz
+Nie zapisano!
+Zapisano
+Zapisuję…
+Ułóż
+Usuń
+Kopiuj
+Sklej razem
+Zablokuj
+{n} rzeczy
+Rozklej
+Odblokuj
+Ustawienia
+Litery łatwe do czytania
+Język
+Czytanie
+Kolory
+duża
+Usuń
+„{title}” zniknie na zawsze. Najpierw zapisz plik, jeśli chcesz go zatrzymać.
+Usunąć książkę?
+Tak, usuń
+Edytuj
+Dotknij „Nowa książka”, żeby zrobić pierwszą!
+Twoja półka jest pusta
+Otwórz plik książki
+Twórz książki ze słowami, rysunkami, zdjęciami, dźwiękami i komiksami.
+Nowa książka
+Otwórz {title}
+Otwarta {date}
+Sortuj
+Najnowsze
+Największe
+Moja półka
+Pogrubienie
+Kolor tekstu
+Pisz
+Litery
+Zakreśl
+Pochylenie
+Obrys
+BUM!
+Rozmiar
+Automatycznie
+Ciemny
+Jasny
+Dymki
+Rysuj
+Wybierz kilka
+Strona
+Zdjęcie
+Efekt dźwiękowy
+Kształty
+Dźwięk
+Tekst
+Narzędzia
+Cofnij
+Na sam spód
+Jeden w dół
+Na sam wierzch
+Jeden w górę

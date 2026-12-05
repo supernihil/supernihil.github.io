@@ -60,6 +60,8 @@ export default {
     if (path === "/api/digest") return handleDigest(request, env, ctx);
     if (path.startsWith("/assets/")) return serveMedia(request, env, path.slice(1), ctx);
     if (path.startsWith("/static/")) return serveStatic(path.slice(8));
+    if (path === "/tools/chapbook") return redirect("/tools/chapbook/");
+    if (path.startsWith("/tools/chapbook/")) return serveChapbook(request, env, path.slice(16), ctx);
 
     // old URLs: Jekyll posts, the separate works pages, the timeline, /en/
     const old = path.match(/^\/(?:[^/]+\/)*\d{4}\/\d{2}\/\d{2}\/([^/]+)\.html$/);
@@ -112,6 +114,56 @@ export default {
     ctx.waitUntil(spitebites(env).catch(() => {}));   // note new Spite Bites products as they appear
   },
 };
+
+// Chapbook is a separate installable app (apps/chapbook), built with Vite and uploaded to R2 under apps/chapbook/.
+// It runs entirely on the device: no analytics, nothing leaves the page.
+const CHAPBOOK_CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "media-src 'self' blob:",
+  "font-src 'self'",
+  "connect-src 'self' blob: data:",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "form-action 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+].join("; ");
+const CHAPBOOK_TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json", webmanifest: "application/manifest+json", svg: "image/svg+xml", png: "image/png", woff2: "font/woff2", woff: "font/woff" };
+
+async function serveChapbook(request, env, rel, ctx) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
+  if (!rel || !/^[\w.\-/]+$/.test(rel) || rel.includes("..")) rel = "index.html";
+  const immutable = rel.startsWith("assets/");
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(request.url).origin + "/tools/chapbook/" + rel);
+  if (immutable && request.method === "GET") { const hit = await cache.match(cacheKey); if (hit) return hit; }
+  let obj = await env.MEDIA.get("apps/chapbook/" + rel, { onlyIf: request.headers });
+  // unknown paths inside the app get the app shell, so deep links and refreshes still open it
+  if (!obj && !rel.includes(".")) { rel = "index.html"; obj = await env.MEDIA.get("apps/chapbook/index.html", { onlyIf: request.headers }); }
+  if (!obj) return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } });
+  const ext = rel.split(".").pop().toLowerCase();
+  const headers = new Headers({
+    "content-type": CHAPBOOK_TYPES[ext] || "application/octet-stream",
+    etag: obj.httpEtag,
+    // no-transform keeps Cloudflare from injecting its analytics beacon into the app
+    "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache, no-transform",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+  });
+  if (ext === "html") {
+    headers.set("content-security-policy", CHAPBOOK_CSP);
+    headers.set("permissions-policy", "camera=(self), microphone=(self), geolocation=(), payment=()");
+  }
+  if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/chapbook/");
+  if (!("body" in obj)) return new Response(null, { status: 304, headers });
+  const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
+  if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
 
 // Media lives in R2. Range requests and conditional GETs are passed through.
 async function serveMedia(request, env, key, ctx) {

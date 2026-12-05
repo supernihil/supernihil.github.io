@@ -1,0 +1,281 @@
+Chapbook est créé en collaboration avec Andrea the WhaleBear
+Enregistre ton livre comme fichier .chapbook pour le garder en sécurité ou le mettre sur un autre appareil.
+Fabrique tes propres livres avec des mots, des dessins, des photos, des sons et des BD.
+Ça marche sans internet une fois ouvert.
+Tout reste sur cet appareil. Personne d'autre ne peut voir tes livres.
+À propos de Chapbook
+En bas
+Au milieu
+À gauche
+Au milieu
+À droite
+En haut
+Large
+Haut
+Carré
+Son ajouté !
+Fin
+Le son n'a pas pu être ajouté.
+Pas de micro. Vérifie que Chapbook a le droit de l'utiliser.
+Enregistrer
+Enregistrement du son…
+Son rendu plus petit : {delta}
+Début
+Stop
+Touche pour écouter
+Couper le son
+Choisir un fichier son
+Direction
+Couleur
+Remplir la page
+Montrer toute la photo
+De
+Dégradé arc-en-ciel
+Motif
+Couleur du motif
+Photo
+Une couleur
+Fond
+Vers
+Son
+Image
+Dessin
+Forme
+Flèche
+Cercle
+Trait
+Boîte
+Bulle
+Boum !
+Bulle de pensée
+Texte
+À propos de ce livre
+Retour à la bibliothèque
+Enregistrer / partager
+Lire
+Taille : {size}
+Mon livre
+Aucun
+Tremblé
+Épais
+Fin
+Annuler
+Coupé
+Fermer
+Choisir n'importe quelle couleur
+Pas de couleur
+Cadre
+Couleur du cadre
+{n} cases
+Espace entre les cases
+Cases de BD
+Couper en bas
+Couper à gauche
+Couper à droite
+Couper en haut
+Terminé
+Télécharger le fichier .chapbook
+Le fichier est dans tes téléchargements.
+L'enregistrement n'a pas marché. Réessaie.
+Un fichier .chapbook garde tout : pages, photos et sons. Tu peux le rouvrir plus tard.
+Fichier du livre
+Sur iPad et iPhone, le fichier va dans Téléchargements, dans l'app Fichiers.
+Enregistrer à nouveau
+Enregistrer comme nouveau fichier
+Enregistrer le fichier
+Enregistré !
+Enregistrer et partager
+Décris l'image
+Ça aide les personnes qui ne peuvent pas voir l'image.
+Qu'est-ce qu'il y a sur l'image ?
+Parle-nous de ton image
+Cadre
+Couleur du cadre
+Couper les bords
+L'image n'a pas pu être ajoutée.
+Image rendue plus petite : {delta}
+Préparation de l'image…
+Changer l'image
+Cette image est trop grande (plus de 25 Mo).
+Ce fichier de livre est cassé.
+Le livre est dans ta bibliothèque !
+Ce fichier n'est pas un livre Chapbook.
+Ce livre a été fait avec un Chapbook plus récent. Mets d'abord l'app à jour.
+Ce n'est pas un fichier .chapbook.
+Installer
+Astuce : touche Partager puis « Sur l'écran d'accueil » pour avoir Chapbook comme une app.
+BD
+Cases, bulles et BOUM !
+Journal
+Écris sur tes journées
+Carnet de science
+Expériences, notes et photos
+Album illustré
+Grandes images et texte court
+Plus tard
+Ceci ouvre une page web en dehors de Chapbook.
+Ouvrir le lien
+Ouvrir le lien ?
+Le livre reste enregistré sur cet appareil. Le fermer maintenant ?
+Fermer sans enregistrer de fichier
+Oui, fermer
+Livre enregistré et fermé. Ouf !
+Ton livre ouvert utilise environ {used} sur {budget}. S'il est trop plein, l'app peut ralentir.
+Enregistrer le fichier et fermer
+Il n'y avait pas assez de place. Ferme quelque chose et réessaie.
+Plein !
+Ce livre est très gros maintenant. Enregistre-le comme fichier et ferme-le pour ne rien perdre.
+La mémoire est presque pleine
+Mémoire : {used} sur {budget}
+Presque plein
+Ton livre devient gros. Enregistre-le bientôt comme fichier.
+Pas maintenant
+OK
+La mémoire est trop pleine pour faire un PDF. Enregistre et ferme le livre d'abord.
+Nouvel essai avec moins de mémoire…
+Cet appareil utilise {usage} sur {quota} pour les apps.
+Mémoire
+N'importe quelle voix
+Les voix dépendent de ton appareil. Certaines langues peuvent sonner drôle.
+Cette page n'a pas encore de mots à lire.
+Écris ce que la page doit dire quand on la lit à voix haute.
+Langue
+Écouter
+Aucune voix trouvée pour cette langue.
+Lire à voix haute
+Texte à lire
+Lire à voix haute
+Cet appareil ne sait pas lire à voix haute.
+Voix
+Ton nom
+Qui a écrit le livre
+Créer le livre !
+Nouveau livre
+Quel genre de livre ?
+Pages
+Cases de BD par page
+Ton livre reste sur cet appareil. Personne d'autre ne peut le voir.
+Forme de la page
+Titre
+Comment s'appelle ton livre ?
+OK
+Ajouter une page
+Page
+Couverture
+Supprimer la page
+Tout sur cette page va disparaître.
+Supprimer cette page ?
+Copier la page
+Type de page
+Faire une page BD
+Faire une page libre
+Les cases disparaissent, mais tes objets restent sur la page.
+Oui, enlever les cases
+Page {n}
+Pages
+La dernière case ne peut pas être supprimée.
+Supprimer la case
+Plus tôt
+Tire les points roses pour agrandir ou rétrécir les cases.
+Plus tard
+Couper en largeur
+Couper en hauteur
+Case {n}
+Carreaux
+Pois
+Grille
+Lignes
+Rayures
+PDF prêt ({size})
+Environ {size}
+Le PDF n'a pas marché. Essaie « Fichier plus petit ».
+Fichier plus petit
+Faire un PDF
+Création de ton PDF…
+Meilleure qualité
+Page {n} sur {m}
+Un PDF peut être imprimé ou envoyé. On ne peut pas le modifier.
+PDF à imprimer
+Ce livre est très gros. « Fichier plus petit » est choisi.
+Dessin
+Gomme
+Gommer
+Dessine avec ton doigt ou un stylet.
+Crayon
+Épaisseur
+Prendre une photo
+Les photos sont réduites pour que ton livre ne soit pas trop gros.
+Choisir une photo
+Couleur
+Coins arrondis
+Remplissage
+Trait
+Lien
+Transparent
+Épaisseur
+Retour
+Page suivante
+{n} / {m}
+Page précédente
+Rétablir
+Enregistrer
+Pas enregistré !
+Enregistré
+Enregistrement…
+Ranger
+Supprimer
+Copier
+Coller ensemble
+Verrouiller
+{n} choses
+Séparer
+Déverrouiller
+Réglages
+Lettres faciles à lire
+Langue
+Lecture
+Couleurs
+gros
+Supprimer
+« {title} » sera supprimé pour toujours. Enregistre d'abord un fichier si tu veux le garder.
+Supprimer le livre ?
+Oui, supprimer
+Modifier
+Touche « Nouveau livre » pour faire ton premier !
+Ta bibliothèque est vide
+Ouvrir un fichier de livre
+Fabrique des livres avec des mots, des dessins, des photos, des sons et des BD.
+Nouveau livre
+Ouvrir {title}
+Ouvert le {date}
+Trier
+Plus récents
+Plus gros
+Ma bibliothèque
+Gras
+Couleur du texte
+Écrire
+Lettres
+Surligner
+Penché
+Contour
+BOUM !
+Taille
+Automatique
+Sombre
+Clair
+Bulles
+Dessiner
+Choisir plusieurs
+Page
+Photo
+Bruitage
+Formes
+Son
+Texte
+Outils
+Annuler
+Tout derrière
+Un cran derrière
+Tout devant
+Un cran devant

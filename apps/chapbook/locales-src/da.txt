@@ -1,0 +1,281 @@
+Chapbook er skabt i samarbejde med Andrea the WhaleBear
+Gem din bog som en .chapbook-fil for at passe på den eller flytte den til en anden enhed.
+Lav dine egne bøger med ord, tegninger, billeder, lyde og tegneserier.
+Den virker uden internet, når den først er åbnet.
+Alt bliver på denne enhed. Ingen andre kan se dine bøger.
+Om Chapbook
+Bund
+Midt
+Venstre
+Midt
+Højre
+Top
+Bred
+Høj
+Firkant
+Lyd tilføjet!
+Slut
+Lyden kunne ikke tilføjes.
+Ingen mikrofon. Tjek at Chapbook må bruge den.
+Optag
+Gemmer lyd…
+Lyden blev gjort mindre: {delta}
+Start
+Stop
+Tryk for at afspille
+Klip lyden
+Vælg en lydfil
+Retning
+Farve
+Fyld siden
+Vis hele billedet
+Fra
+Regnbue-overgang
+Mønster
+Mønsterfarve
+Billede
+Én farve
+Baggrund
+Til
+Lyd
+Billede
+Tegning
+Form
+Pil
+Cirkel
+Streg
+Boks
+Taleboble
+Bum!
+Tankeboble
+Tekst
+Om denne bog
+Tilbage til bogreolen
+Gem / del
+Læs
+Størrelse: {size}
+Min bog
+Ingen
+Bølget
+Tyk
+Tynd
+Annuller
+Skåret af
+Luk
+Vælg en hvilken som helst farve
+Ingen farve
+Ramme
+Rammefarve
+{n} felter
+Mellemrum mellem felter
+Tegneseriefelter
+Klip bunden
+Klip venstre
+Klip højre
+Klip toppen
+Færdig
+Hent .chapbook-fil
+Filen ligger i dine overførsler.
+Det lykkedes ikke at gemme. Prøv igen.
+En .chapbook-fil gemmer det hele: sider, billeder og lyde. Du kan åbne den igen senere.
+Bogfil
+På iPad og iPhone havner filen i Overførsler i appen Filer.
+Gem igen
+Gem som ny fil
+Gem fil
+Gemt!
+Gem og del
+Beskriv billedet
+Det hjælper folk, der ikke kan se billedet.
+Hvad er der på billedet?
+Fortæl om dit billede
+Ramme
+Rammefarve
+Klip kanterne
+Billedet kunne ikke tilføjes.
+Billedet blev gjort mindre: {delta}
+Gør billedet klar…
+Skift billede
+Det billede er for stort (over 25 MB).
+Denne bogfil er i stykker.
+Bogen står på din bogreol!
+Denne fil er ikke en Chapbook-bog.
+Bogen er lavet med en nyere Chapbook. Opdater appen først.
+Det er ikke en .chapbook-fil.
+Installer
+Tip: tryk på Del og så "Føj til hjemmeskærm" for at have Chapbook som en app.
+Tegneserie
+Felter, talebobler og BUM!
+Dagbog
+Skriv om dine dage
+Forskerbog
+Forsøg, noter og billeder
+Billedbog
+Store billeder og kort tekst
+Senere
+Dette åbner en hjemmeside uden for Chapbook.
+Åbn link
+Åbn linket?
+Bogen er stadig gemt på denne enhed. Luk den nu?
+Luk uden at gemme en fil
+Ja, luk
+Bogen er gemt og lukket. Pyha!
+Din åbne bog bruger cirka {used} ud af {budget}. Hvis den bliver for fuld, kan appen blive langsom.
+Gem fil og luk
+Der var ikke plads nok. Luk noget og prøv igen.
+Fuld!
+Bogen er blevet meget stor. Gem den som fil og luk den, så intet går tabt.
+Hukommelsen er næsten fuld
+Hukommelse: {used} af {budget}
+Ved at være fuld
+Din bog er ved at blive stor. Gem den måske snart som fil.
+Ikke nu
+OK
+Hukommelsen er for fuld til at lave en PDF. Gem og luk bogen først.
+Prøver igen med mindre hukommelse…
+Denne enhed har brugt {usage} af {quota} til apps.
+Hukommelse
+Hvilken som helst stemme
+Stemmerne afhænger af din enhed. Nogle sprog kan lyde sjove.
+Denne side har ingen ord at læse endnu.
+Skriv hvad siden skal sige, når den bliver læst højt.
+Sprog
+Lyt
+Ingen stemmer fundet til dette sprog.
+Læs højt
+Højtlæsningstekst
+Læs højt
+Denne enhed kan ikke læse højt.
+Stemme
+Dit navn
+Hvem har skrevet bogen
+Lav bogen!
+Ny bog
+Hvilken slags bog?
+Sider
+Tegneseriefelter per side
+Din bog bliver på denne enhed. Ingen andre kan se den.
+Sidens form
+Titel
+Hvad hedder din bog?
+OK
+Tilføj en side
+Side
+Forside
+Slet side
+Alt på denne side forsvinder.
+Slet denne side?
+Kopiér side
+Sidetype
+Lav tegneserieside
+Lav fri side
+Tegneseriefelterne forsvinder, men dine ting bliver på siden.
+Ja, fjern felterne
+Side {n}
+Sider
+Det sidste felt kan ikke slettes.
+Slet felt
+Flyt frem
+Træk i de lyserøde prikker for at gøre felterne større eller mindre.
+Flyt tilbage
+Del på tværs
+Del på langs
+Felt {n}
+Tern
+Prikker
+Gitter
+Linjer
+Striber
+PDF klar ({size})
+Cirka {size}
+PDF'en virkede ikke. Prøv "Mindre fil".
+Mindre fil
+Lav PDF
+Laver din PDF…
+Bedste kvalitet
+Side {n} af {m}
+En PDF kan printes eller sendes til andre. Den kan ikke redigeres.
+PDF til print
+Bogen er meget stor. "Mindre fil" er valgt.
+Tegner
+Viskelæder
+Visker ud
+Tegn med fingeren eller en pen.
+Pen
+Tykkelse
+Tag et billede
+Billeder bliver gjort mindre, så din bog ikke bliver for stor.
+Vælg et billede
+Farve
+Runde hjørner
+Fyld
+Streg
+Link
+Gennemsigtig
+Tykkelse
+Tilbage
+Næste side
+{n} / {m}
+Forrige side
+Gentag
+Gem
+Ikke gemt!
+Gemt
+Gemmer…
+Placering
+Slet
+Kopiér
+Lim sammen
+Lås
+{n} ting
+Skil ad
+Lås op
+Indstillinger
+Letlæselige bogstaver
+Sprog
+Læsning
+Farver
+stor
+Slet
+"{title}" bliver slettet for altid. Gem en fil først, hvis du vil beholde den.
+Slet bogen?
+Ja, slet
+Redigér
+Tryk på "Ny bog" for at lave din første!
+Din bogreol er tom
+Åbn en bogfil
+Lav bøger med ord, tegninger, billeder, lyde og tegneserier.
+Ny bog
+Åbn {title}
+Åbnet {date}
+Sortér
+Nyeste
+Største
+Min bogreol
+Fed
+Tekstfarve
+Skriv
+Bogstaver
+Markér
+Skrå
+Kant
+BUM!
+Størrelse
+Automatisk
+Mørk
+Lys
+Bobler
+Tegn
+Vælg flere
+Side
+Billede
+Lydeffekt
+Former
+Lyd
+Tekst
+Værktøjer
+Fortryd
+Bagerst
+En tilbage
+Forrest
+En frem

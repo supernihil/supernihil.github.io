@@ -133,6 +133,17 @@ export function Canvas(p: Props) {
     return { x: (cx - r.left) / scale, y: (cy - r.top) / scale };
   };
   const byId = (id: string) => blocks.find((b) => b.id === id);
+  // drawing stays on the page: a line that leaves the page is cut there and picks up again where it comes back
+  const onPage = (st: Stroke): Stroke[] => {
+    const runs: Stroke[] = [];
+    let cur: Stroke["points"] = [];
+    for (const q of st.points) {
+      if (q[0] >= 0 && q[1] >= 0 && q[0] <= W && q[1] <= H) cur.push(q);
+      else if (cur.length) { runs.push({ ...st, points: cur }); cur = []; }
+    }
+    if (cur.length) runs.push({ ...st, points: cur });
+    return runs;
+  };
 
   // ---- snapping ---------------------------------------------------------------------------
   function snapMove(sel: Block[], dx: number, dy: number) {
@@ -372,9 +383,9 @@ export function Canvas(p: Props) {
     if (tool === "pen") {
       const s = live.get(e.pointerId);
       setLive((m) => { const n = new Map(m); n.delete(e.pointerId); return n; });
-      if (s && s.points.length) {
-        if (s.points.length === 1) s.points.push([s.points[0][0] + 0.1, s.points[0][1] + 0.1, s.points[0][2]]);
-        penSession.current = commitStroke(store, page.id, s, penSession.current);
+      if (s) for (const run of onPage(s)) {
+        if (run.points.length === 1) run.points.push([run.points[0][0] + 0.1, run.points[0][1] + 0.1, run.points[0][2]]);
+        penSession.current = commitStroke(store, page.id, run, penSession.current);
       }
       return;
     }
@@ -459,7 +470,7 @@ export function Canvas(p: Props) {
 
           {live.size > 0 && (
             <svg width={W} height={H} style={{ position: "absolute", inset: 0, zIndex: 10001, pointerEvents: "none", overflow: "visible" }}>
-              {[...live.values()].map((s, i) => <path key={i} d={strokePath(s)} fill={s.color} />)}
+              {[...live.values()].flatMap((s) => onPage(s)).map((s, i) => <path key={i} d={strokePath(s)} fill={s.color} />)}
             </svg>
           )}
         </div>

@@ -12,7 +12,7 @@ import { fmtBytes, primeKeyboard, uid } from "../util";
 import { Canvas, type Tool } from "./Canvas";
 import { addBlock, deleteBlocks, duplicateBlocks, expandGroups, topZ } from "./ops";
 import { StaticPage } from "./PageView";
-import { BlockSheet, PageSheet, PanelSheet, PenSheet, ShapeSheet } from "./sheets";
+import { BlockSheet, PageSheet, PanelSheet, PenBar, ShapeSheet } from "./sheets";
 import { useStore, type BookStore } from "./store";
 import { newPage, type Kind } from "../templates";
 import { panelRect } from "../comic";
@@ -36,10 +36,17 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   const [panel, setPanel] = useState<string | null>(null);
   const [tool, setTool] = useState<Tool>("select");
   const [sheet, setSheet] = useState<Panel>(null);
+  // picking another tool or sheet ends typing: a page left in typing mode hands finger moves to the
+  // browser (for the text cursor), which turned every pen stroke into a dot
+  useEffect(() => {
+    if (editing && (tool !== "select" || sheet)) { setEditing(null); (document.activeElement as HTMLElement | null)?.blur?.(); }
+  }, [tool, sheet]);
   // the style sheet for what's selected opens only when asked for (the Style button), never by itself
   const [styling, setStyling] = useState(false);
+  // drawing options (colour, thickness, eraser) only when asked for from the drawing pill
+  const [penOpts, setPenOpts] = useState(false);
   const [penColor, setPenColor] = useState("#1d1b2f");
-  const [penSize, setPenSize] = useState(book.pageType === "comic" ? 10 : 8);
+  const [penSize, setPenSize] = useState(10);
   const [multi, setMulti] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [narrate, setNarrate] = useState(false);
@@ -198,7 +205,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <Btn icon="save" label={t("book.export")} onClick={onExport} tone="blue" />
       </header>
 
-      <div className={`workspace ${sheet || showBlockSheet || showPanelSheet ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
+      <div className={`workspace ${(sheet && sheet !== "pen") || showBlockSheet || showPanelSheet ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
         <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize}
           selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); setStyling(false); if (id) setSheet(null); }} multi={multi} />
         {page.index < 0 && <div className="cover-badge" aria-hidden>📕 {t("page.cover")}</div>}
@@ -220,14 +227,22 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
             {selected.length > 0 && <button className="btn small icon-only tone-red" aria-label={t("sel.delete")} title={t("sel.delete")} onClick={() => { deleteBlocks(store, selected); select([]); }}><Icon name="trash" size={20} /></button>}
           </div>
         )}
-        {tool !== "select" && <div className="mode-pill">{tool === "pen" ? t("pen.drawing") : t("pen.erasing")} <button className="btn small" onClick={() => { setTool("select"); setSheet(null); }}>{t("done")}</button></div>}
+        {tool !== "select" && (
+          <div className="mode-pill">
+            {tool === "pen" ? t("pen.drawing") : t("pen.erasing")}
+            <button className={`btn small tone-purple ${penOpts ? "active" : ""}`} aria-pressed={penOpts} onClick={() => setPenOpts(!penOpts)}><Icon name="paint" size={20} /> {t("sel.style")}</button>
+            <button className="btn small tone-green" onClick={() => { setTool("select"); setSheet(null); setPenOpts(false); }}>{t("done")}</button>
+          </div>
+        )}
       </div>
 
-      <Thumbs pages={pages} blocks={doc.blocks} W={W} H={H} current={page.id} onPick={go} onMove={movePage} onAdd={addPage} />
+      {tool !== "select" && penOpts
+        ? <PenBar tool={tool} setTool={setTool} color={penColor} setColor={setPenColor} size={penSize} setSize={setPenSize} />
+        : <Thumbs pages={pages} blocks={doc.blocks} W={W} H={H} current={page.id} onPick={go} onMove={movePage} onAdd={addPage} />}
 
       <nav className="toolbar" aria-label={t("tools")}>
         <ToolBtn icon="text" label={t("tool.text")} color="purple" onClick={() => addText(false)} />
-        <ToolBtn icon="pen" label={t("tool.draw")} color="pink" active={tool !== "select"} onClick={() => { setTool(tool === "select" ? "pen" : "select"); setSheet(tool === "select" ? "pen" : null); setSelection([]); }} />
+        <ToolBtn icon="pen" label={t("tool.draw")} color="pink" active={tool !== "select"} onClick={() => { setTool(tool === "select" ? "pen" : "select"); setSheet(tool === "select" ? "pen" : null); setPenOpts(false); setSelection([]); }} />
         <ToolBtn icon="shapes" label={page.layout === "comic" ? t("tool.bubbles") : t("tool.shapes")} color="orange" active={sheet === "shapes"} onClick={() => setSheet(sheet === "shapes" ? null : "shapes")} />
         <ToolBtn icon="image" label={t("tool.photo")} color="green" onClick={() => { imgTarget.current = { mode: "new" }; setSheet(null); fileImg.current?.click(); }} />
         <ToolBtn icon="mic" label={t("tool.sound")} color="blue" active={sheet === "sound"} onClick={() => setSheet(sheet === "sound" ? null : "sound")} />
@@ -236,7 +251,6 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <ToolBtn icon="page" label={t("tool.page")} color="yellow" active={sheet === "page"} onClick={() => { setSheet(sheet === "page" ? null : "page"); setSelection([]); }} />
       </nav>
 
-      {sheet === "pen" && <PenSheet tool={tool} setTool={setTool} color={penColor} setColor={setPenColor} size={penSize} setSize={setPenSize} onClose={() => { setSheet(null); setTool("select"); }} />}
       {sheet === "shapes" && <ShapeSheet onPick={addShape} onClose={() => setSheet(null)} />}
       {sheet === "page" && (
         <PageSheet store={store} page={page} onClose={() => setSheet(null)} onNarrate={() => setNarrate(true)}

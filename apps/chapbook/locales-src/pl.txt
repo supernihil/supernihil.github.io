@@ -280,3 +280,4 @@ Jeden w dół
 Na sam wierzch
 Jeden w górę
 Przesuń
+Wygląd

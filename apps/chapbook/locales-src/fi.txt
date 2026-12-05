@@ -280,3 +280,4 @@ Yksi taakse
 Päällimmäiseksi
 Yksi eteen
 Siirrä
+Tyyli

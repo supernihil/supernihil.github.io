@@ -345,3 +345,9 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
   .thumbs { display: none; }
   .sheet { max-height: 62dvh; bottom: calc(84px + var(--safe-b)); }
 }
+
+/* small phones: the top bar keeps every button on screen; saving is automatic, so its label can go */
+@media (max-width: 420px) {
+  .topbar .save-state:not(.error) { display: none; }
+  .topbar { gap: .15rem; }
+}

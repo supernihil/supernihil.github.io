@@ -17,7 +17,7 @@ import { useStore, type BookStore } from "./store";
 import { newPage, type Kind } from "../templates";
 import { panelRect } from "../comic";
 
-type Panel = null | "page" | "pen" | "shapes" | "sound" | "photo";
+type Panel = null | "page" | "pen" | "shapes" | "sound";
 
 export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   store: BookStore; onClose: () => void; onRead: (pageId: string) => void; onExport: () => void; onNav: (go: () => void) => void; toast: (s: string) => void;
@@ -36,14 +36,15 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   const [panel, setPanel] = useState<string | null>(null);
   const [tool, setTool] = useState<Tool>("select");
   const [sheet, setSheet] = useState<Panel>(null);
+  // the style sheet for what's selected opens only when asked for (the Style button), never by itself
+  const [styling, setStyling] = useState(false);
   const [penColor, setPenColor] = useState("#1d1b2f");
   const [penSize, setPenSize] = useState(book.pageType === "comic" ? 10 : 8);
   const [multi, setMulti] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  const [altFor, setAltFor] = useState<{ assetId: string; delta: string } | null>(null);
   const [narrate, setNarrate] = useState(false);
   const [bookInfo, setBookInfo] = useState(false);
-  const fileImg = useRef<HTMLInputElement>(null), fileCam = useRef<HTMLInputElement>(null), fileAudio = useRef<HTMLInputElement>(null);
+  const fileImg = useRef<HTMLInputElement>(null), fileAudio = useRef<HTMLInputElement>(null);
   const imgTarget = useRef<{ mode: "new" | "replace" | "bg"; id?: string }>({ mode: "new" });
 
   // selection that no longer exists is dropped
@@ -77,7 +78,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   }, [selection, editing, store]);
 
   const go = (id: string) => onNav(() => { setPageId(id); setSheet(null); setTool("select"); });
-  const select = (ids: string[]) => { setSelection(ids); if (ids.length) { setSheet(null); if (tool !== "select") setTool("select"); } };
+  const select = (ids: string[]) => { setSelection(ids); setStyling(false); if (ids.length) { setSheet(null); if (tool !== "select") setTool("select"); } };
 
   // ---- inserting -----------------------------------------------------------------------------
   // new things land in the middle of the page, or on a comic page in the chosen box (else the emptiest one)
@@ -112,7 +113,6 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
       try { res = await tryOnce(); }
       catch (e) { if (e instanceof MemoryError) { toast(t("memory.retry")); res = await tryOnce(); } else throw e; }
       rememberAsset(res.asset);
-      const delta = `${fmtBytes(res.before)} → ${fmtBytes(res.after)}`;
       if (target.mode === "bg") store.setPage(page.id, () => ({ background: { type: "image", assetId: res.asset.id, fit: "cover" } }));
       else if (target.mode === "replace" && target.id) store.setBlocks([target.id], (b) => ({ contentJson: { ...b.contentJson, assetId: res.asset.id, crop: undefined } }));
       else {
@@ -120,8 +120,6 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         const id = addBlock(store, page.id, "image", { assetId: res.asset.id, w: res.asset.w * k, h: res.asset.h * k, at: center() });
         select([id]);
       }
-      toast(t("image.optimised", { delta }));
-      if (target.mode !== "bg") setAltFor({ assetId: res.asset.id, delta });
     } catch (e) {
       toast(e instanceof TooLargeError ? t("image.tooBig") : e instanceof MemoryError ? t("memory.failed") : t("image.failed"));
     } finally { setBusy(null); }
@@ -134,7 +132,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
       rememberAsset(asset);
       const id = addBlock(store, page.id, "audio", { assetId: asset.id, at: center() });
       select([id]);
-      toast(reencoded ? t("audio.shrunk", { delta: `${fmtBytes(blob.size)} → ${fmtBytes(asset.bytes)}` }) : t("audio.added"));
+      void reencoded;
     } catch (e) {
       toast(e instanceof MemoryError ? t("memory.failed") : t("audio.failed"));
     } finally { setBusy(null); setSheet(null); }
@@ -183,8 +181,9 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   };
 
   const selected = selection.length ? expandGroups(blocks, selection) : [];
-  const showBlockSheet = selected.length > 0 && tool === "select" && !sheet;
-  const showPanelSheet = !showBlockSheet && !sheet && panel && page.layout === "comic";
+  const showBlockSheet = styling && selected.length > 0 && tool === "select" && !sheet && !editing;
+  const showPanelSheet = styling && !showBlockSheet && !sheet && !editing && panel && page.layout === "comic";
+  const showSelBar = !showBlockSheet && !showPanelSheet && !sheet && !editing && tool === "select" && (selected.length > 0 || (!!panel && page.layout === "comic"));
 
   return (
     <div className="editor">
@@ -201,7 +200,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
 
       <div className={`workspace ${sheet || showBlockSheet || showPanelSheet ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
         <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize}
-          selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); if (id) setSheet(null); }} multi={multi} />
+          selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); setStyling(false); if (id) setSheet(null); }} multi={multi} />
         {page.index < 0 && <div className="cover-badge" aria-hidden>📕 {t("page.cover")}</div>}
         {busy && <div className="busy-pill" role="status"><span className="spinner" /> {busy}</div>}
         {editing && <div className="mode-pill typing-pill">{t("text.edit")} <button className="btn small tone-green" onClick={() => { setEditing(null); (document.activeElement as HTMLElement | null)?.blur?.(); }}>{t("done")}</button></div>}
@@ -215,6 +214,12 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
             </button>
           </>;
         })()}
+        {showSelBar && (
+          <div className="mode-pill sel-bar">
+            <button className="btn small tone-purple" onClick={() => setStyling(true)}><Icon name="paint" size={20} /> {t("sel.style")}</button>
+            {selected.length > 0 && <button className="btn small icon-only tone-red" aria-label={t("sel.delete")} title={t("sel.delete")} onClick={() => { deleteBlocks(store, selected); select([]); }}><Icon name="trash" size={20} /></button>}
+          </div>
+        )}
         {tool !== "select" && <div className="mode-pill">{tool === "pen" ? t("pen.drawing") : t("pen.erasing")} <button className="btn small" onClick={() => { setTool("select"); setSheet(null); }}>{t("done")}</button></div>}
       </div>
 
@@ -224,7 +229,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <ToolBtn icon="text" label={t("tool.text")} color="purple" onClick={() => addText(false)} />
         <ToolBtn icon="pen" label={t("tool.draw")} color="pink" active={tool !== "select"} onClick={() => { setTool(tool === "select" ? "pen" : "select"); setSheet(tool === "select" ? "pen" : null); setSelection([]); }} />
         <ToolBtn icon="shapes" label={page.layout === "comic" ? t("tool.bubbles") : t("tool.shapes")} color="orange" active={sheet === "shapes"} onClick={() => setSheet(sheet === "shapes" ? null : "shapes")} />
-        <ToolBtn icon="image" label={t("tool.photo")} color="green" active={sheet === "photo"} onClick={() => setSheet(sheet === "photo" ? null : "photo")} />
+        <ToolBtn icon="image" label={t("tool.photo")} color="green" onClick={() => { imgTarget.current = { mode: "new" }; setSheet(null); fileImg.current?.click(); }} />
         <ToolBtn icon="mic" label={t("tool.sound")} color="blue" active={sheet === "sound"} onClick={() => setSheet(sheet === "sound" ? null : "sound")} />
         {page.layout === "comic" && <ToolBtn icon="boom" label={t("tool.sfx")} color="red" onClick={() => addText(true)} />}
         <ToolBtn icon="many" label={t("tool.many")} color="teal" active={multi} onClick={() => setMulti(!multi)} />
@@ -243,30 +248,16 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
           <Btn icon="trash" label={t("page.delete")} small tone="red" onClick={() => setConfirmDel(true)} disabled={pages.filter((p) => p.index >= 0).length < 2} />
         </div>
       )}
-      {sheet === "photo" && (
-        <section className="sheet" aria-label={t("tool.photo")}>
-          <header><h3>{t("tool.photo")}</h3><button className="btn icon-only" aria-label={t("close")} onClick={() => setSheet(null)}><Icon name="close" /></button></header>
-          <div className="sheet-body">
-            <div className="big-choices">
-              <button className="big-choice tone-green" onClick={() => { imgTarget.current = { mode: "new" }; fileImg.current?.click(); setSheet(null); }}><Icon name="image" size={40} /><span>{t("photo.pick")}</span></button>
-              <button className="big-choice tone-blue" onClick={() => { imgTarget.current = { mode: "new" }; fileCam.current?.click(); setSheet(null); }}><Icon name="camera" size={40} /><span>{t("photo.camera")}</span></button>
-            </div>
-            <p className="hint">{t("photo.hint")}</p>
-          </div>
-        </section>
-      )}
       {sheet === "sound" && <SoundSheet onClose={() => setSheet(null)} onBlob={onAudioBlob} onUpload={() => fileAudio.current?.click()} />}
       {showBlockSheet && (
-        <BlockSheet store={store} ids={selected} onClose={() => setSelection([])} setSelection={select}
+        <BlockSheet store={store} ids={selected} onClose={() => setStyling(false)} setSelection={select}
           onEditText={(id) => { primeKeyboard(); setEditing(id); }} onReplaceImage={(id) => { imgTarget.current = { mode: "replace", id }; fileImg.current?.click(); }} />
       )}
-      {showPanelSheet && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setPanel(null)} />}
+      {showPanelSheet && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setStyling(false)} />}
 
       <input ref={fileImg} type="file" accept="image/*" hidden onChange={(e) => { onImageFile(e.target.files?.[0]); e.target.value = ""; }} />
-      <input ref={fileCam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { onImageFile(e.target.files?.[0]); e.target.value = ""; }} />
       <input ref={fileAudio} type="file" accept="audio/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onAudioBlob(f, false); e.target.value = ""; }} />
 
-      {altFor && <AltPrompt assetId={altFor.assetId} delta={altFor.delta} onDone={() => setAltFor(null)} />}
       {narrate && <NarrationModal store={store} page={page} onClose={() => setNarrate(false)} />}
       {bookInfo && <BookInfo store={store} onClose={() => setBookInfo(false)} />}
       {confirmDel && (
@@ -375,24 +366,6 @@ function SoundSheet({ onClose, onBlob, onUpload }: { onClose: () => void; onBlob
   );
 }
 
-function AltPrompt({ assetId, delta, onDone }: { assetId: string; delta: string; onDone: () => void }) {
-  const t = useT();
-  const [v, setV] = useState("");
-  const save = async () => {
-    const { getAsset, putAsset } = await import("../db");
-    const a = await getAsset(assetId);
-    if (a) { await putAsset({ ...a, altText: v.trim() }); rememberAsset({ ...a, altText: v.trim() }); }
-    onDone();
-  };
-  return (
-    <Modal title={t("image.altTitle")} onClose={onDone} actions={<><Btn label={t("later")} onClick={onDone} /><Btn icon="check" label={t("save")} tone="green" onClick={save} /></>}>
-      <p className="hint">{t("image.optimised", { delta })}</p>
-      <Field label={t("image.altQuestion")}>
-        <textarea rows={3} value={v} onChange={(e) => setV(e.target.value)} placeholder={t("image.altHint")} />
-      </Field>
-    </Modal>
-  );
-}
 
 function NarrationModal({ store, page, onClose }: { store: BookStore; page: Page; onClose: () => void }) {
   const t = useT();

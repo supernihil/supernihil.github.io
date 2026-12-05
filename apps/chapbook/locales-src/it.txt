@@ -280,3 +280,4 @@ Uno indietro
 Davanti a tutto
 Uno avanti
 Sposta
+Stile

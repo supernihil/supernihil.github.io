@@ -280,3 +280,4 @@ Jedno natrag
 Skroz naprijed
 Jedno naprijed
 Pomakni
+Izgled

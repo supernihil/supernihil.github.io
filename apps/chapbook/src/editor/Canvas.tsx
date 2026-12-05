@@ -195,8 +195,10 @@ export function Canvas(p: Props) {
       if (dbl && writable) {
         startTyping(id, e.clientX, e.clientY); op.current = null; return;
       }
-      // a tap on text that is already selected (and nothing else is) starts typing right where the finger was
-      const tapToEdit = writable && !p.multi && selection.length === 1 && selection[0] === id ? { id, x: e.clientX, y: e.clientY } : undefined;
+      // one tap (no drag) on text or a speech/thought bubble starts typing right where the finger was;
+      // other shapes select on the first tap and type on a double tap
+      const wordy = b.type === "text" || (b.type === "shape" && (b.contentJson.shape === "speech" || b.contentJson.shape === "thought"));
+      const tapToEdit = writable && !p.multi && (wordy || (selection.length === 1 && selection[0] === id)) ? { id, x: e.clientX, y: e.clientY } : undefined;
       let sel = selection.includes(id) ? selection : p.multi ? [...selection, id] : [id];
       if (p.multi && selection.includes(id) && !dbl) sel = selection.filter((x) => x !== id);
       sel = expandGroups(blocks, sel);

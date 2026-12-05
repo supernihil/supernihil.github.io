@@ -232,13 +232,23 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 .thumb.add { width: 70px; align-content: center; border: 3px dashed var(--line); color: var(--purple); }
 
 .toolbar {
-  display: flex; gap: .4rem; justify-content: center; padding: .5rem calc(.5rem + var(--safe-r)) calc(.5rem + var(--safe-b)) calc(.5rem + var(--safe-l));
+  display: flex; gap: .4rem; padding: .5rem calc(.5rem + var(--safe-r)) calc(.5rem + var(--safe-b)) calc(.5rem + var(--safe-l));
   background: var(--card); overflow-x: auto; scrollbar-width: none;
 }
 .tool { --c: var(--purple); flex: none; display: grid; justify-items: center; gap: .15rem; min-width: 68px; min-height: 68px; padding: .35rem .3rem; border: 0; border-radius: 20px; background: transparent; cursor: pointer; color: var(--ink); font-weight: 800; font-size: .78rem; }
 .tool-ic { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, #000); transition: transform .1s; }
 .tool.on .tool-ic { transform: translateY(3px) scale(1.05); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 60%, #000), 0 0 0 4px var(--card-solid), 0 0 0 7px var(--c); }
 .tool.tone-yellow .tool-ic { color: #2b2140; }
+/* centred while it fits; when it doesn't, auto margins (unlike justify-content: center) never push
+   the first tool off the left edge where scrolling can't reach it */
+.toolbar > :first-child { margin-left: auto; }
+.toolbar > :last-child { margin-right: auto; }
+/* phones: all seven tools share the width instead of scrolling */
+@media (max-width: 520px) {
+  .toolbar { gap: .15rem; padding-left: calc(.3rem + var(--safe-l)); padding-right: calc(.3rem + var(--safe-r)); }
+  .toolbar .tool { flex: 1 1 0; min-width: 0; padding: .3rem .05rem; font-size: .66rem; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+  .toolbar .tool-ic { width: 40px; height: 40px; border-radius: 14px; }
+}
 .page-actions { position: fixed; z-index: 31 !important; bottom: calc(96px + var(--safe-b) + min(58dvh, 560px) + .4rem); left: 50%; translate: -50% 0; display: flex; gap: .5rem; }
 
 .floating-meter { position: fixed; z-index: 25; left: calc(.6rem + var(--safe-l)); top: calc(72px + var(--safe-t)); }

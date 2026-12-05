@@ -337,7 +337,7 @@ export function renderNewsletter(q, latest) {
 // ---- tools ---------------------------------------------------------------------
 // A tool is a work with `tool: <id>` in its front matter; its page lives at /tools/<id>.
 // Tools that are whole separate apps (own layout, PWA), served by the worker from R2.
-const APP_TOOLS = new Set(["chapbook"]);
+const APP_TOOLS = new Set(["chapbook", "stap"]);
 const TOOL_UI = {
   tape: `<div class="tool-card">
   <div class="tp-drop" id="tp-drop" role="button" tabindex="0" aria-label="Choose audio files">

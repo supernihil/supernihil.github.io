@@ -62,6 +62,8 @@ export default {
     if (path.startsWith("/static/")) return serveStatic(path.slice(8));
     if (path === "/tools/chapbook") return redirect("/tools/chapbook/");
     if (path.startsWith("/tools/chapbook/")) return serveChapbook(request, env, path.slice(16), ctx);
+    if (path === "/tools/stap") return redirect("/tools/stap/");
+    if (path.startsWith("/tools/stap/")) return serveStap(request, env, path.slice(12), ctx);
 
     // old URLs: Jekyll posts, the separate works pages, the timeline, /en/
     const old = path.match(/^\/(?:[^/]+\/)*\d{4}\/\d{2}\/\d{2}\/([^/]+)\.html$/);
@@ -159,6 +161,58 @@ async function serveChapbook(request, env, rel, ctx) {
     headers.set("permissions-policy", "camera=(self), microphone=(self), geolocation=(), payment=()");
   }
   if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/chapbook/");
+  if (!("body" in obj)) return new Response(null, { status: 304, headers });
+  const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
+  if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
+// Ståp is a separate installable app (apps/stap): an offline stop-motion studio, uploaded to R2 under apps/stap/.
+// It needs cross-origin isolation (SharedArrayBuffer for threaded WASM in the AI cut-out), so every response
+// carries COOP/COEP/CORP, and the CSP allows WebAssembly compilation. Nothing leaves the page.
+const STAP_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "media-src 'self' blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' blob: data:",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "form-action 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+].join("; ");
+const STAP_TYPES = { ...CHAPBOOK_TYPES, mjs: "text/javascript; charset=utf-8", wasm: "application/wasm", onnx: "application/octet-stream", wav: "audio/wav", jpg: "image/jpeg", ico: "image/x-icon" };
+
+async function serveStap(request, env, rel, ctx) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
+  if (!rel || !/^[\w.\-/]+$/.test(rel) || rel.includes("..")) rel = "index.html";
+  const immutable = rel.startsWith("assets/");
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(request.url).origin + "/tools/stap/" + rel);
+  if (immutable && request.method === "GET") { const hit = await cache.match(cacheKey); if (hit) return hit; }
+  let obj = await env.MEDIA.get("apps/stap/" + rel, { onlyIf: request.headers });
+  if (!obj && !rel.includes(".")) { rel = "index.html"; obj = await env.MEDIA.get("apps/stap/index.html", { onlyIf: request.headers }); }
+  if (!obj) return new Response("not found", { status: 404, headers: { "content-type": "text/plain", "cross-origin-resource-policy": "same-origin" } });
+  const ext = rel.split(".").pop().toLowerCase();
+  const headers = new Headers({
+    "content-type": STAP_TYPES[ext] || "application/octet-stream",
+    etag: obj.httpEtag,
+    "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache, no-transform",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-embedder-policy": "require-corp",
+    "cross-origin-resource-policy": "same-origin",
+  });
+  if (ext === "html") {
+    headers.set("content-security-policy", STAP_CSP);
+    headers.set("permissions-policy", "camera=(self), microphone=(self), midi=(self), geolocation=(), payment=()");
+  }
+  if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/stap/");
   if (!("body" in obj)) return new Response(null, { status: 304, headers });
   const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
   if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));

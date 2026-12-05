@@ -6,7 +6,7 @@ import { moveEdge, panelAt, panelRect, sharedEdges, type Edge } from "../comic";
 import { strokeHit, strokePath } from "../pen";
 import type { Block, Page, Stroke } from "../types";
 import { clamp } from "../util";
-import { BlockBody, PanelFrame, backgroundStyle, blockStyle, useAssetUrl } from "./PageView";
+import { BlockBody, PanelFrame, backgroundStyle, blockStyle, useAssetUrl, setCaretTarget } from "./PageView";
 import { commitStroke, expandGroups, reparent } from "./ops";
 import type { BookStore } from "./store";
 import { useT } from "../i18n";
@@ -23,7 +23,7 @@ interface Props {
 }
 
 type Op =
-  | { kind: "drag"; start: { x: number; y: number }; orig: Map<string, Block>; moved: boolean; pid: number }
+  | { kind: "drag"; start: { x: number; y: number }; orig: Map<string, Block>; moved: boolean; pid: number; tapToEdit?: { id: string; x: number; y: number } }
   | { kind: "resize"; handle: "se" | "e" | "s"; id: string; orig: Block; start: { x: number; y: number } }
   | { kind: "rotate"; id: string; orig: Block; center: { x: number; y: number } }
   | { kind: "tail"; id: string; orig: Block }
@@ -186,9 +186,12 @@ export function Canvas(p: Props) {
       const dbl = lastTap.current && lastTap.current.id === id && now - lastTap.current.at < 350;
       lastTap.current = { id, at: now };
       const b = byId(id)!;
-      if (dbl && (b.type === "text" || (b.type === "shape" && b.contentJson.shape !== "line" && b.contentJson.shape !== "arrow")) && !b.styleJson.locked) {
-        p.setEditing(id); setSelection([id]); op.current = null; return;
+      const writable = (b.type === "text" || (b.type === "shape" && b.contentJson.shape !== "line" && b.contentJson.shape !== "arrow")) && !b.styleJson.locked;
+      if (dbl && writable) {
+        startTyping(id, e.clientX, e.clientY); op.current = null; return;
       }
+      // a tap on text that is already selected (and nothing else is) starts typing right where the finger was
+      const tapToEdit = writable && !p.multi && selection.length === 1 && selection[0] === id ? { id, x: e.clientX, y: e.clientY } : undefined;
       let sel = selection.includes(id) ? selection : p.multi ? [...selection, id] : [id];
       if (p.multi && selection.includes(id) && !dbl) sel = selection.filter((x) => x !== id);
       sel = expandGroups(blocks, sel);
@@ -196,7 +199,7 @@ export function Canvas(p: Props) {
       p.setPanel(null);
       if (p.editing && p.editing !== id) p.setEditing(null);
       const movable = blocks.filter((x) => sel.includes(x.id) && !x.styleJson.locked);
-      op.current = { kind: "drag", start: pt, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId };
+      op.current = { kind: "drag", start: pt, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId, tapToEdit };
       clearTimeout(longPress.current!);
       longPress.current = window.setTimeout(() => {
         // long press = add to selection (multi-select without the toggle)
@@ -331,6 +334,11 @@ export function Canvas(p: Props) {
     }
   }
 
+  function startTyping(id: string, x: number, y: number) {
+    setCaretTarget({ x, y });
+    p.setEditing(id); setSelection([id]);
+  }
+
   function up(e: React.PointerEvent) {
     clearTimeout(longPress.current!);
     pointers.current.delete(e.pointerId);
@@ -347,6 +355,8 @@ export function Canvas(p: Props) {
     const o = op.current;
     if (o?.kind === "drag" && o.moved) {
       store.update((d) => reparent(d, new Set(o.orig.keys()), W, H), "drag");
+    } else if (o?.kind === "drag" && o.tapToEdit) {
+      startTyping(o.tapToEdit.id, o.tapToEdit.x, o.tapToEdit.y);
     } else if (o?.kind === "resize" || o?.kind === "rotate" || o?.kind === "pinch") {
       const ids = o.kind === "pinch" ? new Set(o.orig.keys()) : new Set([o.id]);
       store.update((d) => reparent(d, ids, W, H), o.kind);

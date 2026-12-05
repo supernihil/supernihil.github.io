@@ -299,6 +299,8 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 @media (prefers-reduced-motion: reduce) { .page-step.add { animation: none; } }
 @media (min-width: 900px) and (min-height: 560px) { .workspace.has-sheet .page-step.next { right: calc(384px + .6rem); } }
 .typing-pill .btn { min-height: 40px; }
+/* while typing, let the finger move the caret and drag the selection handles like in any text field */
+.workspace.typing .stage, .workspace.typing .page-surface.editing { touch-action: manipulation; }
 
 /* phones and portrait tablets: sheets come up from the bottom, so the page moves up above them */
 @media (max-width: 899px), (max-height: 559px) {

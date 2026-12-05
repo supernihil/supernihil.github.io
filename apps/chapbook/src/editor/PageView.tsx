@@ -49,6 +49,32 @@ function textCss(s: Block["styleJson"]): CSSProperties {
   };
 }
 
+// Where the finger or mouse was when typing started, so the caret can go exactly there.
+let caretTarget: { x: number; y: number } | null = null;
+export function setCaretTarget(pt: { x: number; y: number } | null) { caretTarget = pt; }
+
+function placeCaret(el: HTMLElement) {
+  const sel = getSelection();
+  if (!sel) return;
+  let range: Range | null = null;
+  const pt = caretTarget;
+  caretTarget = null;
+  if (pt) {
+    const doc = document as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null; caretRangeFromPoint?: (x: number, y: number) => Range | null };
+    if (doc.caretPositionFromPoint) {
+      const cp = doc.caretPositionFromPoint(pt.x, pt.y);
+      if (cp && el.contains(cp.offsetNode)) { range = document.createRange(); range.setStart(cp.offsetNode, cp.offset); }
+    } else if (doc.caretRangeFromPoint) {
+      const r = doc.caretRangeFromPoint(pt.x, pt.y);
+      if (r && el.contains(r.startContainer)) range = r;
+    }
+  }
+  if (range) range.collapse(true);
+  else { range = document.createRange(); range.selectNodeContents(el); range.collapse(false); }   // no point, or tapped beside the words: the end
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
 export function TextContent({ block, editing, onInput, box, vcenter }: { block: Block; editing?: boolean; onInput?: (t: string) => void; box?: { x: number; y: number; w: number; h: number }; vcenter?: boolean }) {
   const s = block.styleJson, text = block.contentJson.text || "";
   const style: CSSProperties = { ...textCss(s), position: "absolute", left: box?.x ?? 0, top: box?.y ?? 0, width: box?.w ?? "100%", height: box?.h ?? "100%", display: "flex", flexDirection: "column", justifyContent: vcenter ? "center" : "flex-start" };
@@ -56,14 +82,15 @@ export function TextContent({ block, editing, onInput, box, vcenter }: { block: 
   if (editing) {
     return (
       <div style={style}>
-        <div className="text-edit" contentEditable="plaintext-only" suppressContentEditableWarning spellCheck
-          ref={(el) => { if (el && el.dataset.init !== "1") { el.dataset.init = "1"; el.textContent = text; el.focus(); const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); getSelection()?.removeAllRanges(); getSelection()?.addRange(r); } }}
+        {/* own key: never reuse the static text's DOM node, or its leftover state would wipe the words */}
+        <div key="edit" className="text-edit" contentEditable="plaintext-only" suppressContentEditableWarning spellCheck
+          ref={(el) => { if (el && el.dataset.init !== "1") { el.dataset.init = "1"; el.textContent = text; el.focus({ preventScroll: true }); placeCaret(el); } }}
           onInput={(e) => onInput?.((e.target as HTMLElement).innerText.replace(/\n$/, ""))}
           onPointerDown={(e) => e.stopPropagation()} />
       </div>
     );
   }
-  return <div style={style}><div>{mark(text)}</div></div>;
+  return <div style={style}><div key="static">{mark(text)}</div></div>;
 }
 
 function ImageContent({ block }: { block: Block }) {

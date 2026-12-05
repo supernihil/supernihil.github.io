@@ -94,125 +94,19 @@ function Snail({ a, x, y, s = 1 }: { a: Art; x: number; y: number; s?: number })
   );
 }
 
-/** a phone on a little tripod, filming */
-function PhoneRig({ x, y, s = 1, sh }: { x: number; y: number; s?: number; sh: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} filter={sh}>
-      <path d="M0 0 L-16 46 M0 0 L16 46 M0 0 L0 48" stroke={C.ink} strokeWidth="4" strokeLinecap="round" />
-      <rect x="-26" y="-34" width="52" height="34" rx="6" fill={C.ink} />
-      <rect x="-22" y="-30" width="44" height="26" rx="3" fill="#3a4049" />
-      <circle cx="-12" cy="-22" r="5" fill="#11141a" stroke="#5b6470" strokeWidth="2" />
-      <circle cx="14" cy="-24" r="3" fill="#e24a3b" />
-    </g>
-  );
-}
 
-/** the tabletop set: a wallpapered flat with a window, a shelf, a wooden floor and a lamp's light */
-function Set({ a, w, h, floor }: { a: Art; w: number; h: number; floor: number }) {
-  return (
-    <g>
-      <rect width={w} height={h} rx="14" fill={C.night} />
-      <path d={`M${w * 0.1} ${h * 0.12} L${w * 0.92} ${h * 0.1} L${w * 0.93} ${floor + 4} L${w * 0.09} ${floor + 6} Z`} fill={C.wall} />
-      {Array.from({ length: 14 }, (_, i) => w * 0.13 + i * w * 0.056).map((x) => <path key={x} d={`M${x} ${h * 0.12} V${floor + 4}`} stroke={C.wallLine} strokeOpacity=".35" strokeWidth="2" />)}
-      <rect x={w * 0.64} y={h * 0.2} width={w * 0.17} height={h * 0.21} rx="5" fill={C.sky} stroke={C.cream} strokeWidth="4" />
-      <path d={`M${w * 0.725} ${h * 0.2} V${h * 0.41} M${w * 0.64} ${h * 0.305} H${w * 0.81}`} stroke={C.cream} strokeWidth="3" />
-      <circle cx={w * 0.77} cy={h * 0.26} r={h * 0.028} fill={C.moon} />
-      <rect x={w * 0.17} y={h * 0.33} width={w * 0.24} height="5" rx="2" fill={C.woodDark} />
-      <rect x={w * 0.19} y={h * 0.33 - 14} width="10" height="14" rx="3" fill={a.g(C.clay)} />
-      <rect x={w * 0.19 + 14} y={h * 0.33 - 10} width="12" height="10" rx="3" fill={a.g(C.sage)} />
-      <circle cx={w * 0.19 + 36} cy={h * 0.33 - 6} r="6" fill={a.g(C.mustard)} />
-      <path d={`M0 ${floor + 6} L${w} ${floor} V${h - 14} Q${w} ${h} ${w - 14} ${h} H14 Q0 ${h} 0 ${h - 14} Z`} fill={C.wood} />
-      {[0.35, 0.6, 0.82].map((k) => <path key={k} d={`M0 ${floor + 6 + (h - floor) * k} Q${w / 2} ${floor + (h - floor) * k - 4} ${w} ${floor + (h - floor) * k}`} stroke={C.woodLine} strokeOpacity=".35" strokeWidth="2" fill="none" />)}
-      <rect width={w} height={h} rx="14" fill={a.lamp} />
-    </g>
-  );
-}
 
-/** the big picture at the top: the studio, the tinkerer mid-move with onion-skin ghosts, a phone filming */
+// Photographs of a real clay set (in public/home): the hero picture and one per step
+const pic = (name: string) => `${import.meta.env.BASE_URL}home/${name}.webp`;
+
+/** the big picture at the top: hands posing a clay figure while a phone films it */
 export function HeroArt() {
-  const a = useArt(ALL);
-  return (
-    <svg className="art hero-art" viewBox="0 0 400 290" role="img" aria-hidden="true">
-      {a.defs}
-      <Set a={a} w={400} h={290} floor={196} />
-      <path d="M0 24 L46 12" stroke="#15171b" strokeWidth="5" />
-      <path d="M40 4 L76 14 L66 34 L34 24 Z" fill="#15171b" />
-      <Tinker a={a} x={138} y={250} ghost={0.18} />
-      <Tinker a={a} x={166} y={250} ghost={0.34} />
-      <g className="hero-blob"><Tinker a={a} x={196} y={250} /></g>
-      <Snail a={a} x={290} y={252} />
-      <g transform="translate(40 252) rotate(-8)" filter={a.sh}>
-        <rect x="0" y="0" width="50" height="30" rx="3" fill={C.ink} />
-        <path d="M0 -10 L50 -16 L50 -6 L0 0 Z" fill={C.cream} />
-        {[6, 18, 30, 42].map((x) => <path key={x} d={`M${x} ${-10 - x * 0.12} l6 -1 l-4 10 l-6 1 z`} fill={C.ink} />)}
-        <path d="M8 12 H40 M8 20 H30" stroke={C.cream} strokeOpacity=".5" strokeWidth="2" />
-      </g>
-      <PhoneRig x={356} y={236} s={0.9} sh={a.sh} />
-    </svg>
-  );
+  return <img className="art hero-art photo" src={pic("hero")} width={1280} height={720} alt="" fetchPriority="high" />;
 }
 
-function Frame({ children }: { children: ReactNode }) {
-  return <svg className="art step-art" viewBox="0 0 160 120" aria-hidden="true">{children}</svg>;
-}
-
-/** 1: build the set */
-function Step1() {
-  const a = useArt(ALL);
-  return (
-    <Frame>
-      {a.defs}
-      <Set a={a} w={160} h={120} floor={80} />
-      <Tinker a={a} x={62} y={108} s={0.5} />
-      <g transform="translate(112 106)" filter={a.sh}>
-        <path d="M0 0 V-26" stroke={C.woodDark} strokeWidth="4" />
-        <circle cx="0" cy="-34" r="13" fill={a.g(C.sage)} />
-      </g>
-    </Frame>
-  );
-}
-
-/** 2: move it a little, take a picture */
-function Step2() {
-  const a = useArt(ALL);
-  return (
-    <Frame>
-      {a.defs}
-      <Set a={a} w={160} h={120} floor={80} />
-      <Tinker a={a} x={46} y={108} s={0.5} ghost={0.25} />
-      <Tinker a={a} x={72} y={108} s={0.5} />
-      <g transform="translate(128 46)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => <path key={r} d="M0 -12 V-20" transform={`rotate(${r})`} stroke="#fff3c4" strokeWidth="3" strokeLinecap="round" />)}
-        <circle r="8" fill="#fff3c4" />
-      </g>
-    </Frame>
-  );
-}
-
-/** 3: cut between cameras and watch the film */
-function Step3() {
-  return (
-    <Frame>
-      <rect width="160" height="120" rx="14" fill={C.night} />
-      {[0, 1].map((row) => (
-        <g key={row} transform={`translate(10 ${18 + row * 38})`}>
-          {[0, 1, 2, 3, 4].map((i) => {
-            const on = row === 0 ? i < 2 || i > 3 : i >= 2 && i <= 3;
-            return <rect key={i} x={i * 28} y="0" width="24" height="30" rx="4" fill={row ? C.slate : C.clay} opacity={on ? 1 : 0.3} />;
-          })}
-        </g>
-      ))}
-      <path d="M66 14 V100" stroke={C.mustard} strokeWidth="3" />
-      <g transform="translate(118 100)">
-        <circle r="15" fill={C.cream} />
-        <path d="M-4 -7 L8 0 L-4 7 Z" fill={C.ink} />
-      </g>
-    </Frame>
-  );
-}
-
+/** 1 set up the figure, 2 move it and take a picture, 3 watch the frames become a film */
 export function StepArt({ n }: { n: 1 | 2 | 3 }) {
-  return n === 1 ? <Step1 /> : n === 2 ? <Step2 /> : <Step3 />;
+  return <img className="art step-art photo" src={pic(`step${n}`)} width={640} height={480} alt="" loading="lazy" />;
 }
 
 function IdeaFrame({ children }: { children: ReactNode }) {

@@ -456,3 +456,4 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .tl-frame.cam.unseen img, .tl-frame.cam.unseen i { opacity: .35; }
 .tl-frame.cam.unseen { box-shadow: none; }
 .tl-frame.cam.on { box-shadow: inset 0 0 0 3px var(--accent), inset 0 -5px 0 var(--cam); }
+.art.photo { aspect-ratio: auto; object-fit: cover; border-radius: 14px; background: #2b2520; }

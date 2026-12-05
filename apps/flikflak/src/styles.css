@@ -160,8 +160,6 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
   .hero.back .hero-art { max-height: 200px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-blob { transform-box: fill-box; transform-origin: 50% 100%; animation: wobble 3.2s ease-in-out infinite; }
-  @keyframes wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg) translateY(-1px); } }
 }
 
 /* the films */

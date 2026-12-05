@@ -1,7 +1,7 @@
 // WALK — a side-scrolling street through the archive, shared with everyone on the page.
 // Discovery: a CORVAX topic (signed presence). Movement + talk: direct encrypted WebRTC
 // DataChannels between visitors (CORVAX connect/accept), so there is no rate limit and no server.
-const CORVAX = "https://cdn.jsdelivr.net/npm/@sloev/corvax@0.1.29/dist/corvax.min.js";
+const CORVAX = "https://cdn.jsdelivr.net/npm/@sloev/corvax@0.1.30/dist/corvax.min.js";
 // walkers only take connections opened for the walk, nothing else that reaches this identity
 const PROTOCOL = "supernihil/walk";
 const TOPIC = "supernihil.party/walk";

@@ -6,7 +6,7 @@
 // shared at once and never held in memory on either side. Blocks are checked and written straight to disk: a file or
 // folder the receiver picks (Chromium), else the browser's private disk (OPFS), then a normal download. A dropped
 // connection resumes; a relayed one moves to a direct line as soon as it can.
-const CORVAX = "https://cdn.jsdelivr.net/npm/@sloev/corvax@0.1.29/dist/corvax.min.js";
+const CORVAX = "https://cdn.jsdelivr.net/npm/@sloev/corvax@0.1.30/dist/corvax.min.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

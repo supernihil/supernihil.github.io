@@ -319,3 +319,8 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
   .mode span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* the film's cameras, in the shoot settings */
+.angle-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.angle-list li { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.angle-list li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

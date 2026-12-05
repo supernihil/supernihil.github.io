@@ -1,6 +1,7 @@
 // THE resolver. Preview and export both call resolveFrame; they differ only in `opts` (size and quality).
 // It is pure: same project + same t + same opts → same nodes. No I/O, no clocks, no randomness.
-import type { Blend, Clip, Frame, MatteParams, MatteSource, Project, Track } from "./types";
+import type { Angle, Blend, Clip, CutPoint, Frame, MatteParams, MatteSource, Project, Shot, Track, Transition } from "./types";
+import { MAIN_ANGLE } from "./types";
 
 export type Quality = "preview" | "export";
 export interface ResolveOpts {
@@ -15,6 +16,8 @@ export interface ResolveOpts {
   noMatte?: boolean;
   /** size of the live camera picture (it can differ from the film's shape: a phone turned on its side) */
   liveSize?: { w: number; h: number };
+  /** show this camera angle all the way, instead of the final cut (the director's angle views, per-angle export) */
+  angle?: string;
 }
 
 export type NodeSource =
@@ -56,6 +59,8 @@ export interface RenderNode {
   matte: MatteRef | null;
   lightWrap: number; // 0..1, only with a matte
   onion?: boolean;
+  /** draw only inside this rectangle of the output (x0, y0, x1, y1), for a wipe */
+  clip?: [number, number, number, number];
 }
 
 // ---- time ----
@@ -105,6 +110,60 @@ export function sourceTime(c: Clip, t: number, fps: number, srcDuration?: number
     else s = Math.min(s, Math.max(0, srcDuration - 1 / 1000));
   }
   return Math.max(0, s);
+}
+
+// ---- angles and the final cut ----
+
+const ONE: Angle[] = [{ id: MAIN_ANGLE, name: "", from: { kind: "here" } }];
+/** the film's camera angles; a film from before angles existed has one */
+export const anglesOf = (p: Project): Angle[] => (p.angles?.length ? p.angles : ONE);
+export const firstAngle = (p: Project) => anglesOf(p)[0].id;
+
+/** this angle's picture of frame f, if that camera delivered one */
+export function shotOf(p: Project, f: Frame, angle: string): Shot | undefined {
+  if (angle === firstAngle(p)) return f;
+  return f.shots?.[angle];
+}
+
+/** the picture to show for an angle at frame i: its own, or (if that camera missed the moment) the nearest one before, else after */
+export function shotAt(p: Project, i: number, angle: string): Shot | undefined {
+  for (let j = i; j >= 0; j--) { const s = p.frames[j] && shotOf(p, p.frames[j], angle); if (s) return s; }
+  for (let j = i + 1; j < p.frames.length; j++) { const s = shotOf(p, p.frames[j], angle); if (s) return s; }
+  return undefined;
+}
+
+export interface CutAt { angle: string; from?: string; k: number; transition: Transition }
+export interface PlacedCut extends CutPoint { start: number; from: string }
+
+const placed = new WeakMap<Project, PlacedCut[]>();
+/** the cut points that still point at a frame and an angle, in film order, each knowing where it starts and what it leaves */
+export function cutList(p: Project): PlacedCut[] {
+  let out = placed.get(p);
+  if (out) return out;
+  const st = frameStarts(p.frames);
+  const at = new Map(p.frames.map((f, i) => [f.id, i]));
+  const ids = new Set(anglesOf(p).map((a) => a.id));
+  const ok = (p.cut || []).filter((c) => at.has(c.frame) && ids.has(c.angle)).map((c) => ({ ...c, start: st[at.get(c.frame)!], from: "" }));
+  ok.sort((a, b) => a.start - b.start);
+  // one cut per frame: the last one written wins
+  const one: PlacedCut[] = [];
+  for (const c of ok) { if (one.length && one[one.length - 1].start === c.start) one.pop(); one.push(c); }
+  let prev = firstAngle(p);
+  out = [];
+  for (const c of one) { if (c.angle !== prev) out.push({ ...c, from: prev }); prev = c.angle; }
+  placed.set(p, out);
+  return out;
+}
+
+/** which angle the final cut shows at output frame t, and how far into a transition from another angle it is */
+export function cutAt(p: Project, t: number): CutAt {
+  const list = cutList(p);
+  let c: PlacedCut | undefined;
+  for (const x of list) { if (x.start <= t) c = x; else break; }
+  if (!c) return { angle: firstAngle(p), k: 1, transition: "cut" };
+  const len = c.transition === "cut" ? 0 : Math.max(1, c.len | 0);
+  if (t - c.start >= len) return { angle: c.angle, k: 1, transition: c.transition };
+  return { angle: c.angle, from: c.from, k: (t - c.start + 1) / (len + 1), transition: c.transition };
 }
 
 // ---- matte ----
@@ -192,9 +251,27 @@ export function resolveFrame(p: Project, t: number, opts: ResolveOpts): RenderNo
           continue;
         }
         if (fi < 0) continue;
-        const f = p.frames[fi];
-        const matte = track.keyed ? matteFor(p, f.id, pic(f.file), opts) : null;
-        nodes.push(place(c, track, { kind: "image", file: pic(f.file), w: f.w, h: f.h }, fillScale(f.w, f.h), `f:${f.id}:${opts.quality}`, matte));
+        const shown = opts.angle ? { angle: opts.angle, k: 1, transition: "cut" as Transition } : cutAt(p, t);
+        const cam = (angle: string): RenderNode | null => {
+          const sh = shotAt(p, fi, angle);
+          if (!sh) return null;
+          const main = angle === firstAngle(p);
+          const id = main ? (sh as Frame).id : sh.file.split("/").pop()!.replace(/\.[^.]+$/, "");
+          // a clean plate is a picture of the first camera's view: other angles are cut out by colour or ML only
+          const matte = track.keyed && (main || matteSourceOf(p) !== "plate") ? matteFor(p, id, pic(sh.file), opts) : null;
+          return place(c, track, { kind: "image", file: pic(sh.file), w: sh.w, h: sh.h }, fillScale(sh.w, sh.h), `f:${id}:${opts.quality}`, matte);
+        };
+        const to = cam(shown.angle);
+        if (shown.from && shown.k < 1) {
+          const from = cam(shown.from), k = shown.k, W = opts.width;
+          if (from && to) {
+            if (shown.transition === "slide") { from.cx -= k * W; to.cx += (1 - k) * W; }
+            else if (shown.transition === "wipe") to.clip = [0, 0, k * W, opts.height];
+            else to.opacity *= k;
+          }
+          if (from) nodes.push(from);
+        }
+        if (to) nodes.push(to);
         continue;
       }
       if (!clipActive(c, t)) continue;
@@ -244,12 +321,15 @@ export function resolveFrame(p: Project, t: number, opts: ResolveOpts): RenderNo
     const clip = cam?.clips.find((c) => c.src.kind === "frames");
     const last = opts.live ? p.frames.length - 1 : fi - 1;
     const alphas = onionAlphas(Math.min(opts.onion.count, last + 1), opts.onion.opacity, opts.onion.decay);
+    const angle = opts.angle || firstAngle(p);
     for (let n = opts.onion.count; n >= 1; n--) {
       const f = p.frames[last - n + 1];
-      if (!f || !clip || !cam) continue;
+      const sh = f && shotOf(p, f, angle);
+      if (!sh || !clip || !cam) continue;
       const a = alphas[n - 1];
-      const file = proxyOf(p.id, f.file); // ghosts are always drawn from proxies
-      nodes.push({ ...place(clip, cam, { kind: "image", file, w: f.w, h: f.h }, fillScale(f.w, f.h), `f:${f.id}:preview`), opacity: clamp01(a), blend: "normal", matte: null, lightWrap: 0, onion: true });
+      const file = proxyOf(p.id, sh.file); // ghosts are always drawn from proxies
+      const id = sh === f ? f.id : sh.file.split("/").pop()!.replace(/\.[^.]+$/, "");
+      nodes.push({ ...place(clip, cam, { kind: "image", file, w: sh.w, h: sh.h }, fillScale(sh.w, sh.h), `f:${id}:preview`), opacity: clamp01(a), blend: "normal", matte: null, lightWrap: 0, onion: true });
     }
   }
   return nodes;

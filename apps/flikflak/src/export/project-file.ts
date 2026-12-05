@@ -43,7 +43,8 @@ export async function importProjectZip(file: File): Promise<string> {
     if (!/^(frames|plates|layers|audio)\//.test(name)) continue;
     await storage.write(`projects/${id}/${name}`, data.slice().buffer);
   }
-  for (const f of [...state.frames, ...state.plates]) {
+  const originals = [...state.frames, ...state.plates, ...state.frames.flatMap((f) => [...Object.values(f.shots || {}), ...(f.bg ? [{ file: f.bg }] : [])])];
+  for (const f of originals) {
     const fid = f.file.split("/").pop()!.replace(/\.[^.]+$/, "");
     await storage.derive(f.file, { proxy: `projects/${id}/cache/proxy/${fid}.jpg`, thumb: `projects/${id}/cache/thumb/${fid}.jpg` }).catch(() => {});
   }

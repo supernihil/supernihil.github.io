@@ -7,10 +7,12 @@ import { voiceSupported } from "../../capture/voice";
 import { Camera, cameras } from "../../capture/camera";
 import { keyTrigger, midiTrigger } from "../../capture/triggers";
 import { SoundShutter, type Meter } from "../../audio/sound-shutter";
-import { addFrame, commit, flush, followCamera, logLatency, setMatte, setPrefs, setShape, useStore } from "../../state/store";
+import { addAngle, addFrame, commit, removeAngle, flush, followCamera, logLatency, setMatte, setPrefs, setShape, useStore } from "../../state/store";
 import { storage, P } from "../../storage/storage";
 import { uid } from "../../lib/id";
 import { ins, set } from "../../model/ops";
+import { anglesOf } from "../../model/resolve";
+import type { Shot } from "../../model/types";
 import { preview } from "../../render/preview";
 import { Icon } from "../Icon";
 import { Btn, Group, Seg, Slider, Stepper, Toggle, toast, Progress } from "../kit";
@@ -31,6 +33,8 @@ export interface ShootApi {
   devices: MediaDeviceInfo[];
   locked: boolean;
   lock: (v: boolean) => void;
+  /** the other cameras on this device, by angle id */
+  extra: Map<string, Camera>;
 }
 
 const sound = new SoundShutter();
@@ -65,6 +69,10 @@ export function useShoot(active: boolean): ShootApi {
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [locked, setLocked] = useState(false);
   const cam2 = useRef<Camera | null>(null);
+  // the film's other angles that are cameras on this device
+  const extra = useRef(new Map<string, Camera>());
+  const [, setExtraN] = useState(0);
+  const local = useStore((s) => s.project ? anglesOf(s.project).slice(1).filter((a) => a.from.kind === "here").map((a) => `${a.id}=${(a.from as any).cameraId || ""}`).join(",") : "");
   const chain = useRef<Promise<void>>(Promise.resolve());
   const camRef = useRef<Camera | null>(null);
   camRef.current = camera;
@@ -91,10 +99,26 @@ export function useShoot(active: boolean): ShootApi {
     } finally { setStarting(false); }
   }
 
+  // open and close the other local cameras as angles come and go
+  async function syncExtra() {
+    const want = new Map(local ? local.split(",").map((x) => x.split("=") as [string, string]) : []);
+    for (const [id, c] of extra.current) if (!want.has(id) || !camRef.current) { c.stop(); extra.current.delete(id); }
+    if (camRef.current) for (const [id, deviceId] of want) {
+      if (extra.current.has(id)) continue;
+      const c = new Camera();
+      extra.current.set(id, c);
+      await c.start({ deviceId: deviceId || undefined, audio: false }).catch((e) => { console.warn("[flikflak] camera for an angle did not start", e); extra.current.delete(id); });
+    }
+    setExtraN(extra.current.size);
+  }
+  useEffect(() => { if (active && camera) syncExtra(); }, [local, camera, active]);
+
   // the camera runs only while shooting
   useEffect(() => {
     if (!active) {
       camRef.current?.stop();
+      for (const c of extra.current.values()) c.stop();
+      extra.current.clear();
       cam2.current?.stop();
       sound.disconnect();
       setArmedState(false);
@@ -103,7 +127,7 @@ export function useShoot(active: boolean): ShootApi {
   }, [active]);
   // restart with or without the microphone / other camera when those settings change
   useEffect(() => { if (active && camRef.current) start(); }, [prefs.cameraId, prefs.soundShutter, prefs.cam2Id]);
-  useEffect(() => () => { camRef.current?.stop(); cam2.current?.stop(); sound.disconnect(); }, []);
+  useEffect(() => () => { camRef.current?.stop(); cam2.current?.stop(); for (const c of extra.current.values()) c.stop(); sound.disconnect(); }, []);
   // turning the phone turns the camera picture: an "auto" film with no pictures yet turns with it
   useEffect(() => {
     if (!camera) return;
@@ -122,6 +146,8 @@ export function useShoot(active: boolean): ShootApi {
     const pid = s.project.id;
     const grab = c.grab();
     const grab2 = cam2.current ? cam2.current.grab().catch(() => null) : Promise.resolve(null);
+    // every camera on this device at the same moment
+    const grabs = [...extra.current].map(([angle, cam]) => ({ angle, bmp: cam.grab().catch(() => null) }));
     if (s.prefs.shutterSound) { sound.hold(400); try { playClick(); } catch {} }
     setFlash((n) => n + 1);
     // writes happen in order, one after the other, so frames keep the order they were shot in
@@ -134,9 +160,17 @@ export function useShoot(active: boolean): ShootApi {
         let bg: string | undefined;
         const b2 = await grab2;
         if (b2) { const bid = `${id}-bg`; await storage.still(b2, { file: P.frame(pid, bid), proxy: P.proxy(pid, bid), thumb: P.thumb(pid, bid) }); bg = P.frame(pid, bid); }
+        const shots: Record<string, Shot> = {};
+        for (const g of grabs) {
+          const b = await g.bmp;
+          if (!b) continue;
+          const sid = uid();
+          const sr = await storage.still(b, { file: P.frame(pid, sid), proxy: P.proxy(pid, sid), thumb: P.thumb(pid, sid) });
+          shots[g.angle] = { file: P.frame(pid, sid), w: sr.w, h: sr.h, at: Date.now() };
+        }
         if (useStore.getState().project?.id !== pid) return;
         const ts = performance.now();
-        addFrame({ id, file: P.frame(pid, id), w: r.w, h: r.h, at: Date.now(), hold: useStore.getState().prefs.hold, ...(bg ? { bg } : {}) }, { w: r.w, h: r.h });
+        addFrame({ id, file: P.frame(pid, id), w: r.w, h: r.h, at: Date.now(), hold: useStore.getState().prefs.hold, ...(bg ? { bg } : {}), ...(grabs.length ? { shots } : {}) }, { w: r.w, h: r.h });
         await flush();
         const ms = performance.now() - t0;
         logLatency(ms);
@@ -190,7 +224,7 @@ export function useShoot(active: boolean): ShootApi {
   }, [camera]);
 
   return {
-    camera, starting, error, start, shoot, plate, flash, sound, meter, armed, setArmed, devices, locked,
+    camera, starting, error, start, shoot, plate, flash, sound, meter, armed, setArmed, devices, locked, extra: extra.current,
     lock: async (v) => { const ok = await camRef.current?.lock(v); setLocked(!!ok && v); if (!ok) toast(tr("shoot.noLock")); },
   };
 }
@@ -275,6 +309,43 @@ function Calibrate({ s }: { s: ShootApi }) {
   );
 }
 
+/** the film's cameras: this one, and more webcams on this device (paired phones come in step 3) */
+function Angles({ s }: { s: ShootApi }) {
+  const t = useT();
+  const project = useStore((x) => x.project)!;
+  const prefs = useStore((x) => x.prefs);
+  const list = anglesOf(project);
+  const used = new Set([prefs.cameraId || "", ...list.map((a) => (a.from.kind === "here" ? a.from.cameraId || "" : ""))]);
+  const free = s.devices.filter((d) => !used.has(d.deviceId));
+  if (list.length < 2 && s.devices.length < 2) return null;
+  return (
+    <Group title={t("angles.title")}>
+      <p className="note">{t("angles.help")}</p>
+      <ul className="angle-list">
+        {list.map((a, i) => (
+          <li key={a.id}>
+            <Icon name="camera" size={18} />
+            <span>{a.name || t("angles.name", { n: i + 1 })}{i === 0 ? ` · ${t("angles.this")}` : a.from.kind === "here" && !s.extra.has(a.id) && s.camera ? ` · ${t("angles.off")}` : ""}</span>
+            {i > 0 && <Btn icon="trash" small iconOnly tone="ghost" label={t("angles.remove", { name: a.name || t("angles.name", { n: i + 1 }) })} onClick={() => removeAngle(a.id)} />}
+          </li>
+        ))}
+      </ul>
+      {free.length > 0 && (
+        <label className="field"><span>{t("angles.add")}</span>
+          <select value="" onChange={(e) => {
+            const d = s.devices.find((x) => x.deviceId === e.target.value);
+            if (!d) return;
+            addAngle({ name: t("angles.name", { n: list.length + 1 }), from: { kind: "here", cameraId: d.deviceId } });
+          }}>
+            <option value="">…</option>
+            {free.map((d, i) => <option key={d.deviceId} value={d.deviceId}>{d.label || `${t("shoot.camera")} ${i + 1}`}</option>)}
+          </select>
+        </label>
+      )}
+    </Group>
+  );
+}
+
 function VoiceHelp() {
   const t = useT();
   // (the speech engine is only touched when the microphone button is tapped, never just to show this)
@@ -308,6 +379,7 @@ export function ShootSettings({ shoot: s }: { shoot: ShootApi }) {
           options={[{ value: "auto", label: t("shape.auto") }, { value: "landscape", label: t("shape.landscape") }, { value: "portrait", label: t("shape.portrait") }, { value: "square", label: t("shape.square") }]} />
         <p className="note">{t(project.shape && project.shape !== "auto" ? "shape.fixedHelp" : project.frames.length ? "shape.autoDone" : "shape.autoHelp")}</p>
       </Group>
+      <Angles s={s} />
       <Group title={t("shoot.frame")}>
         <Seg label={t("shoot.hold")} value={prefs.hold} onChange={(v) => setPrefs({ hold: v })} options={[{ value: 1, label: t("shoot.ones") }, { value: 2, label: t("shoot.twos") }, { value: 3, label: t("shoot.threes") }]} />
       </Group>

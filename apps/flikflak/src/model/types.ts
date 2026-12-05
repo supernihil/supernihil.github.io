@@ -13,6 +13,40 @@ export interface Frame {
   hold: number; // how many output frames this still is shown for (1 = "on ones", 2 = "on twos")
   /** a still from the second camera taken at the same moment, used by a "live camera" background */
   bg?: string;
+  /** the other angles' pictures of this moment, by angle id. The frame's own `file` is the first angle's */
+  shots?: Record<Id, Shot>;
+}
+
+/** one camera's picture of a moment */
+export interface Shot {
+  file: string;
+  w: number;
+  h: number;
+  at: number;
+}
+
+/**
+ * A camera angle: one camera filming the scene. Every frame is a moment, and each angle has a picture of it.
+ * The first angle's picture is the frame's own `file`; the others are in `frame.shots`.
+ */
+export interface Angle {
+  id: Id;
+  name: string;
+  /** a camera on this device, or a paired device (its CORVAX key) */
+  from: { kind: "here"; cameraId?: string } | { kind: "peer"; peer: string; label?: string };
+}
+
+export type Transition = "cut" | "crossfade" | "wipe" | "slide";
+export const TRANSITIONS: Transition[] = ["cut", "crossfade", "wipe", "slide"];
+
+/** the final cut: from this frame on, the film shows this angle, getting there with this transition */
+export interface CutPoint {
+  id: Id;
+  frame: Id;
+  angle: Id;
+  transition: Transition;
+  /** length of the transition in output frames (not used by "cut") */
+  len: number;
 }
 
 export interface Plate {
@@ -141,7 +175,22 @@ export interface Project {
   assets: Asset[];
   tracks: Track[]; // bottom to top
   matte: MatteSettings;
+  /** camera angles; missing = one camera ("main") */
+  angles?: Angle[];
+  /** the final cut between angles, in no particular order; missing = the first angle all the way */
+  cut?: CutPoint[];
+  /** a film shot with several devices: how to find them again without pairing anew */
+  multicam?: MultiCam;
 }
+
+export interface MultiCam {
+  /** this device's CORVAX identity seed for this film, so paired cameras recognise the director */
+  seed?: string;
+  /** whether the director's own camera is one of the angles */
+  directorShoots: boolean;
+}
+
+export const MAIN_ANGLE = "main";
 
 export const DEFAULT_MATTE: MatteParams = {
   plateThreshold: 0.08,

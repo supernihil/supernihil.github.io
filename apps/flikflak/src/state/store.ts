@@ -2,8 +2,8 @@
 // adds view state (mode, current frame, selection). Every edit goes through `commit`, so it is undoable.
 import { create } from "zustand";
 import { batch, del, ins, mov, set, type Op } from "../model/ops";
-import { duration, frameIndexAt, frameStarts } from "../model/resolve";
-import type { Clip, ClipSource, Frame, Project, Shape, Track, TrackType } from "../model/types";
+import { anglesOf, duration, frameIndexAt, frameStarts } from "../model/resolve";
+import type { Angle, Clip, ClipSource, CutPoint, Frame, Project, Shape, Shot, Track, TrackType, Transition } from "../model/types";
 import { IDENTITY, SHAPES } from "../model/types";
 import { openProject, type OpenProject } from "../storage/projects";
 import { uid } from "../lib/id";
@@ -133,6 +133,63 @@ export function followCamera(camera: { w: number; h: number }) {
   const { w, h } = sizeFor(camera.w, camera.h);
   if (w === p.width && h === p.height) return;
   commitMerged(batch(set(["width"], w), set(["height"], h)), "shape", "follow-camera");
+}
+
+// ---- camera angles ----
+
+/** add a camera angle. A film with one camera gets its first angle written down first */
+export function addAngle(a: Omit<Angle, "id"> & { id?: string }): string {
+  const p = S().project!;
+  const angle: Angle = { ...a, id: a.id || uid() };
+  if (p.angles?.some((x) => x.id === angle.id)) return angle.id;
+  const list = [...anglesOf(p), angle];
+  commit(set(["angles"], list), "add angle");
+  return angle.id;
+}
+export function updateAngle(id: string, patchAngle: Partial<Omit<Angle, "id">>) {
+  const p = S().project!;
+  if (!p.angles?.some((x) => x.id === id)) return;
+  commit(set(["angles"], p.angles.map((x) => (x.id === id ? { ...x, ...patchAngle } : x))), "angle");
+}
+/** remove an angle with its pictures and its cuts. The first angle stays: its pictures are the frames' own */
+export function removeAngle(id: string) {
+  const p = S().project!;
+  const list = anglesOf(p);
+  if (list[0].id === id || !list.some((x) => x.id === id)) return;
+  const ops: Op[] = [set(["angles"], list.filter((x) => x.id !== id))];
+  for (const f of p.frames) if (f.shots?.[id]) { const { [id]: _gone, ...rest } = f.shots; ops.push(set(["frames", "#" + f.id, "shots"], Object.keys(rest).length ? rest : undefined)); }
+  if (p.cut?.some((c) => c.angle === id)) { const rest = p.cut.filter((c) => c.angle !== id); ops.push(set(["cut"], rest.length ? rest : undefined)); }
+  commit(batch(...ops), "remove angle");
+}
+/** a picture that arrived late (another device) for a frame that already exists */
+export function addShot(frameId: string, angle: string, shot: Shot) {
+  const p = S().project!;
+  const f = p.frames.find((x) => x.id === frameId);
+  if (!f) return;
+  commit(set(["frames", "#" + frameId, "shots"], { ...(f.shots || {}), [angle]: shot }), "shot");
+}
+
+// ---- the final cut ----
+
+/** from frame i on, show this angle (getting there with a transition). Cutting to the angle already shown removes the cut */
+export function setCut(i: number, angle: string, transition: Transition = "cut", len = 6) {
+  const p = S().project!;
+  const f = p.frames[i];
+  if (!f) return;
+  const rest = (p.cut || []).filter((c) => c.frame !== f.id);
+  const cut: CutPoint = { id: uid(), frame: f.id, angle, transition, len: Math.max(1, Math.min(48, len | 0)) };
+  commit(set(["cut"], [...rest, cut]), "cut");
+}
+export function updateCut(id: string, patchCut: Partial<Omit<CutPoint, "id" | "frame">>, mergeKey?: string) {
+  const p = S().project!;
+  if (!p.cut?.some((c) => c.id === id)) return;
+  commitMerged(set(["cut"], p.cut.map((c) => (c.id === id ? { ...c, ...patchCut } : c))), "cut", mergeKey);
+}
+export function removeCut(id: string) {
+  const p = S().project!;
+  if (!p.cut?.some((c) => c.id === id)) return;
+  const rest = p.cut.filter((c) => c.id !== id);
+  commit(set(["cut"], rest.length ? rest : undefined), "cut");
 }
 
 export const currentFrameIndex = () => { const p = S().project; return p ? frameIndexAt(p.frames, S().t) : -1; };

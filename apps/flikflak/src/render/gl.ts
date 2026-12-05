@@ -31,6 +31,7 @@ uniform int uKeyCh;       // despill channel, -1 none
 uniform float uDespill;
 uniform float uWrap;
 uniform float uWrapLod;
+uniform vec4 uClip;       // draw only inside x0, y0, x1, y1 (top-left origin)
 out vec4 o;
 
 vec4 blendPx(int m, vec4 s, vec4 d) {
@@ -48,6 +49,7 @@ void main() {
   vec2 duv = frag / uOut;
   vec4 d = texture(uDst, duv);
   vec2 px = vec2(frag.x, uOut.y - frag.y); // top-left origin
+  if (px.x < uClip.x || px.y < uClip.y || px.x >= uClip.z || px.y >= uClip.w) { o = d; return; }
   vec4 s;
   vec2 uv = vec2(0.0);
   if (uKind == 1) s = uColA;
@@ -330,6 +332,8 @@ export class Compositor implements Drawer {
       gl.uniform1i(this.u(L, "uKeyCh"), chroma ? keyChannel(n.matte!.params.keyColor) : -1);
       gl.uniform1f(this.u(L, "uDespill"), chroma ? n.matte!.params.despill : 0);
       gl.uniform1f(this.u(L, "uWrap"), wrap);
+      const cl = n.clip || [-1e9, -1e9, 1e9, 1e9];
+      gl.uniform4f(this.u(L, "uClip"), cl[0], cl[1], cl[2], cl[3]);
       gl.uniform1f(this.u(L, "uWrapLod"), Math.log2(Math.max(1, (2 * Math.max(w, h)) / 1080)) + 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       cur = 1 - cur;

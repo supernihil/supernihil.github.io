@@ -11,4 +11,4 @@ try { const th = localStorage.getItem("stap.theme"); if (th === "light" || th ==
 createRoot(document.getElementById("root")!).render(<App />);
 registerSW();
 // handle for the end-to-end tests
-(window as any).__flikflak = { store: () => import("./state/store"), exporter: () => import("./export/exporter"), gl: () => import("./render/gl"), blend: () => import("./model/blend") };
+(window as any).__flikflak = { store: () => import("./state/store"), exporter: () => import("./export/exporter"), gl: () => import("./render/gl"), canvas2d: () => import("./render/canvas2d"), blend: () => import("./model/blend") };

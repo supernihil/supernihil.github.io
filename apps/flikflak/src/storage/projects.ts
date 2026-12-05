@@ -104,8 +104,8 @@ export async function deleteProject(pid: string) {
  */
 export function reclaimable(state: Project, files: string[]): string[] {
   const live = filesIn(state);
-  const liveIds = new Set([...state.frames.map((f) => f.id), ...state.plates.map((p) => p.id)]);
-  if (state.plateMedian) liveIds.add(idOf(state.plateMedian));
+  // derived files are named after the original they come from (or the frame, for older films)
+  const liveIds = new Set([...state.frames.map((f) => f.id), ...state.plates.map((p) => p.id), ...[...live].map(idOf)]);
   const out: string[] = [];
   for (const f of files) {
     const rel = f.split("/").slice(2).join("/"); // drop projects/{pid}

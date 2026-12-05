@@ -193,6 +193,22 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   });
   check("GPU blends match CPU reference (±2/255)", parity.worst <= 2, `worst ${parity.worst.toFixed(2)} ${parity.where}`);
 
+  // a wipe draws the new angle only inside its rectangle, on both compositors
+  const wipe = await p.evaluate(async () => {
+    const { Compositor } = await window.__flikflak.gl();
+    const { Compositor2D } = await window.__flikflak.canvas2d();
+    const node = (color, clip) => ({ key: color, source: { kind: "solid", color }, cx: 4, cy: 2, scale: 1, rot: 0, flipX: false, fill: true, opacity: 1, blend: "normal", matte: null, lightWrap: 0, clip });
+    const out = {};
+    for (const [name, C] of [["webgl", Compositor], ["2d", Compositor2D]]) {
+      let c; try { c = new C(new OffscreenCanvas(8, 4)); } catch { continue; }
+      c.draw([node("#ff0000"), node("#0000ff", [0, 0, 4, 4])], [{}, {}], 8, 4, "export");
+      const d = c.read(), at = (x, y) => Array.from(d.subarray((y * 8 + x) * 4, (y * 8 + x) * 4 + 3)).join(",");
+      out[name] = [at(1, 1), at(6, 2)];
+    }
+    return out;
+  });
+  check("a wipe shows the new angle only inside its edge", Object.values(wipe).length > 0 && Object.values(wipe).every(([l, r]) => l === "0,0,255" && r === "255,0,0"), JSON.stringify(wipe));
+
   // the real buttons: Make the film, then the player plays it and Share / save hands over a file.
   // (The export folder is cleaned up as soon as the film is shown; the film must not go with it.)
   await p.click(`.mode:has-text("Save")`);

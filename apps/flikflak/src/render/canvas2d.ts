@@ -90,6 +90,7 @@ export class Compositor2D implements Drawer {
       a.save();
       a.globalAlpha = Math.max(0, Math.min(1, n.opacity));
       a.globalCompositeOperation = OP[n.blend] ?? "source-over";
+      if (n.clip) { const [x0, y0, x1, y1] = n.clip; a.beginPath(); a.rect(x0, y0, x1 - x0, y1 - y0); a.clip(); }
       if (s.kind === "solid") {
         a.fillStyle = css(s.color);
         a.fillRect(0, 0, w, h);

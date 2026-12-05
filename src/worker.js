@@ -166,13 +166,6 @@ async function serveChapbook(request, env, rel, ctx) {
   }
   if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/chapbook/");
   if (!("body" in obj)) return new Response(null, { status: 304, headers });
-  if (/^(mp4|webm|wav)$/.test(ext)) headers.set("accept-ranges", "bytes");
-  if (ranged && obj.range) {
-    const start = obj.range.offset ?? 0;
-    const end = start + (obj.range.length ?? obj.size - start) - 1;
-    headers.set("content-range", `bytes ${start}-${end}/${obj.size}`);
-    return new Response(request.method === "HEAD" ? null : obj.body, { status: 206, headers });
-  }
   const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
   if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;
@@ -187,7 +180,8 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 
 // FlikFlak is a separate installable app (apps/flikflak): an offline stop-motion studio, uploaded to R2 under apps/flikflak/.
 // It needs cross-origin isolation (SharedArrayBuffer for threaded WASM in the AI cut-out), so every response
-// carries COOP/COEP/CORP, and the CSP allows WebAssembly compilation. Nothing leaves the page.
+// carries COOP/COEP/CORP, and the CSP allows WebAssembly compilation. Nothing leaves the page, except pictures sent
+// between the devices of a film shot with several cameras (only when someone pairs them).
 const FLIKFLAK_CSP = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval' blob:",
@@ -195,7 +189,9 @@ const FLIKFLAK_CSP = [
   "img-src 'self' blob: data:",
   "media-src 'self' blob:",
   "font-src 'self' data:",
-  "connect-src 'self' blob: data:",
+  // several cameras on one film: CORVAX finds the other devices (anchor, its relay, and DNS-over-HTTPS for anchor
+  // lists). Pictures then travel directly between the devices over WebRTC, or relayed when they cannot.
+  "connect-src 'self' blob: data: https://corvax.sloev.workers.dev wss://corvax.sloev.workers.dev https://cloudflare-dns.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "form-action 'none'",

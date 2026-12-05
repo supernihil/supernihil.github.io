@@ -33,6 +33,7 @@ export function Viewer({ camera, pick }: ViewerProps) {
   const showOriginal = useStore((s) => s.showOriginal);
   const playing = useStore((s) => s.playing);
   const wrap = useRef<HTMLDivElement>(null);
+  const vbox = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -67,6 +68,19 @@ export function Viewer({ camera, pick }: ViewerProps) {
     preview.setProject(project);
     preview.render(time, opts(false));
   }, [project, time, box.w, box.h, mode, showOriginal, camera, prefs.onion, prefs.onionOpacity, playing]);
+
+  // The camera's <video> has to be in the page and on screen: phone browsers stop decoding video they think
+  // nobody can see, and then every grab returns the same old picture. It sits under the (opaque) canvas.
+  useEffect(() => {
+    const host = vbox.current;
+    if (!camera || !host) return;
+    const v = camera.video;
+    v.className = "viewer-video";
+    v.setAttribute("aria-hidden", "true");
+    host.prepend(v);
+    v.play().catch(() => {});
+    return () => { if (camera.stream) camera.park(); else v.remove(); };
+  }, [camera]);
 
   // live view: feed camera pictures and redraw as fast as the worker keeps up (≤ 30 fps)
   useEffect(() => {
@@ -185,7 +199,7 @@ export function Viewer({ camera, pick }: ViewerProps) {
   const G = prefs.guides;
   return (
     <div className={`viewer ${pick ? "picking" : ""}`} ref={wrap}>
-      <div className="viewer-box" style={{ width: box.w, height: box.h }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <div className="viewer-box" ref={vbox} style={{ width: box.w, height: box.h }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <canvas ref={canvas} className="viewer-canvas" aria-label={t("viewer.label")} role="img" />
         {mode === "shoot" && (G.thirds || G.centre || G.safe) && (
           <svg className="guides" viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden>

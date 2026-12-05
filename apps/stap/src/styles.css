@@ -151,7 +151,10 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .viewer { flex: 1; display: grid; place-items: center; overflow: hidden; min-height: 0; padding: 6px; }
 .viewer-box { position: relative; touch-action: none; }
 .viewer.picking .viewer-box { cursor: crosshair; }
-.viewer-canvas { width: 100%; height: 100%; display: block; border-radius: 6px; background: #000; }
+.viewer-canvas { position: relative; z-index: 1; width: 100%; height: 100%; display: block; border-radius: 6px; background: #000; }
+.camera-parked { position: fixed; right: 0; bottom: 0; width: 2px; height: 2px; pointer-events: none; z-index: -1; }
+/* the camera feed itself: in the page so phones keep decoding it, but under the canvas */
+.viewer-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 0; pointer-events: none; }
 .guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .guides line, .guides rect { stroke: rgba(255, 255, 255, .7); stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
 .sel-frame { position: absolute; border: 2px dashed #fff; outline: 2px dashed var(--accent); outline-offset: -2px; border-radius: 8px; pointer-events: none; }

@@ -56,6 +56,13 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   check("30 frames shot", lat.length >= 30, `${lat.length}`);
   check("capture p99 < 120 ms", p99 < 120, `p99 ${Math.round(p99)} ms, median ${Math.round(sorted[sorted.length >> 1])} ms`);
 
+  // the live view keeps moving after shots (phones freeze a <video> that is not in the page)
+  const a = await p.locator(".viewer-canvas").screenshot();
+  await p.waitForTimeout(700);
+  const b2 = await p.locator(".viewer-canvas").screenshot();
+  check("live view keeps updating after shooting", !a.equals(b2));
+  check("camera video is in the page", await p.evaluate(() => !!document.querySelector(".viewer-box video")));
+
   // cut the figure out (the fake camera shows a green field, so auto should choose the colour key)
   await p.click("nav.modes >> text=Backdrop");
   await p.click("text=Cut the figure out");

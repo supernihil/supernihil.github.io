@@ -26,9 +26,23 @@ export class Camera {
     this.settings = track.getSettings();
     // a fixed look between frames: ask for manual exposure/white balance/focus where the camera allows it
     this.video.srcObject = this.stream;
+    if (!this.video.isConnected) this.park();
     await this.video.play().catch(() => {});
     if (!this.video.videoWidth) await new Promise((r) => this.video.addEventListener("loadedmetadata", r, { once: true }));
     return this.stream;
+  }
+
+  /**
+   * Keep the video in the page. Phone browsers stop decoding a <video> that is not in the document (or is
+   * hidden), and then every grab returns the same old picture. The viewer moves it under its canvas; anywhere
+   * else it waits as a 2 px dot in a corner.
+   */
+  park() {
+    const v = this.video;
+    v.className = "camera-parked";
+    v.setAttribute("aria-hidden", "true");
+    document.body.append(v);
+    v.play().catch(() => {});
   }
 
   get hasAudio() { return !!this.stream?.getAudioTracks().length; }
@@ -55,6 +69,7 @@ export class Camera {
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.video.srcObject = null;
+    this.video.remove();
   }
 }
 

@@ -282,3 +282,4 @@ Eno naprej
 Premakni
 Videz
 Črtkano
+A5

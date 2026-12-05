@@ -282,3 +282,4 @@ Uno avanti
 Sposta
 Stile
 Tratteggiato
+A5

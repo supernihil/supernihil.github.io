@@ -1,12 +1,18 @@
 // Data model. Everything lives in IndexedDB; a .chapbook file is the same rows in a zip.
 
-export type Aspect = "4:3" | "3:4" | "1:1";
+export type Aspect = "a5" | "4:3" | "3:4" | "1:1";
 export type PageType = "freeform" | "comic";
 
 export const PAGE_SIZE: Record<Aspect, { w: number; h: number }> = {
+  // A5 portrait (148 × 210 mm), the standard book: same proportions, in page units
+  "a5": { w: 740, h: 1050 },
   "4:3": { w: 1024, h: 768 },
   "3:4": { w: 768, h: 1024 },
   "1:1": { w: 900, h: 900 },
+};
+// real paper size in PDF points (1/72 inch) for formats that have one
+export const PAPER: Partial<Record<Aspect, { w: number; h: number }>> = {
+  "a5": { w: 419.53, h: 595.28 },
 };
 
 export interface Book {

@@ -212,7 +212,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   return (
     <div className="editor">
       <header className="topbar">
-        <Btn icon="back" label={t("book.close")} onClick={() => onNav(onClose)} tone="ghost" />
+        <Btn icon="back" label={t("book.close")} iconOnly onClick={() => onNav(onClose)} tone="ghost" />
         <button className="book-title" onClick={() => setBookInfo(true)}>{book.title || t("book.untitled")}</button>
         <div className="spacer" />
         <span className={`save-state ${save}`} role="status" aria-live="polite">{save === "saving" ? t("save.saving") : save === "error" ? t("save.error") : t("save.saved")}</span>
@@ -222,7 +222,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <Btn icon="save" label={t("book.export")} onClick={onExport} tone="blue" />
       </header>
 
-      <div className={`workspace ${otherSheet || (showSettings && ctx === "panel") ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
+      <div className={`workspace ${editing ? "typing" : ""}`}>
         <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize} penDashed={penDashed}
           selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); setStyling(false); if (id) setSheet(null); }} multi={multi} />
         {page.index < 0 && <div className="cover-badge" aria-hidden>📕 {t("page.cover")}</div>}
@@ -256,11 +256,30 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         ) : null}
       </div>
 
-      {showSettings && ctx === "pen"
+      {/* the drawer: one place between the page and the tools. Sheets and settings open here instead of the
+          page strip, and the page shrinks to make room, so nothing ever lies on top of anything else */}
+      <div className="drawer">
+        {sheet === "shapes" && <ShapeSheet onPick={addShape} onClose={() => setSheet(null)} />}
+        {sheet === "page" && (
+        <PageSheet store={store} page={page} onClose={() => setSheet(null)} onNarrate={() => setNarrate(true)}
+          onPickImage={() => { imgTarget.current = { mode: "bg" }; fileImg.current?.click(); }}>
+          {page.index >= 0 && (
+            <div className="page-actions">
+              <Btn icon="copy" label={t("page.duplicate")} small onClick={dupPage} />
+              <Btn icon="trash" label={t("page.delete")} small tone="red" onClick={() => setConfirmDel(true)} disabled={pages.filter((p) => p.index >= 0).length < 2} />
+            </div>
+          )}
+        </PageSheet>
+      )}
+        {sheet === "sound" && <SoundSheet onClose={() => setSheet(null)} onBlob={onAudioBlob} onUpload={() => fileAudio.current?.click()} />}
+        {showSettings && ctx === "panel" && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setStyling(false)} />}
+
+        {!otherSheet && !(showSettings && ctx === "panel") && (showSettings && ctx === "pen"
         ? <PenSettings tool={tool === "eraser" ? "eraser" : "pen"} setTool={setTool} color={penColor} setColor={setPenColor} size={penSize} setSize={setPenSize} dashed={penDashed} setDashed={setPenDashed} />
         : showSettings && ctx === "block" && selBlocks.length === 1
           ? <BlockSettings store={store} block={selBlocks[0]} />
-          : <Thumbs pages={pages} blocks={doc.blocks} W={W} H={H} current={page.id} onPick={go} onMove={movePage} onAdd={addPage} />}
+          : <Thumbs pages={pages} blocks={doc.blocks} W={W} H={H} current={page.id} onPick={go} onMove={movePage} onAdd={addPage} />)}
+      </div>
 
       <nav className="toolbar" aria-label={t("tools")}>
         <ToolBtn icon="text" label={t("tool.text")} color="purple" onClick={() => addText(false)} />
@@ -272,20 +291,6 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <ToolBtn icon="many" label={t("tool.many")} color="teal" active={multi} onClick={() => setMulti(!multi)} />
         <ToolBtn icon="page" label={t("tool.page")} color="yellow" active={sheet === "page"} onClick={() => { setSheet(sheet === "page" ? null : "page"); setSelection([]); }} />
       </nav>
-
-      {sheet === "shapes" && <ShapeSheet onPick={addShape} onClose={() => setSheet(null)} />}
-      {sheet === "page" && (
-        <PageSheet store={store} page={page} onClose={() => setSheet(null)} onNarrate={() => setNarrate(true)}
-          onPickImage={() => { imgTarget.current = { mode: "bg" }; fileImg.current?.click(); }} />
-      )}
-      {sheet === "page" && page.index >= 0 && (
-        <div className="page-actions">
-          <Btn icon="copy" label={t("page.duplicate")} small onClick={dupPage} />
-          <Btn icon="trash" label={t("page.delete")} small tone="red" onClick={() => setConfirmDel(true)} disabled={pages.filter((p) => p.index >= 0).length < 2} />
-        </div>
-      )}
-      {sheet === "sound" && <SoundSheet onClose={() => setSheet(null)} onBlob={onAudioBlob} onUpload={() => fileAudio.current?.click()} />}
-      {showSettings && ctx === "panel" && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setStyling(false)} />}
 
       <input ref={fileImg} type="file" accept="image/*" hidden onChange={(e) => { onImageFile(e.target.files?.[0]); e.target.value = ""; }} />
       <input ref={fileAudio} type="file" accept="audio/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onAudioBlob(f, false); e.target.value = ""; }} />

@@ -266,7 +266,7 @@ Mørk
 Lys
 Bobler
 Tegn
-Vælg flere
+Flere
 Side
 Billede
 Lydeffekt
@@ -282,3 +282,4 @@ En frem
 Flyt
 Pynt
 Stiplet
+A5

@@ -82,6 +82,7 @@ a { color: var(--purple); }
   min-height: 48px; min-width: 48px; padding: .55rem 1.05rem; border: 3px solid transparent; border-radius: 999px;
   background: var(--card-solid); color: var(--ink); font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 var(--line);
   transition: transform .08s, box-shadow .08s; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  white-space: nowrap;   /* a button label is one line; icons never push words onto a second line */
 }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 .btn:disabled { opacity: .45; cursor: default; transform: none; }
@@ -121,7 +122,7 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 
 /* ---------- app bar / shelf ---------- */
 .appbar { display: flex; align-items: center; gap: .6rem; padding: calc(.7rem + var(--safe-t)) calc(1rem + var(--safe-r)) .7rem calc(1rem + var(--safe-l)); }
-.brand { font-size: 1.6rem; font-weight: 900; letter-spacing: -.02em; background: var(--card); padding: .3rem 1rem; border-radius: 999px; box-shadow: var(--shadow); }
+.brand { white-space: nowrap; flex: none; font-size: 1.6rem; font-weight: 900; letter-spacing: -.02em; background: var(--card); padding: .3rem 1rem; border-radius: 999px; box-shadow: var(--shadow); }
 .brand-mark { margin-right: .2rem; }
 .shelf { max-width: 1180px; width: 100%; margin: 0 auto; padding: 1rem calc(1rem + var(--safe-r)) calc(3rem + var(--safe-b)) calc(1rem + var(--safe-l)); }
 .shelf-hero { background: var(--card); border-radius: 32px; padding: 1.6rem; box-shadow: var(--shadow); margin-bottom: 1.2rem; }
@@ -150,11 +151,13 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 .modal footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .6rem; padding: .8rem 1.2rem 1.1rem; border-top: 3px dashed var(--line); }
 @keyframes pop { from { transform: scale(.94); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .modal, .sheet { animation: none !important; } }
+/* sheets open in the drawer between the page and the tools: part of the layout, never on top of anything */
+.drawer { flex: none; display: flex; flex-direction: column; min-height: 0; }
 .sheet {
-  position: fixed; z-index: 30 !important; left: max(.6rem, var(--safe-l)); right: max(.6rem, var(--safe-r)); bottom: calc(96px + var(--safe-b));
-  margin: 0 auto; max-width: 620px; max-height: min(58dvh, 560px); display: flex; flex-direction: column;
-  background: var(--card-solid); border-radius: 26px; box-shadow: var(--shadow); animation: slide .2s ease-out;
+  position: relative; display: flex; flex-direction: column; max-height: 45dvh; min-height: 0;
+  background: var(--card-solid); border-top: 3px solid var(--line); animation: slide .18s ease-out;
 }
+.sheet > header, .sheet > .sheet-body { width: 100%; max-width: 760px; margin-inline: auto; }
 @keyframes slide { from { transform: translateY(30px); opacity: 0; } }
 .sheet header { display: flex; align-items: center; padding: .7rem .8rem .2rem 1.1rem; }
 .sheet header h3 { flex: 1; font-size: 1.2rem; }
@@ -237,7 +240,8 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 }
 .tool { --c: var(--purple); flex: none; display: grid; justify-items: center; gap: .15rem; min-width: 68px; min-height: 68px; padding: .35rem .3rem; border: 0; border-radius: 20px; background: transparent; cursor: pointer; color: var(--ink); font-weight: 800; font-size: .78rem; }
 .tool-ic { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, #000); transition: transform .1s; }
-.tool.on .tool-ic { transform: translateY(3px) scale(1.05); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 60%, #000), 0 0 0 4px var(--card-solid), 0 0 0 7px var(--c); }
+.tool.on .tool-ic { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 60%, #000), 0 0 0 2px var(--card-solid), 0 0 0 5px var(--c); }
+.tool.on .tool-label { color: var(--c); }
 .tool.tone-yellow .tool-ic { color: #2b2140; }
 /* centred while it fits; when it doesn't, auto margins (unlike justify-content: center) never push
    the first tool off the left edge where scrolling can't reach it */
@@ -249,7 +253,7 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
   .toolbar .tool { flex: 1 1 0; min-width: 0; padding: .3rem .05rem; font-size: .66rem; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
   .toolbar .tool-ic { width: 40px; height: 40px; border-radius: 14px; }
 }
-.page-actions { position: fixed; z-index: 31 !important; bottom: calc(96px + var(--safe-b) + min(58dvh, 560px) + .4rem); left: 50%; translate: -50% 0; display: flex; gap: .5rem; }
+.page-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 
 .floating-meter { position: fixed; z-index: 25; left: calc(.6rem + var(--safe-l)); top: calc(72px + var(--safe-t)); }
 .floating-meter .mem { min-height: 36px; padding: .25rem .6rem; opacity: .9; }
@@ -284,21 +288,13 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 @keyframes flip-next { from { transform: rotateY(-35deg) translateX(40px); opacity: .3; } }
 @keyframes flip-prev { from { transform: rotateY(35deg) translateX(-40px); opacity: .3; } }
 .reader-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem calc(.8rem + var(--safe-r)) calc(.6rem + var(--safe-b)) calc(.8rem + var(--safe-l)); background: var(--card); }
-.reader-count { font-weight: 900; }
+.reader-count { font-weight: 900; white-space: nowrap; }
 .has-link { cursor: pointer; }
 
 .about-lede { font-size: 1.15rem; }
 .credit { font-size: 1.15rem; padding: .8rem 1rem; border-radius: var(--radius-s); background: linear-gradient(90deg, #ffe1ef, #e3dcff, #d4f4ff); color: #2b2140; }
 .about-list { padding-left: 1.2rem; display: grid; gap: .3rem; }
 
-/* tablets in landscape and desktops: sheets dock on the right and the page shrinks to stay visible */
-@media (min-width: 900px) and (min-height: 560px) {
-  .workspace .stage { transition: right .2s; }
-  .workspace.has-sheet .stage { right: 384px; }
-  .sheet { left: auto; right: calc(.75rem + var(--safe-r)); top: calc(70px + var(--safe-t)); bottom: calc(214px + var(--safe-b)); width: 368px; max-height: none; margin: 0; }
-  .page-actions { left: calc(.75rem + var(--safe-l)); translate: none; bottom: calc(222px + var(--safe-b)); }
-}
-@media (prefers-reduced-motion: reduce) { .workspace .stage { transition: none; } }
 
 /* big round buttons on the sides of the page: go to the next page, or add one when this is the last */
 .page-step { position: absolute; top: 50%; translate: 0 -50%; z-index: 4; width: 60px; height: 60px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
@@ -309,22 +305,15 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 .page-step.add { background: var(--pink); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--pink) 60%, #000), 0 6px 18px rgba(255,95,162,.35); animation: nudge 2.4s ease-in-out infinite; }
 @keyframes nudge { 0%, 80%, 100% { scale: 1; } 88% { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) { .page-step.add { animation: none; } }
-@media (min-width: 900px) and (min-height: 560px) { .workspace.has-sheet .page-step.next { right: calc(384px + .6rem); } }
 .typing-pill .btn { min-height: 40px; }
 /* writing first: while typing, the styling sheet steps aside on every screen and comes back on Done */
 .editor:has(.workspace.typing) .sheet { display: none; }
-.workspace.has-sheet.typing .stage { right: 0; bottom: 0; }
 .cover-badge { position: absolute; z-index: 4; top: .8rem; right: calc(.8rem + var(--safe-r)); padding: .35rem .9rem; border-radius: 999px; background: var(--yellow); color: #2b2140; font-weight: 900; box-shadow: 0 3px 0 color-mix(in srgb, var(--yellow) 60%, #000); pointer-events: none; }
 /* while typing, let the finger move the caret and drag the selection handles like in any text field */
 .workspace.typing .stage, .workspace.typing .page-surface.editing { touch-action: manipulation; }
 
 /* phones and portrait tablets: sheets come up from the bottom, so the page moves up above them */
 @media (max-width: 899px), (max-height: 559px) {
-  .sheet { max-height: 42dvh; }
-  .workspace.has-sheet .stage { bottom: max(0px, calc(42dvh - 104px)); }
-  .page-actions { bottom: calc(96px + var(--safe-b) + 42dvh + .4rem); }
-  /* while typing the keyboard needs the space: the style sheet steps aside (it comes back on Done) */
-  .workspace.typing .stage { bottom: 0; }
   .page-step { width: 52px; height: 52px; }
 }
 
@@ -343,7 +332,7 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 }
 @media (orientation: landscape) and (max-height: 560px) {
   .thumbs { display: none; }
-  .sheet { max-height: 62dvh; bottom: calc(84px + var(--safe-b)); }
+  .sheet { max-height: 55dvh; }
 }
 
 /* small phones: the top bar keeps every button on screen; saving is automatic, so its label can go */
@@ -355,7 +344,8 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 .stage.tool-pen, .stage.tool-eraser, .stage.tool-pen .page-surface.editing, .stage.tool-eraser .page-surface.editing { touch-action: none; }
 
 /* tool settings (the ••• button): short rows where the page strip normally is */
-.tool-settings { display: grid; gap: .35rem; padding: .45rem calc(.5rem + var(--safe-r)) .45rem calc(.5rem + var(--safe-l)); background: var(--card); max-height: 40dvh; overflow-y: auto; }
+.tool-settings > * { width: 100%; max-width: 760px; margin-inline: auto; }
+.tool-settings { display: grid; gap: .35rem; border-top: 3px solid var(--line); animation: slide .18s ease-out; padding: .45rem calc(.5rem + var(--safe-r)) .45rem calc(.5rem + var(--safe-l)); background: var(--card); max-height: 40dvh; overflow-y: auto; }
 .ts-row { display: flex; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; padding: 3px; }
 .ts-row > * { flex: none; }
 .ts-row .swatches { flex-wrap: nowrap; gap: .3rem; }
@@ -370,3 +360,14 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 .btn.dots.active { background: var(--purple); color: #fff; }
 /* phones: the memory meter only shows up when there is something to tell */
 @media (max-width: 720px) { .floating-meter:has(.mem-ok) { display: none; } }
+
+/* labels that don't fit stay on one line */
+.tool-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: .2rem; }
+/* small phones: buttons whose icon says it all drop their words (screen readers still get them) */
+@media (max-width: 480px) {
+  .reader-nav .btn span, .appbar .btn:not(.icon-only) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .reader-nav .btn, .appbar .btn:not(.icon-only) { padding: 0; width: 48px; }
+  .appbar { gap: .35rem; padding-left: calc(.6rem + var(--safe-l)); padding-right: calc(.6rem + var(--safe-r)); }
+  .appbar .mem-ok { display: none; }
+  .brand { font-size: 1.3rem; padding: .3rem .8rem; }
+}

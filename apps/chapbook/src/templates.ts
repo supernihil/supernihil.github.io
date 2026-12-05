@@ -6,7 +6,7 @@ import { uid } from "./util";
 
 export type Kind = "picture" | "comic" | "journal" | "lab";
 export const KINDS: { kind: Kind; aspect: Aspect; pageType: PageType; emoji: string }[] = [
-  { kind: "picture", aspect: "4:3", pageType: "freeform", emoji: "🖍️" },
+  { kind: "picture", aspect: "a5", pageType: "freeform", emoji: "🖍️" },
   { kind: "comic", aspect: "3:4", pageType: "comic", emoji: "💥" },
   { kind: "journal", aspect: "3:4", pageType: "freeform", emoji: "📓" },
   { kind: "lab", aspect: "3:4", pageType: "freeform", emoji: "🧪" },

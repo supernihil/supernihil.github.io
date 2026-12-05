@@ -161,7 +161,7 @@ function AudioControls({ b, store }: { b: Block; store: BookStore }) {
 }
 
 // ---- the page ----------------------------------------------------------------------------------
-export function PageSheet({ store, page, onClose, onPickImage, onNarrate }: { store: BookStore; page: Page; onClose: () => void; onPickImage: () => void; onNarrate: () => void }) {
+export function PageSheet({ store, page, onClose, onPickImage, onNarrate, children }: { store: BookStore; page: Page; onClose: () => void; onPickImage: () => void; onNarrate: () => void; children?: React.ReactNode }) {
   const t = useT();
   const bg = page.background;
   const setBg = (b: Background, k = "bg") => store.setPage(page.id, () => ({ background: b }), `${k}:${page.id}`);
@@ -230,6 +230,7 @@ export function PageSheet({ store, page, onClose, onPickImage, onNarrate }: { st
         </>
       )}
       {page.layout === "comic" && <ComicControls store={store} page={page} />}
+      {children}
     </Sheet>
   );
 }

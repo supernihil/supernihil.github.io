@@ -8,7 +8,7 @@ import { panelRect } from "./comic";
 import { roughRect } from "./shapes";
 import { closeImages, decodeImages, drawBackground, drawPage, imageIdsOf, photoShare } from "./render";
 import type { Block, BookDoc, Page } from "./types";
-import { PAGE_SIZE } from "./types";
+import { PAGE_SIZE, PAPER } from "./types";
 import { dateStamp, slugify } from "./util";
 
 export interface PdfOptions { quality: "normal" | "low" }
@@ -110,6 +110,9 @@ export async function exportPdf(bookId: string, opts: PdfOptions, onProgress: (n
         if (blocks.some((b) => !b.panelId || !ids.has(b.panelId)))
           await embedLayer(pdf, pg, page, blocks, W, H, scale, imgs, { kind: "free" }, { x: 0, y: 0, w: W, h: H }, null);
       }
+      // A5 and friends print at their true size
+      const paper = PAPER[doc.book.aspect];
+      if (paper) pg.scale(paper.w / W, paper.h / H);
     } finally { closeImages(imgs); }
     await new Promise((r) => setTimeout(r, 0));
   }

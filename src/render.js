@@ -363,7 +363,7 @@ const TOOL_UI = {
   <div class="sh-step" id="sh-pick">
     <div class="tp-drop" id="sh-drop" role="button" tabindex="0" aria-label="Choose files to share">
       <b>drop files here</b>
-      <span>or tap to choose · any type, any size your memory can hold</span>
+      <span>or tap to choose · any type, any size</span>
       <input type="file" id="sh-files" multiple hidden>
     </div>
     <ul class="sh-files" id="sh-chosen"></ul>
@@ -382,7 +382,7 @@ const TOOL_UI = {
     <ul class="sh-files" id="sh-incoming"></ul>
     <div class="tp-actions"><button class="prominent-link" id="sh-dl" type="button" hidden>receive files →</button></div>
   </div>
-  <p class="tool-note">Files go straight from the sender's browser to yours over an encrypted peer-to-peer connection (<a href="/works/corvax">CORVAX</a>), relayed only when a direct line can't be made. Nothing is uploaded or stored; the sender's tab must stay open. A direct connection shows each side the other's IP address.</p>
+  <p class="tool-note">Files go straight from the sender's browser to yours over an encrypted peer-to-peer connection (<a href="/works/corvax">CORVAX</a>), relayed only when a direct line can't be made. Nothing is uploaded or stored, and big files are written straight to disk; the sender's tab must stay open, and a dropped line picks up where it stopped. A direct connection shows each side the other's IP address.</p>
 </div>
 <script type="module" src="/static/share.js?v=${V}"></script>`,
 

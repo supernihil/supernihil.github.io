@@ -62,8 +62,12 @@ export default {
     if (path.startsWith("/static/")) return serveStatic(path.slice(8));
     if (path === "/tools/chapbook") return redirect("/tools/chapbook/");
     if (path.startsWith("/tools/chapbook/")) return serveChapbook(request, env, path.slice(16), ctx);
-    if (path === "/tools/stap") return redirect("/tools/stap/");
-    if (path.startsWith("/tools/stap/")) return serveStap(request, env, path.slice(12), ctx);
+    if (path === "/tools/flikflak") return redirect("/tools/flikflak/");
+    if (path.startsWith("/tools/flikflak/")) return serveFlikflak(request, env, path.slice(16), ctx);
+    // FlikFlak was first called Ståp: old links redirect, and the old service worker is replaced by one that
+    // removes itself (otherwise installed copies would keep showing the old app from their cache)
+    if (path === "/tools/stap/sw.js") return new Response(STAP_RETIRE_SW, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" } });
+    if (path === "/tools/stap" || path.startsWith("/tools/stap/")) return redirect("/tools/flikflak/");
 
     // old URLs: Jekyll posts, the separate works pages, the timeline, /en/
     const old = path.match(/^\/(?:[^/]+\/)*\d{4}\/\d{2}\/\d{2}\/([^/]+)\.html$/);
@@ -167,10 +171,17 @@ async function serveChapbook(request, env, rel, ctx) {
   return res;
 }
 
-// Ståp is a separate installable app (apps/stap): an offline stop-motion studio, uploaded to R2 under apps/stap/.
+const STAP_RETIRE_SW = `self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith("stap-")) await caches.delete(k);
+  await self.registration.unregister();
+  for (const c of await self.clients.matchAll({ type: "window" })) c.navigate("/tools/flikflak/");
+})()));`;
+
+// FlikFlak is a separate installable app (apps/flikflak): an offline stop-motion studio, uploaded to R2 under apps/flikflak/.
 // It needs cross-origin isolation (SharedArrayBuffer for threaded WASM in the AI cut-out), so every response
 // carries COOP/COEP/CORP, and the CSP allows WebAssembly compilation. Nothing leaves the page.
-const STAP_CSP = [
+const FLIKFLAK_CSP = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval' blob:",
   "style-src 'self' 'unsafe-inline'",
@@ -185,21 +196,21 @@ const STAP_CSP = [
   "frame-ancestors 'none'",
   "object-src 'none'",
 ].join("; ");
-const STAP_TYPES = { ...CHAPBOOK_TYPES, mjs: "text/javascript; charset=utf-8", wasm: "application/wasm", onnx: "application/octet-stream", wav: "audio/wav", jpg: "image/jpeg", ico: "image/x-icon" };
+const FLIKFLAK_TYPES = { ...CHAPBOOK_TYPES, mjs: "text/javascript; charset=utf-8", wasm: "application/wasm", onnx: "application/octet-stream", wav: "audio/wav", jpg: "image/jpeg", ico: "image/x-icon" };
 
-async function serveStap(request, env, rel, ctx) {
+async function serveFlikflak(request, env, rel, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
   if (!rel || !/^[\w.\-/]+$/.test(rel) || rel.includes("..")) rel = "index.html";
   const immutable = rel.startsWith("assets/");
   const cache = caches.default;
-  const cacheKey = new Request(new URL(request.url).origin + "/tools/stap/" + rel);
+  const cacheKey = new Request(new URL(request.url).origin + "/tools/flikflak/" + rel);
   if (immutable && request.method === "GET") { const hit = await cache.match(cacheKey); if (hit) return hit; }
-  let obj = await env.MEDIA.get("apps/stap/" + rel, { onlyIf: request.headers });
-  if (!obj && !rel.includes(".")) { rel = "index.html"; obj = await env.MEDIA.get("apps/stap/index.html", { onlyIf: request.headers }); }
+  let obj = await env.MEDIA.get("apps/flikflak/" + rel, { onlyIf: request.headers });
+  if (!obj && !rel.includes(".")) { rel = "index.html"; obj = await env.MEDIA.get("apps/flikflak/index.html", { onlyIf: request.headers }); }
   if (!obj) return new Response("not found", { status: 404, headers: { "content-type": "text/plain", "cross-origin-resource-policy": "same-origin" } });
   const ext = rel.split(".").pop().toLowerCase();
   const headers = new Headers({
-    "content-type": STAP_TYPES[ext] || "application/octet-stream",
+    "content-type": FLIKFLAK_TYPES[ext] || "application/octet-stream",
     etag: obj.httpEtag,
     "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache, no-transform",
     "x-content-type-options": "nosniff",
@@ -209,10 +220,10 @@ async function serveStap(request, env, rel, ctx) {
     "cross-origin-resource-policy": "same-origin",
   });
   if (ext === "html") {
-    headers.set("content-security-policy", STAP_CSP);
+    headers.set("content-security-policy", FLIKFLAK_CSP);
     headers.set("permissions-policy", "camera=(self), microphone=(self), midi=(self), geolocation=(), payment=()");
   }
-  if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/stap/");
+  if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/flikflak/");
   if (!("body" in obj)) return new Response(null, { status: 304, headers });
   const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
   if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));

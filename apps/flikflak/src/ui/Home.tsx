@@ -57,6 +57,7 @@ export function Home() {
         </button>
         {list?.map((p) => <Card key={p.id} p={p} onMenu={() => setMenu(p)} />)}
       </section>
+      {list && <Stand open={!list.length} />}
       <footer className="home-foot">
         <Btn icon="upload" label={t("home.import")} tone="ghost" onClick={() => fileRef.current?.click()} />
         <input ref={fileRef} type="file" accept=".zip,application/zip" hidden onChange={async (e) => {
@@ -93,6 +94,27 @@ function Intro({ full }: { full: boolean }) {
       </ol>
       {full && <p className="intro-private"><Icon name="lock" size={16} /> {t("intro.private")}</p>}
     </section>
+  );
+}
+
+/** How to make a phone stand from cardboard, shown with a film made in FlikFlak. Open on a first visit. */
+function Stand({ open }: { open: boolean }) {
+  const t = useT();
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const base = import.meta.env.BASE_URL;
+  return (
+    <details className="howto" open={open}>
+      <summary><Icon name="camera" size={22} /> <b>{t("stand.title")}</b></summary>
+      <div className="howto-body">
+        <figure className="howto-film">
+          <video src={`${base}howto/stand.mp4`} poster={`${base}howto/stand.jpg`} muted loop playsInline autoPlay={!still} controls={still} preload="metadata" aria-label={t("stand.film")} />
+          <figcaption>{t("stand.made")}</figcaption>
+        </figure>
+        <ol className="howto-steps">
+          {[1, 2, 3, 4].map((n) => <li key={n}>{t(`stand.s${n}`)}</li>)}
+        </ol>
+      </div>
+    </details>
   );
 }
 

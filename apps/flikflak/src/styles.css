@@ -141,6 +141,18 @@ kbd { font: 800 .85rem var(--font); padding: 2px 8px; border-radius: 6px; backgr
 .intro-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; }
 .intro-steps li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--radius-s); background: var(--panel); line-height: 1.3; font-size: .92rem; }
 .intro-steps li svg { flex-shrink: 0; color: var(--accent); }
+.howto { background: var(--panel); border-radius: var(--radius-s); }
+.howto > summary { display: flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 6px 14px; cursor: pointer; list-style: none; }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 3px solid var(--ink-soft); border-bottom: 3px solid var(--ink-soft); transform: rotate(45deg); transition: transform .15s; flex-shrink: 0; }
+.howto[open] > summary::after { transform: rotate(-135deg); }
+.howto > summary svg { color: var(--accent); flex-shrink: 0; }
+.howto-body { display: flex; gap: 16px; align-items: flex-start; padding: 2px 14px 14px; }
+.howto-film { margin: 0; flex: 0 0 auto; display: grid; gap: 4px; justify-items: center; }
+.howto-film video { width: 150px; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; object-fit: cover; }
+.howto-film figcaption { font-size: .78rem; color: var(--ink-soft); }
+.howto-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; line-height: 1.4; font-size: .95rem; max-width: 52ch; }
+@media (max-width: 420px) { .howto-film video { width: 120px; } .howto-body { gap: 12px; } .howto-steps { font-size: .9rem; } }
 .intro-private { margin: 0; display: flex; gap: 6px; align-items: center; font-size: .88rem; color: var(--ink-soft); }
 
 /* ---------- studio ---------- */

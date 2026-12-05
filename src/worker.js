@@ -166,6 +166,13 @@ async function serveChapbook(request, env, rel, ctx) {
   }
   if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/chapbook/");
   if (!("body" in obj)) return new Response(null, { status: 304, headers });
+  if (/^(mp4|webm|wav)$/.test(ext)) headers.set("accept-ranges", "bytes");
+  if (ranged && obj.range) {
+    const start = obj.range.offset ?? 0;
+    const end = start + (obj.range.length ?? obj.size - start) - 1;
+    headers.set("content-range", `bytes ${start}-${end}/${obj.size}`);
+    return new Response(request.method === "HEAD" ? null : obj.body, { status: 206, headers });
+  }
   const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
   if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;
@@ -196,7 +203,7 @@ const FLIKFLAK_CSP = [
   "frame-ancestors 'none'",
   "object-src 'none'",
 ].join("; ");
-const FLIKFLAK_TYPES = { ...CHAPBOOK_TYPES, mjs: "text/javascript; charset=utf-8", wasm: "application/wasm", onnx: "application/octet-stream", wav: "audio/wav", jpg: "image/jpeg", ico: "image/x-icon" };
+const FLIKFLAK_TYPES = { ...CHAPBOOK_TYPES, mjs: "text/javascript; charset=utf-8", wasm: "application/wasm", onnx: "application/octet-stream", wav: "audio/wav", jpg: "image/jpeg", ico: "image/x-icon", mp4: "video/mp4", webm: "video/webm" };
 
 async function serveFlikflak(request, env, rel, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
@@ -205,7 +212,9 @@ async function serveFlikflak(request, env, rel, ctx) {
   const cache = caches.default;
   const cacheKey = new Request(new URL(request.url).origin + "/tools/flikflak/" + rel);
   if (immutable && request.method === "GET") { const hit = await cache.match(cacheKey); if (hit) return hit; }
-  let obj = await env.MEDIA.get("apps/flikflak/" + rel, { onlyIf: request.headers });
+  // video wants byte ranges (Safari asks for them before it will play)
+  const ranged = request.headers.has("range") && /\.(mp4|webm|wav)$/.test(rel);
+  let obj = await env.MEDIA.get("apps/flikflak/" + rel, ranged ? { range: request.headers, onlyIf: request.headers } : { onlyIf: request.headers });
   if (!obj && !rel.includes(".")) { rel = "index.html"; obj = await env.MEDIA.get("apps/flikflak/index.html", { onlyIf: request.headers }); }
   if (!obj) return new Response("not found", { status: 404, headers: { "content-type": "text/plain", "cross-origin-resource-policy": "same-origin" } });
   const ext = rel.split(".").pop().toLowerCase();
@@ -225,6 +234,13 @@ async function serveFlikflak(request, env, rel, ctx) {
   }
   if (rel === "sw.js") headers.set("service-worker-allowed", "/tools/flikflak/");
   if (!("body" in obj)) return new Response(null, { status: 304, headers });
+  if (/^(mp4|webm|wav)$/.test(ext)) headers.set("accept-ranges", "bytes");
+  if (ranged && obj.range) {
+    const start = obj.range.offset ?? 0;
+    const end = start + (obj.range.length ?? obj.size - start) - 1;
+    headers.set("content-range", `bytes ${start}-${end}/${obj.size}`);
+    return new Response(request.method === "HEAD" ? null : obj.body, { status: 206, headers });
+  }
   const res = new Response(request.method === "HEAD" ? null : obj.body, { headers });
   if (immutable && request.method === "GET") ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;

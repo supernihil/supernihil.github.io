@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { moveEdge, panelAt, panelRect, sharedEdges, type Edge } from "../comic";
 import { strokeHit, strokePath } from "../pen";
 import type { Block, Page, Stroke } from "../types";
-import { clamp } from "../util";
+import { clamp, primeKeyboard } from "../util";
 import { Icon } from "../ui/Icon";
 import { BlockBody, PanelFrame, backgroundStyle, blockStyle, useAssetUrl, setCaretTarget } from "./PageView";
 import { commitStroke, expandGroups, reparent } from "./ops";
@@ -340,6 +340,7 @@ export function Canvas(p: Props) {
   }
 
   function startTyping(id: string, x: number, y: number) {
+    primeKeyboard();
     setCaretTarget({ x, y });
     p.setEditing(id); setSelection([id]);
   }

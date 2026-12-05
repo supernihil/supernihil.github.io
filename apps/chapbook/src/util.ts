@@ -39,3 +39,19 @@ export function isQuotaOrMemory(e: unknown) {
   const m = String((e as any)?.message || e);
   return n === "QuotaExceededError" || n === "NS_ERROR_DOM_QUOTA_REACHED" || /out of memory|allocation|quota/i.test(m) || e instanceof RangeError;
 }
+
+// iPads and phones only open the on-screen keyboard when a text field gets focus during the tap itself.
+// Our text box appears a moment later, so first focus a hidden field inside the tap; when the real box
+// takes focus the keyboard simply stays open.
+let keyboardProxy: HTMLTextAreaElement | null = null;
+export function primeKeyboard() {
+  if (!matchMedia("(pointer: coarse)").matches) return;
+  if (!keyboardProxy) {
+    keyboardProxy = document.createElement("textarea");
+    keyboardProxy.setAttribute("aria-hidden", "true");
+    keyboardProxy.tabIndex = -1;
+    Object.assign(keyboardProxy.style, { position: "fixed", top: "30%", left: "0", width: "1px", height: "1px", opacity: "0", fontSize: "16px", border: "0", padding: "0", pointerEvents: "none" });
+    document.body.appendChild(keyboardProxy);
+  }
+  keyboardProxy.focus({ preventScroll: true });
+}

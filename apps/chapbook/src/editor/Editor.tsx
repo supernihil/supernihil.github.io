@@ -8,7 +8,7 @@ import type { Block, Page, ShapeKind } from "../types";
 import { PAGE_SIZE } from "../types";
 import { Icon } from "../ui/Icon";
 import { Btn, Field, Modal, Row } from "../ui/kit";
-import { fmtBytes, uid } from "../util";
+import { fmtBytes, primeKeyboard, uid } from "../util";
 import { Canvas, type Tool } from "./Canvas";
 import { addBlock, deleteBlocks, duplicateBlocks, expandGroups, topZ } from "./ops";
 import { StaticPage } from "./PageView";
@@ -91,10 +91,16 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
     return { x: r.x + r.w / 2 + jitter() / 4, y: r.y + r.h / 2 + jitter() / 4 };
   };
   const addText = (sfx = false) => {
+    primeKeyboard();   // writing comes first: open the keyboard right away, styling can wait
     const id = addBlock(store, page.id, "text", { at: center(), sfx, text: sfx ? t("text.sfxSample") : "" });
     select([id]); setEditing(id);
   };
-  const addShape = (k: ShapeKind) => { const id = addBlock(store, page.id, "shape", { shape: k, at: center() }); select([id]); setSheet(null); };
+  const addShape = (k: ShapeKind) => {
+    const bubble = k === "speech" || k === "thought";
+    if (bubble) primeKeyboard();   // bubbles are for words: start writing in them straight away
+    const id = addBlock(store, page.id, "shape", { shape: k, at: center() }); select([id]); setSheet(null);
+    if (bubble) setEditing(id);
+  };
 
   async function onImageFile(f: File | undefined) {
     if (!f) return;
@@ -252,7 +258,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
       {sheet === "sound" && <SoundSheet onClose={() => setSheet(null)} onBlob={onAudioBlob} onUpload={() => fileAudio.current?.click()} />}
       {showBlockSheet && (
         <BlockSheet store={store} ids={selected} onClose={() => setSelection([])} setSelection={select}
-          onEditText={(id) => setEditing(id)} onReplaceImage={(id) => { imgTarget.current = { mode: "replace", id }; fileImg.current?.click(); }} />
+          onEditText={(id) => { primeKeyboard(); setEditing(id); }} onReplaceImage={(id) => { imgTarget.current = { mode: "replace", id }; fileImg.current?.click(); }} />
       )}
       {showPanelSheet && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setPanel(null)} />}
 

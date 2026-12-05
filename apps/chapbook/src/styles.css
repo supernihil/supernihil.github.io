@@ -301,6 +301,9 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 @media (prefers-reduced-motion: reduce) { .page-step.add { animation: none; } }
 @media (min-width: 900px) and (min-height: 560px) { .workspace.has-sheet .page-step.next { right: calc(384px + .6rem); } }
 .typing-pill .btn { min-height: 40px; }
+/* writing first: while typing, the styling sheet steps aside on every screen and comes back on Done */
+.editor:has(.workspace.typing) .sheet { display: none; }
+.workspace.has-sheet.typing .stage { right: 0; bottom: 0; }
 .cover-badge { position: absolute; z-index: 4; top: .8rem; right: calc(.8rem + var(--safe-r)); padding: .35rem .9rem; border-radius: 999px; background: var(--yellow); color: #2b2140; font-weight: 900; box-shadow: 0 3px 0 color-mix(in srgb, var(--yellow) 60%, #000); pointer-events: none; }
 /* while typing, let the finger move the caret and drag the selection handles like in any text field */
 .workspace.typing .stage, .workspace.typing .page-surface.editing { touch-action: manipulation; }
@@ -311,7 +314,6 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
   .workspace.has-sheet .stage { bottom: max(0px, calc(42dvh - 104px)); }
   .page-actions { bottom: calc(96px + var(--safe-b) + 42dvh + .4rem); }
   /* while typing the keyboard needs the space: the style sheet steps aside (it comes back on Done) */
-  .editor:has(.workspace.typing) .sheet { display: none; }
   .workspace.typing .stage { bottom: 0; }
   .page-step { width: 52px; height: 52px; }
 }

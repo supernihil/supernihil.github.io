@@ -4,7 +4,7 @@ import { useT } from "../../i18n";
 import { flush, useStore } from "../../state/store";
 import { capabilities, cancelExport, checkpointOf, cleanExport, runExport, type ExportProgress, type Format } from "../../export/exporter";
 import { exportProjectZip } from "../../export/project-file";
-import { duration } from "../../model/resolve";
+import { duration, anglesOf } from "../../model/resolve";
 import { Btn, Seg, Progress, toast } from "../kit";
 import { Icon } from "../Icon";
 import { fmtBytes, fmtTime, shareOrDownload } from "../../lib/util";
@@ -24,6 +24,9 @@ export function ExportPanel() {
   const [height, setHeight] = useState(Math.min(1080, p.height));
   const [caps, setCaps] = useState<{ mp4: boolean; webm: boolean; hevc: boolean } | null>(null);
   const [hevc, setHevc] = useState(false);
+  // "" the edited film; an angle id: that camera's pictures only
+  const [view, setView] = useState("");
+  const angles = anglesOf(p);
   const [prog, setProg] = useState<ExportProgress | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [resume, setResume] = useState<number | null>(null);
@@ -34,8 +37,8 @@ export function ExportPanel() {
   useEffect(() => {
     setResult(null);
     setResume(null);
-    if (format === "mp4" || format === "webm") checkpointOf(p.id, format, height).then((c) => setResume(c && c.frame > 0 && c.frame < duration(p) ? c.frame : null)).catch(() => {});
-  }, [format, height]);
+    if (format === "mp4" || format === "webm") checkpointOf(p.id, format, height, view).then((c) => setResume(c && c.frame > 0 && c.frame < duration(p) ? c.frame : null)).catch(() => {});
+  }, [format, height, view]);
 
   const ok = (f: Format) => (f === "mp4" ? caps?.mp4 : f === "webm" ? caps?.webm : true);
   const sizes = [1080, 720, 480].filter((h) => h <= Math.max(480, Math.min(p.width, p.height))); // by the short side
@@ -45,14 +48,14 @@ export function ExportPanel() {
     setResult(null);
     await flush();
     try {
-      const f = await runExport(useStore.getState().project!, format, height, setProg, hevc && format === "mp4");
+      const f = await runExport(useStore.getState().project!, format, height, setProg, hevc && format === "mp4", view);
       setResult(f);
       setResume(null);
-      if (format === "mp4" || format === "webm") cleanExport(p.id, format, height).catch(() => {});
+      if (format === "mp4" || format === "webm") cleanExport(p.id, format, height, view).catch(() => {});
     } catch (e: any) {
       if (e?.name === "AbortError" || /cancel/.test(String(e?.message))) {
         toast(t("export.cancelled"));
-        checkpointOf(p.id, format, height).then((c) => setResume(c?.frame || null)).catch(() => {});
+        checkpointOf(p.id, format, height, view).then((c) => setResume(c?.frame || null)).catch(() => {});
       } else { console.error(e); toast(t("export.failed")); }
     } finally { setBusy(false); setProg(null); }
   }
@@ -70,6 +73,9 @@ export function ExportPanel() {
           </button>
         ))}
       </div>
+      {angles.length > 1 && (
+        <Seg label={t("export.which")} value={view} onChange={setView} options={[{ value: "", label: t("export.edited") }, ...angles.map((a, i) => ({ value: a.id, label: a.name || t("angles.name", { n: i + 1 }) }))]} />
+      )}
       {format !== "gif" && format !== "pdf" && (
         <Seg label={t("export.size")} value={height} onChange={setHeight} options={sizes.map((h) => ({ value: h, label: `${h}p` }))} />
       )}
@@ -78,8 +84,8 @@ export function ExportPanel() {
       )}
       <div className="export-go">
         {!busy && <Btn icon="film" tone="primary" big label={resume ? t("export.resume", { n: resume }) : t("export.make")} disabled={!p.frames.length || !ok(format)} onClick={go} />}
-        {!busy && resume !== null && <Btn icon="close" label={t("export.restart")} onClick={async () => { await cleanExport(p.id, format, height); setResume(null); }} />}
-        {busy && <Btn icon="stop" label={t("export.cancel")} tone="danger" onClick={() => cancelExport(format, height)} />}
+        {!busy && resume !== null && <Btn icon="close" label={t("export.restart")} onClick={async () => { await cleanExport(p.id, format, height, view); setResume(null); }} />}
+        {busy && <Btn icon="stop" label={t("export.cancel")} tone="danger" onClick={() => cancelExport(format, height, view)} />}
       </div>
       {prog && (
         <div className="export-progress" aria-live="polite">

@@ -156,6 +156,12 @@ export function cutList(p: Project): PlacedCut[] {
 }
 
 /** which angle the final cut shows at output frame t, and how far into a transition from another angle it is */
+/** the film as seen by one camera only: every frame from that angle (to save one camera's film) */
+export function soloAngle(p: Project, angle: string): Project {
+  if (!p.frames.length || !anglesOf(p).some((a) => a.id === angle)) return p;
+  return { ...p, cut: [{ id: "solo", frame: p.frames[0].id, angle, transition: "cut", len: 1 }] };
+}
+
 export function cutAt(p: Project, t: number): CutAt {
   const list = cutList(p);
   let c: PlacedCut | undefined;

@@ -1,7 +1,8 @@
 // The timeline: one column per output frame. The camera row shows the stills (a held still spans several
 // columns); every other layer is a bar that can be dragged to move it and stretched at either end.
 import { useEffect, useRef } from "react";
-import { duration, frameStarts } from "../model/resolve";
+import { anglesOf, cutAt, duration, frameStarts, shotOf } from "../model/resolve";
+import { idOf } from "../storage/storage";
 import type { Clip, Track } from "../model/types";
 import { select, setMode, setT, updateClip, useStore, type Mode } from "../state/store";
 import { useThumb } from "./thumbs";
@@ -11,11 +12,11 @@ import { SFX } from "../audio/sfx";
 
 const CELL = 52;
 
-function FrameCell({ pid, id, hold, start, on, index }: { pid: string; id: string; hold: number; start: number; on: boolean; index: number }) {
+function FrameCell({ pid, id, hold, start, on, index, cls = "", label }: { pid: string; id?: string; hold: number; start: number; on: boolean; index: number; cls?: string; label?: string }) {
   const t = useT();
-  const url = useThumb(`projects/${pid}/cache/thumb/${id}.jpg`);
+  const url = useThumb(id ? `projects/${pid}/cache/thumb/${id}.jpg` : undefined);
   return (
-    <button className={`tl-frame ${on ? "on" : ""}`} style={{ width: hold * CELL - 4 }} onClick={() => setT(start)} aria-label={t("tl.frame", { n: index + 1 })} aria-current={on}>
+    <button className={`tl-frame ${on ? "on" : ""} ${cls}`} style={{ width: hold * CELL - 4 }} onClick={() => setT(start)} aria-label={label || t("tl.frame", { n: index + 1 })} aria-current={on}>
       {url ? <img src={url} alt="" draggable={false} /> : <i />}
       <span className="tl-num">{index + 1}{hold > 1 ? ` ×${hold}` : ""}</span>
     </button>
@@ -103,14 +104,25 @@ export function Timeline({ live }: { live?: boolean }) {
   // the backdrop only matters (and only shows) when the figure is cut out
   const rows = p.tracks.filter((tr) => tr.type !== "camera" && (tr.type !== "background" || keyed) && tr.clips.some((c) => c.src.kind !== "frames")).slice().reverse();
   const onFrame = (i: number) => time >= starts[i] && time < starts[i + 1];
+  // Film mode with several cameras: a row per camera; the pictures the film shows are lit, the others dimmed
+  const mode = useStore((s) => s.mode);
+  const angles = anglesOf(p);
+  const tracks = mode === "film" && angles.length > 1;
+  const seen = tracks ? p.frames.map((_, i) => cutAt(p, starts[i]).angle) : [];
+  const cam = (a: number, i: number) => (tracks ? `cam c${a % 8} ${seen[i] === angles[a].id ? "seen" : "unseen"}` : "");
   return (
     <div className="timeline" ref={scroller} aria-label={t("tl.label")}>
       <div className="tl-inner" style={{ width }}>
         <div className="tl-row tl-camera" role="list">
-          {p.frames.map((f, i) => <FrameCell key={f.id} pid={p.id} id={f.id} hold={f.hold} start={starts[i]} on={!live && onFrame(i)} index={i} />)}
+          {p.frames.map((f, i) => <FrameCell key={f.id} pid={p.id} id={f.id} hold={f.hold} start={starts[i]} on={!live && onFrame(i)} index={i} cls={cam(0, i)} />)}
           {live && <span className="tl-live" style={{ width: CELL - 4 }} aria-label={t("tl.live")}><Icon name="camera" size={20} /></span>}
           {!p.frames.length && !live && <span className="tl-empty">{t("tl.empty")}</span>}
         </div>
+        {tracks && angles.slice(1).map((a, n) => (
+          <div key={a.id} className="tl-row tl-camera" role="list" aria-label={a.name || t("angles.name", { n: n + 2 })}>
+            {p.frames.map((f, i) => { const s = shotOf(p, f, a.id); return <FrameCell key={f.id} pid={p.id} id={s ? idOf(s.file) : undefined} hold={f.hold} start={starts[i]} on={onFrame(i)} index={i} cls={cam(n + 1, i)} label={`${a.name || t("angles.name", { n: n + 2 })} · ${t("tl.frame", { n: i + 1 })}`} />; })}
+          </div>
+        ))}
         {rows.map((tr) => (
           <div key={tr.id} className="tl-row" aria-label={t("track." + tr.type)}>
             {tr.clips.map((c) => <Bar key={c.id} track={tr} c={c} total={total} />)}

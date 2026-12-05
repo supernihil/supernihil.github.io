@@ -1,11 +1,12 @@
 // Watching and editing the frames: play, step, hold, copy, delete, reorder.
 import { useEffect, useRef } from "react";
 import { useT } from "../../i18n";
-import { currentFrameIndex, deleteFrame, duplicateFrame, moveFrame, setHold, setPlaying, setProjectField, setShowOriginal, setT, useStore } from "../../state/store";
-import { duration, frameStarts, resolveAudio } from "../../model/resolve";
+import { currentFrameIndex, deleteFrame, duplicateFrame, moveFrame, removeCut, setCut, setHold, setPlaying, setProjectField, setShowOriginal, setT, updateCut, useStore } from "../../state/store";
+import { anglesOf, cutAt, duration, firstAngle, frameStarts, resolveAudio } from "../../model/resolve";
+import { TRANSITIONS, type Project, type Transition } from "../../model/types";
 import { Player } from "../../audio/engine";
 import { preview } from "../../render/preview";
-import { Btn, Group, Seg, Toggle } from "../kit";
+import { Btn, Group, Seg, Stepper, Toggle } from "../kit";
 
 const player = new Player();
 
@@ -55,6 +56,7 @@ export function FilmBar() {
       <div className="bar-row film-row">
         <Btn icon={playing ? "pause" : "play"} label={playing ? t("film.pause") : t("film.play")} tone="primary" iconOnly onClick={() => setPlaying(!playing)} className="play" />
         <span className="counter" aria-live="off">{time + 1}/{duration(p)}</span>
+        {anglesOf(p).length > 1 && f && <CameraPick p={p} i={i} />}
       </div>
       {/* tools for the chosen frame: their own row on phones, so nothing scrolls under the ••• button */}
       {f && !playing && (
@@ -74,12 +76,62 @@ export function FilmBar() {
   );
 }
 
+let lastTransition: Transition = "cut";
+let lastLen = 6;
+/** the cut that starts on frame i, if any */
+export const cutOn = (p: Project, i: number) => p.frames[i] && p.cut?.find((c) => c.frame === p.frames[i].id);
+/** the angle seen just before frame i */
+const angleBefore = (p: Project, i: number) => (i > 0 ? cutAt(p, frameStarts(p.frames)[i] - 1).angle : firstAngle(p));
+
+/** from this frame on, show camera `angle`. Choosing the camera that was already showing removes the cut */
+export function cutTo(i: number, angle: string) {
+  const p = useStore.getState().project!;
+  const here = cutOn(p, i);
+  if (angle === angleBefore(p, i)) { if (here) removeCut(here.id); return; }
+  setCut(i, angle, here?.transition || lastTransition, here?.len || lastLen);
+}
+
+/** one button per camera: tap one, and the film shows that camera from this frame on */
+function CameraPick({ p, i }: { p: Project; i: number }) {
+  const t = useT();
+  const now = cutAt(p, frameStarts(p.frames)[i]).angle;
+  return (
+    <span className="cam-pick" role="group" aria-label={t("cut.which")}>
+      {anglesOf(p).map((a, n) => (
+        <button key={a.id} className={`cam-pick-b c${n % 8} ${now === a.id ? "on" : ""}`} aria-pressed={now === a.id} onClick={() => cutTo(i, a.id)} title={t("cut.to", { name: a.name || t("angles.name", { n: n + 1 }) })} aria-label={t("cut.to", { name: a.name || t("angles.name", { n: n + 1 }) })}>
+          {n + 1}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+function CutSettings() {
+  const t = useT();
+  const p = useStore((s) => s.project)!;
+  useStore((s) => s.t);
+  const i = currentFrameIndex();
+  const c = cutOn(p, i);
+  return (
+    <Group title={t("cut.title")}>
+      {!c ? <p className="note">{t("cut.help")}</p> : (
+        <>
+          <Seg label={t("cut.how")} value={c.transition} onChange={(v) => { lastTransition = v; updateCut(c.id, { transition: v }); }} options={TRANSITIONS.map((x) => ({ value: x, label: t("cut." + x) }))} />
+          {c.transition !== "cut" && <Stepper label={t("cut.len")} value={c.len} min={1} max={48} onChange={(v) => { lastLen = v; updateCut(c.id, { len: v }, "cut-len"); }} />}
+          <Btn icon="trash" label={t("cut.remove")} small onClick={() => removeCut(c.id)} />
+        </>
+      )}
+    </Group>
+  );
+}
+
 export function FilmSettings() {
   const t = useT();
   const p = useStore((s) => s.project)!;
   const showOriginal = useStore((s) => s.showOriginal);
   return (
     <div className="settings">
+      {anglesOf(p).length > 1 && <CutSettings />}
       <Group title={t("film.speed")}>
         <Seg label={t("film.fps")} value={p.fps} onChange={(v) => setProjectField("fps", v, "fps")} options={[6, 8, 10, 12, 15, 24].map((v) => ({ value: v, label: `${v}` }))} />
         <p className="note">{t("film.fpsHelp", { s: (duration(p) / p.fps).toFixed(1) })}</p>

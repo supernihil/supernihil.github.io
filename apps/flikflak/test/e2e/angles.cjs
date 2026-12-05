@@ -64,6 +64,28 @@ const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
   for (const t of [0, 1, 2, 3]) { await p.evaluate(async (t) => (await window.__flikflak.store()).setT(t), t); await p.waitForTimeout(250); }
   const px = await p.evaluate(() => { const c = document.querySelector(".viewer-box canvas"); return c ? c.width * c.height : 0; });
   ok(px > 0, "the film view draws");
+  // cutting by hand: on frame 3, tap camera 1, then make it a wipe
+  ok(await p.locator(".timeline .tl-row.tl-camera").count() === 2, "Film shows a row per camera");
+  await p.evaluate(async () => (await window.__flikflak.store()).setT(2)); await p.waitForTimeout(200);
+  await p.click('.cam-pick-b:has-text("1")');
+  let cut = await p.evaluate(async () => (await window.__flikflak.store()).useStore.getState().project.cut);
+  ok(cut?.length === 2 && cut.some((c) => c.angle === "main"), `tapping camera 1 cuts back to it (${JSON.stringify(cut?.map((c) => c.angle))})`);
+  ok(await p.locator('.cam-pick-b.on:has-text("1")').count() === 1, "camera 1 is lit");
+  const seen = await p.$$eval(".timeline .tl-row.tl-camera", (rows) => rows.map((r) => [...r.querySelectorAll(".tl-frame")].map((f) => (f.classList.contains("seen") ? 1 : 0)).join("")));
+  ok(seen[0] === "101" && seen[1] === "010", `the timeline lights what the film shows (${seen.join(" / ")})`);
+  await p.click('[aria-label="Indstillinger"]');
+  await p.click('.drawer button:has-text("Gardin")');
+  cut = await p.evaluate(async () => (await window.__flikflak.store()).useStore.getState().project.cut);
+  ok(cut.some((c) => c.transition === "wipe"), "the cut becomes a wipe");
+  await p.click('.drawer button:has-text("Fjern klippet")');
+  cut = await p.evaluate(async () => (await window.__flikflak.store()).useStore.getState().project.cut);
+  ok(cut?.length === 1, "and can be removed");
+  await p.click('[aria-label="Indstillinger"]');
+  // one camera's film
+  await p.click('.mode:has-text("Gem")'); await p.waitForTimeout(300);
+  ok(await p.isVisible("text=Den klippede film"), "Save offers the edited film or one camera");
+  const solo = await p.evaluate(async (angle) => { const e = await window.__flikflak.exporter(); const s = await window.__flikflak.store(); const f = await e.runExport(s.useStore.getState().project, "gif", 240, () => {}, false, angle); return f.size; }, st.angles[1]);
+  ok(solo > 1000, `camera 2's film alone is saved (${solo} bytes)`);
   // removing the angle removes its pictures and its cut
   await p.evaluate(async (angle) => { const s = await window.__flikflak.store(); s.removeAngle(angle); }, st.angles[1]);
   const after = await p.evaluate(async () => { const pr = (await window.__flikflak.store()).useStore.getState().project; return { a: pr.angles.length, shots: pr.frames.some((f) => f.shots), cut: pr.cut }; });

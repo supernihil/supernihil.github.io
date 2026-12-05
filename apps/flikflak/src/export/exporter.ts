@@ -5,7 +5,7 @@ import { client } from "../lib/rpc";
 import type { ExportHandlers, ExportJob, Format } from "./export.worker";
 import ExportWorker from "./export.worker?worker";
 import { mixdown } from "../audio/engine";
-import { duration, resolveAudio } from "../model/resolve";
+import { duration, resolveAudio, soloAngle } from "../model/resolve";
 import type { Project } from "../model/types";
 import { readFile } from "../storage/opfs-core";
 
@@ -23,10 +23,12 @@ function w() {
 }
 
 /** a job id that stays the same for the same film, format and size, so an interrupted render can resume */
-export const jobId = (format: Format, height: number) => `${format}-${height}`;
+/** `view`: "" for the edited film, else the angle whose pictures alone are saved */
+export const jobId = (format: Format, height: number, view = "") => `${format}-${height}${view ? "-" + view : ""}`;
 
-export async function runExport(p: Project, format: Format, height: number, progress: (x: ExportProgress) => void, hevc = false): Promise<File> {
-  const id = jobId(format, height);
+export async function runExport(p: Project, format: Format, height: number, progress: (x: ExportProgress) => void, hevc = false, view = ""): Promise<File> {
+  const id = jobId(format, height, view);
+  if (view) p = soloAngle(p, view);
   onProgress = (e) => { if (e.job === id) progress(e); };
   let audio: ExportJob["audio"] = null;
   if (format === "mp4" || format === "webm") {
@@ -46,9 +48,9 @@ export async function runExport(p: Project, format: Format, height: number, prog
   return new File([await f.arrayBuffer()], `${p.name}.${ext}`, { type });
 }
 
-export const cancelExport = (format: Format, height: number) => w().call("cancel", [jobId(format, height)]);
-export const checkpointOf = (pid: string, format: Format, height: number) => w().call("checkpoint", [pid, jobId(format, height)]);
-export const cleanExport = (pid: string, format: Format, height: number) => w().call("clean", [pid, jobId(format, height)]);
+export const cancelExport = (format: Format, height: number, view = "") => w().call("cancel", [jobId(format, height, view)]);
+export const checkpointOf = (pid: string, format: Format, height: number, view = "") => w().call("checkpoint", [pid, jobId(format, height, view)]);
+export const cleanExport = (pid: string, format: Format, height: number, view = "") => w().call("clean", [pid, jobId(format, height, view)]);
 export const projectZipIn = (pid: string, manifest: string, journal: string) => w().call("projectZip", [pid, manifest, journal]);
 
 /** what this device can encode */

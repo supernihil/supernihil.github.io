@@ -2,15 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { deleteBook, listBooks, loadBook } from "../db";
 import { importChapbook, ImportError } from "../fileio";
 import { currentLanguage, useT } from "../i18n";
-import { GRID_PRESETS, type GridPreset } from "../comic";
 import { StaticPage } from "../editor/PageView";
-import { GridIcon } from "../editor/sheets";
-import { createBook, KINDS, type Kind } from "../templates";
-import type { Aspect, Book, BookDoc } from "../types";
+import { createBook } from "../templates";
+import type { Book, BookDoc } from "../types";
 import { PAGE_SIZE } from "../types";
 import { Icon } from "../ui/Icon";
 import { Btn, Field, Modal, Row } from "../ui/kit";
-import { fmtBytes } from "../util";
+import { fmtBytes, primeKeyboard } from "../util";
 import { putBookDoc } from "../db";
 
 const BIG = 40 * 1024 * 1024;
@@ -46,7 +44,7 @@ export function Shelf({ onOpen, onRead, onExport, toast }: { onOpen: (id: string
         <h1>{t("shelf.title")}</h1>
         <p>{t("shelf.lede")}</p>
         <Row wrap>
-          <Btn icon="plus" label={t("shelf.new")} tone="pink" onClick={() => setCreating(true)} className="huge" />
+          <Btn icon="plus" label={t("shelf.new")} tone="pink" onClick={() => { primeKeyboard(); setCreating(true); }} className="huge" />
           <Btn icon="folder" label={t("shelf.import")} tone="blue" onClick={() => file.current?.click()} className="huge" />
         </Row>
         <input ref={file} type="file" accept=".chapbook,application/zip" hidden onChange={(e) => { onImport(e.target.files?.[0]); e.target.value = ""; }} />
@@ -128,58 +126,27 @@ function CoverThumb({ book }: { book: Book }) {
 
 function NewBook({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
   const t = useT();
-  const [kind, setKind] = useState<Kind>("picture");
-  const [aspect, setAspect] = useState<Aspect>("4:3");
-  const [grid, setGrid] = useState<GridPreset>("4");
   const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState(() => { try { return localStorage.getItem("chapbook.author") || ""; } catch { return ""; } });
   const [busy, setBusy] = useState(false);
-  const pick = (k: Kind) => { setKind(k); setAspect(KINDS.find((x) => x.kind === k)!.aspect); };
-  // a book starts with a cover and one page; more pages are added with + in the editor
+  // only a name: every book starts as a picture book with a cover and one page. Pages can become
+  // comic pages later, more pages come with +, and the author can be set in the book's info.
   const create = async () => {
     if (busy) return;
     setBusy(true);
-    const doc = createBook({ title: title.trim() || t("book.untitled"), author: author.trim(), language: currentLanguage(), kind, aspect, grid, pages: 1 });
-    try { localStorage.setItem("chapbook.author", author.trim()); } catch {}
+    let author = "";
+    try { author = localStorage.getItem("chapbook.author") || ""; } catch {}
+    const doc = createBook({ title: title.trim() || t("book.untitled"), author, language: currentLanguage(), kind: "picture", aspect: "4:3", grid: "4", pages: 1 });
     try { await putBookDoc(doc); } catch { setBusy(false); return; }
     // ask the browser to keep our storage, but never wait for it: some browsers show a prompt or take seconds
     navigator.storage?.persist?.().catch(() => {});
     onCreated(doc.book.id);
   };
   return (
-    <Modal title={t("new.heading")} onClose={onClose} wide
+    <Modal title={t("new.heading")} onClose={onClose}
       actions={<><Btn label={t("cancel")} onClick={onClose} /><Btn icon="sparkle" label={t("new.create")} tone="pink" onClick={create} disabled={busy} /></>}>
-      <h4>{t("new.kind")}</h4>
-      <div className="kind-picker">
-        {KINDS.map((k) => (
-          <button key={k.kind} className={`kind ${kind === k.kind ? "on" : ""}`} onClick={() => pick(k.kind)} aria-pressed={kind === k.kind}>
-            <span className="kind-emoji" aria-hidden>{k.emoji}</span>
-            <b>{t(`kind.${k.kind}`)}</b>
-            <small>{t(`kind.${k.kind}.hint`)}</small>
-          </button>
-        ))}
-      </div>
-      <Field label={t("new.title")}><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("new.titleHint")} /></Field>
-      <Field label={t("new.author")}><input value={author} onChange={(e) => setAuthor(e.target.value)} placeholder={t("new.authorHint")} /></Field>
-      <h4>{t("new.shape")}</h4>
-      <div className="aspect-picker">
-        {(["4:3", "3:4", "1:1"] as Aspect[]).map((a) => (
-          <button key={a} className={`aspect ${aspect === a ? "on" : ""}`} onClick={() => setAspect(a)} aria-pressed={aspect === a}>
-            <span className="aspect-box" style={{ aspectRatio: a.replace(":", "/") }} />
-            <span>{t(`aspect.${a}`)}</span>
-          </button>
-        ))}
-      </div>
-      {kind === "comic" && (
-        <>
-          <h4>{t("new.panels")}</h4>
-          <div className="grid-picker">
-            {GRID_PRESETS.map((g) => (
-              <button key={g} className={`grid-opt ${grid === g ? "on" : ""}`} onClick={() => setGrid(g)} aria-pressed={grid === g} aria-label={t("comic.grid", { n: g })}><GridIcon preset={g} /></button>
-            ))}
-          </div>
-        </>
-      )}
+      <form onSubmit={(e) => { e.preventDefault(); create(); }}>
+        <Field label={t("new.title")}><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("new.titleHint")} enterKeyHint="go" /></Field>
+      </form>
       <p className="hint"><Icon name="info" size={16} /> {t("new.privacy")}</p>
     </Modal>
   );

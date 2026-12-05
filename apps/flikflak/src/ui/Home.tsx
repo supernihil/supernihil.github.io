@@ -21,7 +21,7 @@ function Card({ p, onMenu }: { p: ProjectSummary; onMenu: () => void }) {
       <button className="film-open" onClick={() => openFilm(p.id)} aria-label={p.name}>
         <span className="film-thumb">{thumb ? <img src={thumb} alt="" /> : <Icon name="film" size={40} />}</span>
         <span className="film-name">{p.name}</span>
-        <span className="film-meta">{t("home.frames", { n: p.frames })}</span>
+        <span className="film-meta">{t("home.frames", { n: p.frames })}{p.cams ? <span className="film-cams" title={t("home.cams", { n: p.cams })}><Icon name="camera" size={14} /> {p.cams}<span className="sr-only"> {t("home.cams", { n: p.cams })}</span></span> : null}</span>
       </button>
       <button className="btn icon-only small tone-ghost film-menu" onClick={onMenu} aria-label={t("home.more", { name: p.name })}><Icon name="dots" /></button>
     </div>

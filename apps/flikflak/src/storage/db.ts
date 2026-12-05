@@ -9,6 +9,8 @@ export interface ProjectSummary {
   updated: number;
   frames: number;
   fps: number;
+  /** how many camera angles, when more than one */
+  cams?: number;
   /** OPFS path of the thumbnail of the first frame */
   thumb?: string;
   /** seq of the last journal record, also written into manifest.json */

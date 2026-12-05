@@ -46,6 +46,18 @@ const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
   }, st.files);
   ok(sizes.length === 3 && sizes.every((n) => n > 1000), `the pictures are stored (${sizes.join(", ")} bytes)`);
 
+  // the stage shows both cameras: the second one's live video, with a tick once its picture is in
+  ok(await p.locator(".stage.multi > .tile").count() === 2, "the stage shows both cameras");
+  ok(await p.isVisible(".stage.multi .tile-box video") && await p.isVisible(".stage.multi .tile-ok"), "the second camera is live in its tile, with its picture in");
+  await p.click('[aria-label="Alle kameraer lige store"]');
+  const g = await p.$$eval(".stage.multi.grid > .tile", (ts) => ts.map((x) => Math.round(x.getBoundingClientRect().width)));
+  ok(g.length === 2 && Math.abs(g[0] - g[1]) < 4, `grid: the tiles are the same size (${g.join(", ")})`);
+  await p.screenshot({ path: "/tmp/claude-0/angles-grid.png" });
+  await p.click('[aria-label="Ét stort billede"]');
+  await p.click(".stage.multi > .tile:not(.main)");
+  const f = await p.$$eval(".stage.multi.focus > .tile", (ts) => ts.map((x) => [x.classList.contains("focused"), Math.round(x.getBoundingClientRect().height)]));
+  ok(f[1][0] && f[1][1] > f[0][1] * 2, `focus: the tapped camera is big (${JSON.stringify(f)})`);
+  await p.screenshot({ path: "/tmp/claude-0/angles-focus.png" });
   // cut to the second angle with a crossfade on frame 2 and look at it in Film
   await p.evaluate(async (angle) => { const s = await window.__flikflak.store(); s.setCut(1, angle, "crossfade", 4); }, st.angles[1]);
   await p.click('.mode:has-text("Film")'); await p.waitForTimeout(500);

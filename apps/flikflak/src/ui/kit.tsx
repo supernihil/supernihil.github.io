@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 // Small building blocks. Buttons never wrap (an icon and one line), nothing floats over other controls.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
@@ -25,7 +26,8 @@ export function Modal({ title, children, onClose, actions }: { title: string; ch
     addEventListener("keydown", key, true);
     return () => { removeEventListener("keydown", key, true); prev?.focus?.({ preventScroll: true }); };
   }, []);
-  return (
+  // straight into <body>: no page layout (like the home page's column) may size or clip the backdrop
+  return createPortal(
     <div className="scrim" onPointerDown={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
       <div className="modal" role="dialog" aria-modal="true" aria-label={title} ref={ref}>
         <header>
@@ -35,7 +37,8 @@ export function Modal({ title, children, onClose, actions }: { title: string; ch
         <div className="modal-body">{children}</div>
         {actions && <footer>{actions}</footer>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

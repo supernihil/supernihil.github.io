@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useT } from "../i18n";
 import { close, deleteFrame, load, redo, setMode, setPlaying, setT, undo, useStore, currentFrameIndex, type Mode } from "../state/store";
-import { duration } from "../model/resolve";
+import { anglesOf, duration } from "../model/resolve";
+import { AngleTiles, TileCaption, focusAngle, stageLayout, useAngleView } from "./AngleTiles";
 import { Viewer } from "./Viewer";
 import { Timeline } from "./Timeline";
 import { Btn, Modal } from "./kit";
@@ -84,6 +85,7 @@ export function Studio({ pid }: { pid: string }) {
   const onion = useStore((s) => s.prefs.onion);
   useEffect(() => { director.setOnion(onion); }, [onion]);
   const own = useStore((s) => (s.project ? directorShoots(s.project) : true));
+  const view = useAngleView();
   usePlayback();
   const v = useVoice(shoot);
 
@@ -116,10 +118,18 @@ export function Studio({ pid }: { pid: string }) {
   if (!project) return <main className="studio loading" aria-busy="true"><span className="spinner" /></main>;
 
   const hasSettings = mode !== "export";
+  // more than one camera while shooting: every angle on the stage
+  const angles = anglesOf(project);
+  const multi = mode === "shoot" && angles.length > 1;
+  const first = angles[0].id;
+  const mainFocused = view.layout === "grid" || !view.focus || view.focus === first || !angles.some((a) => a.id === view.focus);
+  const lay = stageLayout(view.layout, angles.length);
+  const mainName = angles[0].name || t("angles.name", { n: 1 });
   // shooting without a camera yet: the picture area asks for the camera instead of showing an empty frame
   const camCard = mode === "shoot" && !shoot.camera && own;
-  const Bar = { shoot: () => <ShootBar shoot={shoot} />, film: FilmBar, draw: DrawBar, background: () => <BackgroundBar setPick={setPick} picking={!!pick} />, sound: SoundBar, export: () => null }[mode];
-  const Drawer = { shoot: () => <ShootSettings shoot={shoot} />, film: FilmSettings, draw: DrawSettings, background: BackgroundSettings, sound: SoundSettings, export: () => null }[mode];
+  // elements, not components made here: a component made on every render would be mounted afresh each time
+  const bar = { shoot: <ShootBar shoot={shoot} />, film: <FilmBar />, draw: <DrawBar />, background: <BackgroundBar setPick={setPick} picking={!!pick} />, sound: <SoundBar />, export: null }[mode];
+  const drawerBody = { shoot: <ShootSettings shoot={shoot} />, film: <FilmSettings />, draw: <DrawSettings />, background: <BackgroundSettings />, sound: <SoundSettings />, export: null }[mode];
 
   return (
     <main className={`studio mode-${mode}`}>
@@ -135,18 +145,22 @@ export function Studio({ pid }: { pid: string }) {
         <Btn icon="undo" label={t("undo")} iconOnly disabled={!canUndo} onClick={undo} />
         <Btn icon="redo" label={t("redo")} iconOnly disabled={!canRedo} onClick={redo} />
       </header>
-      <section className={`stage ${camCard ? "cam-off" : ""}`}>
-        <Viewer camera={mode === "shoot" ? shoot.camera : null} pick={pick} />
-        {camCard && <CameraCard shoot={shoot} />}
+      <section className={`stage ${camCard ? "cam-off" : ""} ${multi ? lay.className : ""}`} style={multi ? lay.style : undefined}>
+        <div className={`tile main ${multi && mainFocused ? "focused" : ""}`} onClickCapture={multi && !mainFocused ? (e) => { e.stopPropagation(); focusAngle(first); } : undefined}>
+          <Viewer camera={mode === "shoot" ? shoot.camera : null} pick={pick} />
+          {camCard && <CameraCard shoot={shoot} />}
+          {multi && <TileCaption name={mainName} state={null} />}
+        </div>
+        {multi && <AngleTiles shoot={shoot} />}
       </section>
       <div className="controls">
         {mode === "export" ? <ExportPanel /> : (
           <>
             <div className="mode-bar">
-              <Bar />
+              {bar}
               {hasSettings && <Btn icon="dots" label={t("settings.mode")} iconOnly active={drawer} onClick={() => setDrawer(!drawer)} className="dots" />}
             </div>
-            {drawer && <div className="drawer" role="region" aria-label={t("settings.mode")}><Drawer /></div>}
+            {drawer && <div className="drawer" role="region" aria-label={t("settings.mode")}>{drawerBody}</div>}
           </>
         )}
       </div>

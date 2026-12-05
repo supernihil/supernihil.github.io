@@ -20,6 +20,7 @@ import { Btn, Group, Seg, Slider, Stepper, Toggle, toast, Progress } from "../ki
 import { audioCtx } from "../../audio/engine";
 import { director, directorShoots, setDirectorShoots, useDirector } from "../../link/director";
 import { codeWords } from "../../link/words";
+import { toggleAngleLayout, useAngleView } from "../AngleTiles";
 import { now } from "../../link/net";
 
 export interface ShootApi {
@@ -292,6 +293,8 @@ export function ShootBar({ shoot: s }: { shoot: ShootApi }) {
   useEffect(() => { if (!s.flash) return; setFlashOn(true); const k = setTimeout(() => setFlashOn(false), 120); return () => clearTimeout(k); }, [s.flash]);
 
   const own = useStore((x) => directorShoots(x.project!));
+  const angles = useStore((x) => anglesOf(x.project!).length);
+  const layout = useAngleView((x) => x.layout);
   if (!s.camera && own) return <p className="bar-note">{t("shoot.off")}</p>;
   return (
     <div className="bar-row shoot-row">
@@ -300,6 +303,7 @@ export function ShootBar({ shoot: s }: { shoot: ShootApi }) {
       <button className={`shutter ${flashOn ? "flash" : ""}`} onClick={s.shoot} aria-label={t("shoot.shutter")} title={`${t("shoot.shutter")} (Space)`}>
         <span className="shutter-count" aria-live="polite">{frames}</span>
       </button>
+      {angles > 1 && <Btn icon="grid" label={t(layout === "grid" ? "angles.focusView" : "angles.gridView")} iconOnly active={layout === "grid"} onClick={toggleAngleLayout} />}
       {s.armed && <span className="meter" aria-label={t("shoot.match")} title={t("shoot.match")}><i style={{ height: `${Math.round(s.meter.score * 100)}%` }} className={s.meter.score >= s.sound.opts.threshold ? "hit" : ""} /></span>}
 
     </div>

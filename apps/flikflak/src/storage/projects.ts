@@ -61,7 +61,7 @@ export async function openProject(pid: string): Promise<OpenProject> {
   let writing: Promise<void> = Promise.resolve();
   let manifestTimer: any = 0;
   const summaryOf = (s: Project, head: number): Partial<ProjectSummary> => ({
-    name: s.name, frames: s.frames.length, fps: s.fps, updated: Date.now(), head,
+    name: s.name, frames: s.frames.length, fps: s.fps, updated: Date.now(), head, cams: (s.angles?.length || 1) > 1 ? s.angles!.length : undefined,
     thumb: s.frames[0] ? P.thumb(pid, s.frames[0].id) : undefined,
   });
   const drain = () => {

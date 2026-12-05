@@ -281,3 +281,4 @@ Davanti a tutto
 Uno avanti
 Sposta
 Stile
+Tratteggiato

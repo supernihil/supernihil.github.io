@@ -4,7 +4,7 @@ import { getAsset } from "./db";
 import { cssFont, FONTS, LINE_HEIGHT, TEXT_PAD, wrapLines } from "./fonts";
 import { panelRect } from "./comic";
 import { roughRect } from "./shapes";
-import { strokePath } from "./pen";
+import { dashArray, strokeLine, strokePath } from "./pen";
 import { isOpenShape, shapePath, textBox } from "./shapes";
 import type { Background, Block, Page, Panel } from "./types";
 
@@ -104,7 +104,12 @@ export function drawBlock(ctx: Ctx, b: Block, imgs: Map<string, ImageBitmap>) {
     }
     if (s.borderWidth) { ctx.lineWidth = s.borderWidth; ctx.strokeStyle = s.borderColor || "#000"; const bp = new Path2D(); const i = s.borderWidth / 2; bp.roundRect(i, i, b.w - 2 * i, b.h - 2 * i, Math.max(0, r - i)); ctx.stroke(bp); }
   } else if (b.type === "pen") {
-    for (const st of c.strokes || []) { ctx.fillStyle = st.color; ctx.fill(new Path2D(strokePath(st))); }
+    for (const st of c.strokes || []) {
+      if (st.dashed) {
+        ctx.save(); ctx.strokeStyle = st.color; ctx.lineWidth = st.size; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.setLineDash(dashArray(st).split(" ").map(Number)); ctx.stroke(new Path2D(strokeLine(st))); ctx.restore();
+      } else { ctx.fillStyle = st.color; ctx.fill(new Path2D(strokePath(st))); }
+    }
   } else if (b.type === "audio") {
     // on paper an audio block is a small speaker badge
     const r = Math.min(b.w, b.h) / 2;

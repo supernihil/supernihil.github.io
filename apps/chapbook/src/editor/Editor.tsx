@@ -12,7 +12,8 @@ import { fmtBytes, primeKeyboard, uid } from "../util";
 import { Canvas, type Tool } from "./Canvas";
 import { addBlock, deleteBlocks, duplicateBlocks, expandGroups, topZ } from "./ops";
 import { StaticPage } from "./PageView";
-import { BlockSheet, PageSheet, PanelSheet, PenBar, ShapeSheet } from "./sheets";
+import { PageSheet, PanelSheet, ShapeSheet } from "./sheets";
+import { BlockSettings, PenSettings, settingsFor } from "./ToolSettings";
 import { useStore, type BookStore } from "./store";
 import { newPage, type Kind } from "../templates";
 import { panelRect } from "../comic";
@@ -43,10 +44,9 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   }, [tool, sheet]);
   // the style sheet for what's selected opens only when asked for (the Style button), never by itself
   const [styling, setStyling] = useState(false);
-  // drawing options (colour, thickness, eraser) only when asked for from the drawing pill
-  const [penOpts, setPenOpts] = useState(false);
   const [penColor, setPenColor] = useState("#1d1b2f");
   const [penSize, setPenSize] = useState(10);
+  const [penDashed, setPenDashed] = useState(false);
   const [multi, setMulti] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [narrate, setNarrate] = useState(false);
@@ -188,9 +188,26 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
   };
 
   const selected = selection.length ? expandGroups(blocks, selection) : [];
-  const showBlockSheet = styling && selected.length > 0 && tool === "select" && !sheet && !editing;
-  const showPanelSheet = styling && !showBlockSheet && !sheet && !editing && panel && page.layout === "comic";
-  const showSelBar = !showBlockSheet && !showPanelSheet && !sheet && !editing && tool === "select" && (selected.length > 0 || (!!panel && page.layout === "comic"));
+  const selBlocks = blocks.filter((b) => selected.includes(b.id));
+  const editBlock = editing ? blocks.find((b) => b.id === editing) : undefined;
+  // what the ••• button shows settings for, if anything: the drawing tool, the thing being written in, the
+  // selected thing, or the selected comic box
+  const ctx: null | "pen" | "block" | "panel" =
+    tool !== "select" ? "pen"
+    : editBlock ? (settingsFor([editBlock]) ? "block" : null)
+    : selBlocks.length ? (settingsFor(selBlocks) ? "block" : null)
+    : panel && page.layout === "comic" ? "panel" : null;
+  const otherSheet = !!sheet && sheet !== "pen";
+  const showSettings = styling && !!ctx && !otherSheet && !editing;
+  const writable = (b?: Block) => !!b && !b.styleJson.locked && (b.type === "text" || (b.type === "shape" && b.contentJson.shape !== "line" && b.contentJson.shape !== "arrow"));
+  const endTyping = () => { setEditing(null); (document.activeElement as HTMLElement | null)?.blur?.(); };
+  const openSettings = () => {
+    if (editing) { const id = editing; endTyping(); setSelection([id]); }   // settings need the room the keyboard takes
+    setStyling(!styling || !!editing);
+  };
+  const dotsBtn = ctx && (
+    <button className={`btn small icon-only dots ${showSettings ? "active" : ""}`} aria-label={t("settings")} title={t("settings")} aria-pressed={showSettings} onClick={openSettings}><Icon name="dots" size={22} /></button>
+  );
 
   return (
     <div className="editor">
@@ -205,12 +222,11 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <Btn icon="save" label={t("book.export")} onClick={onExport} tone="blue" />
       </header>
 
-      <div className={`workspace ${(sheet && sheet !== "pen") || showBlockSheet || showPanelSheet ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
-        <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize}
+      <div className={`workspace ${otherSheet || (showSettings && ctx === "panel") ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
+        <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize} penDashed={penDashed}
           selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); setStyling(false); if (id) setSheet(null); }} multi={multi} />
         {page.index < 0 && <div className="cover-badge" aria-hidden>📕 {t("page.cover")}</div>}
         {busy && <div className="busy-pill" role="status"><span className="spinner" /> {busy}</div>}
-        {editing && <div className="mode-pill typing-pill">{t("text.edit")} <button className="btn small tone-green" onClick={() => { setEditing(null); (document.activeElement as HTMLElement | null)?.blur?.(); }}>{t("done")}</button></div>}
         {!editing && tool === "select" && (() => {
           const order = [...pages].sort((a, b) => a.index - b.index), i = order.findIndex((x) => x.id === page.id);
           const prev = order[i - 1], next = order[i + 1];
@@ -221,28 +237,34 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
             </button>
           </>;
         })()}
-        {showSelBar && (
-          <div className="mode-pill sel-bar">
-            <button className="btn small tone-purple" onClick={() => setStyling(true)}><Icon name="paint" size={20} /> {t("sel.style")}</button>
-            {selected.length > 0 && <button className="btn small icon-only tone-red" aria-label={t("sel.delete")} title={t("sel.delete")} onClick={() => { deleteBlocks(store, selected); select([]); }}><Icon name="trash" size={20} /></button>}
+        {/* one pill, always in the same place: what you are doing, its ••• settings, and the way out */}
+        {editing ? (
+          <div className="mode-pill typing-pill">{t("text.edit")} {dotsBtn}
+            <button className="btn small tone-green" onClick={() => { endTyping(); setSelection([]); }}>{t("done")}</button>
           </div>
-        )}
-        {tool !== "select" && (
+        ) : tool !== "select" ? (
           <div className="mode-pill">
-            {tool === "pen" ? t("pen.drawing") : t("pen.erasing")}
-            <button className={`btn small tone-purple ${penOpts ? "active" : ""}`} aria-pressed={penOpts} onClick={() => setPenOpts(!penOpts)}><Icon name="paint" size={20} /> {t("sel.style")}</button>
-            <button className="btn small tone-green" onClick={() => { setTool("select"); setSheet(null); setPenOpts(false); }}>{t("done")}</button>
+            {tool === "pen" ? t("pen.drawing") : t("pen.erasing")} {dotsBtn}
+            <button className="btn small tone-green" onClick={() => { setTool("select"); setSheet(null); setStyling(false); }}>{t("done")}</button>
           </div>
-        )}
+        ) : !otherSheet && (selBlocks.length > 0 || ctx) ? (
+          <div className="mode-pill sel-bar">
+            {selBlocks.length === 1 && writable(selBlocks[0]) && <button className="btn small tone-purple" onClick={() => { primeKeyboard(); setStyling(false); setEditing(selBlocks[0].id); }}><Icon name="text" size={20} /> {t("text.edit")}</button>}
+            {dotsBtn}
+            {selBlocks.length > 0 && <button className="btn small icon-only tone-red" aria-label={t("sel.delete")} title={t("sel.delete")} onClick={() => { deleteBlocks(store, selected); select([]); }}><Icon name="trash" size={20} /></button>}
+          </div>
+        ) : null}
       </div>
 
-      {tool !== "select" && penOpts
-        ? <PenBar tool={tool} setTool={setTool} color={penColor} setColor={setPenColor} size={penSize} setSize={setPenSize} />
-        : <Thumbs pages={pages} blocks={doc.blocks} W={W} H={H} current={page.id} onPick={go} onMove={movePage} onAdd={addPage} />}
+      {showSettings && ctx === "pen"
+        ? <PenSettings tool={tool === "eraser" ? "eraser" : "pen"} setTool={setTool} color={penColor} setColor={setPenColor} size={penSize} setSize={setPenSize} dashed={penDashed} setDashed={setPenDashed} />
+        : showSettings && ctx === "block" && selBlocks.length === 1
+          ? <BlockSettings store={store} block={selBlocks[0]} />
+          : <Thumbs pages={pages} blocks={doc.blocks} W={W} H={H} current={page.id} onPick={go} onMove={movePage} onAdd={addPage} />}
 
       <nav className="toolbar" aria-label={t("tools")}>
         <ToolBtn icon="text" label={t("tool.text")} color="purple" onClick={() => addText(false)} />
-        <ToolBtn icon="pen" label={t("tool.draw")} color="pink" active={tool !== "select"} onClick={() => { setTool(tool === "select" ? "pen" : "select"); setSheet(tool === "select" ? "pen" : null); setPenOpts(false); setSelection([]); }} />
+        <ToolBtn icon="pen" label={t("tool.draw")} color="pink" active={tool !== "select"} onClick={() => { setTool(tool === "select" ? "pen" : "select"); setSheet(null); setStyling(false); setSelection([]); }} />
         <ToolBtn icon="shapes" label={page.layout === "comic" ? t("tool.bubbles") : t("tool.shapes")} color="orange" active={sheet === "shapes"} onClick={() => setSheet(sheet === "shapes" ? null : "shapes")} />
         <ToolBtn icon="image" label={t("tool.photo")} color="green" onClick={() => { imgTarget.current = { mode: "new" }; setSheet(null); fileImg.current?.click(); }} />
         <ToolBtn icon="mic" label={t("tool.sound")} color="blue" active={sheet === "sound"} onClick={() => setSheet(sheet === "sound" ? null : "sound")} />
@@ -263,11 +285,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         </div>
       )}
       {sheet === "sound" && <SoundSheet onClose={() => setSheet(null)} onBlob={onAudioBlob} onUpload={() => fileAudio.current?.click()} />}
-      {showBlockSheet && (
-        <BlockSheet store={store} ids={selected} onClose={() => setStyling(false)} setSelection={select}
-          onEditText={(id) => { primeKeyboard(); setEditing(id); }} onReplaceImage={(id) => { imgTarget.current = { mode: "replace", id }; fileImg.current?.click(); }} />
-      )}
-      {showPanelSheet && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setStyling(false)} />}
+      {showSettings && ctx === "panel" && <PanelSheet store={store} page={page} panelId={panel!} onClose={() => setStyling(false)} />}
 
       <input ref={fileImg} type="file" accept="image/*" hidden onChange={(e) => { onImageFile(e.target.files?.[0]); e.target.value = ""; }} />
       <input ref={fileAudio} type="file" accept="audio/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onAudioBlob(f, false); e.target.value = ""; }} />

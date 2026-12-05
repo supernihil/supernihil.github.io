@@ -281,3 +281,4 @@ Al frente
 Uno adelante
 Mover
 Estilo
+Punteado

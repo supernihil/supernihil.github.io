@@ -3,11 +3,11 @@
 // In draw mode every finger draws its own stroke, so nothing is lost when two fingers draw at once.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { moveEdge, panelAt, panelRect, sharedEdges, type Edge } from "../comic";
-import { strokeHit, strokePath } from "../pen";
+import { strokeHit } from "../pen";
 import type { Block, Page, Stroke } from "../types";
 import { clamp, primeKeyboard } from "../util";
 import { Icon } from "../ui/Icon";
-import { BlockBody, PanelFrame, backgroundStyle, blockStyle, useAssetUrl, setCaretTarget } from "./PageView";
+import { BlockBody, PanelFrame, StrokeSvg, backgroundStyle, blockStyle, useAssetUrl, setCaretTarget } from "./PageView";
 import { commitStroke, expandGroups, reparent } from "./ops";
 import type { BookStore } from "./store";
 import { useT } from "../i18n";
@@ -16,7 +16,7 @@ export type Tool = "select" | "pen" | "eraser";
 
 interface Props {
   store: BookStore; page: Page; blocks: Block[]; W: number; H: number;
-  tool: Tool; penColor: string; penSize: number;
+  tool: Tool; penColor: string; penSize: number; penDashed: boolean;
   selection: string[]; setSelection: (ids: string[]) => void;
   editing: string | null; setEditing: (id: string | null) => void;
   panel: string | null; setPanel: (id: string | null) => void;
@@ -126,7 +126,7 @@ export function Canvas(p: Props) {
       document.removeEventListener("selectionchange", follow);
     };
   }, [p.editing]);
-  useEffect(() => { penSession.current = null; }, [tool, p.penColor, p.penSize]);
+  useEffect(() => { penSession.current = null; }, [tool, p.penColor, p.penSize, p.penDashed]);
 
   const toPage = (cx: number, cy: number) => {
     const r = surface.current!.getBoundingClientRect();
@@ -170,7 +170,7 @@ export function Canvas(p: Props) {
     const n = pointers.current.size;
 
     if (tool === "pen") {
-      setLive((m) => new Map(m).set(e.pointerId, { points: [[pt.x, pt.y, e.pointerType === "pen" ? e.pressure : 0.5]], color: p.penColor, size: p.penSize }));
+      setLive((m) => new Map(m).set(e.pointerId, { points: [[pt.x, pt.y, e.pointerType === "pen" ? e.pressure : 0.5]], color: p.penColor, size: p.penSize, dashed: p.penDashed || undefined }));
       return;
     }
     if (tool === "eraser") { erase(pt); return; }
@@ -218,10 +218,9 @@ export function Canvas(p: Props) {
       if (dbl && writable) {
         startTyping(id, e.clientX, e.clientY); op.current = null; return;
       }
-      // one tap (no drag) on text or a speech/thought bubble starts typing right where the finger was;
-      // other shapes select on the first tap and type on a double tap
-      const wordy = b.type === "text" || (b.type === "shape" && (b.contentJson.shape === "speech" || b.contentJson.shape === "thought"));
-      const tapToEdit = writable && !p.multi && (wordy || (selection.length === 1 && selection[0] === id)) ? { id, x: e.clientX, y: e.clientY } : undefined;
+      // the first tap selects (to move it, style it or delete it) without opening the keyboard;
+      // a tap on something already selected starts typing right where the finger was
+      const tapToEdit = writable && !p.multi && selection.length === 1 && selection[0] === id ? { id, x: e.clientX, y: e.clientY } : undefined;
       let sel = selection.includes(id) ? selection : p.multi ? [...selection, id] : [id];
       if (p.multi && selection.includes(id) && !dbl) sel = selection.filter((x) => x !== id);
       sel = expandGroups(blocks, sel);
@@ -470,7 +469,7 @@ export function Canvas(p: Props) {
 
           {live.size > 0 && (
             <svg width={W} height={H} style={{ position: "absolute", inset: 0, zIndex: 10001, pointerEvents: "none", overflow: "visible" }}>
-              {[...live.values()].flatMap((s) => onPage(s)).map((s, i) => <path key={i} d={strokePath(s)} fill={s.color} />)}
+              {[...live.values()].flatMap((s) => onPage(s)).map((s, i) => <StrokeSvg key={i} s={s} />)}
             </svg>
           )}
         </div>

@@ -66,7 +66,7 @@ export interface BlockStyle extends Partial<TextStyle> {
   link?: string | null;
 }
 
-export interface Stroke { points: [number, number, number][]; color: string; size: number }
+export interface Stroke { points: [number, number, number][]; color: string; size: number; dashed?: boolean }
 
 export interface BlockContent {
   text?: string;                       // text, and the words inside bubbles

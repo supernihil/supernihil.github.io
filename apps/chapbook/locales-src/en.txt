@@ -281,3 +281,4 @@ z.front=To the front
 z.up=Forward one
 sel.move=Move
 sel.style=Style
+pen.dashed=Dotted line

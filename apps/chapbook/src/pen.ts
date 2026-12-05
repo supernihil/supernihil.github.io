@@ -14,6 +14,12 @@ export function strokePath(s: Stroke): string {
   return d.join(" ") + " Z";
 }
 
+// dotted lines are drawn as an even line with gaps instead of a pressure outline
+export function strokeLine(s: Stroke): string {
+  return s.points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+}
+export const dashArray = (s: Stroke) => `${(s.size * 0.9).toFixed(1)} ${(s.size * 2).toFixed(1)}`;
+
 export function strokesBounds(strokes: Stroke[]) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const s of strokes) for (const [x, y] of s.points) {

@@ -281,3 +281,4 @@ Na sam wierzch
 Jeden w górę
 Przesuń
 Wygląd
+Przerywana

@@ -3,7 +3,8 @@ import { memo, useEffect, useState, type CSSProperties } from "react";
 import { assetGeneration, assetUrl, onAssetsReleased } from "../assets";
 import { panelRect } from "../comic";
 import { cssFont, FONTS, LINE_HEIGHT, TEXT_PAD } from "../fonts";
-import { strokePath } from "../pen";
+import { dashArray, strokeLine, strokePath } from "../pen";
+import type { Stroke } from "../types";
 import { isOpenShape, roughRect, shapePath, textBox } from "../shapes";
 import type { Background, Block, Page } from "../types";
 
@@ -151,7 +152,7 @@ export const BlockBody = memo(function BlockBody({ block, editing, onText, playa
     case "image": return <ImageContent block={block} />;
     case "pen": return (
       <svg width={block.w} height={block.h} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        {(c.strokes || []).map((st, i) => <path key={i} d={strokePath(st)} fill={st.color} />)}
+        {(c.strokes || []).map((st, i) => <StrokeSvg key={i} s={st} />)}
       </svg>
     );
     case "audio": return <AudioContent block={block} playable={playable} />;
@@ -215,3 +216,9 @@ export function StaticPage({ page, blocks, W, H, playable, onLink }: { page: Pag
 }
 
 export const fontLabel = (k: keyof typeof FONTS) => FONTS[k].label;
+
+export function StrokeSvg({ s }: { s: Stroke }) {
+  return s.dashed
+    ? <path d={strokeLine(s)} fill="none" stroke={s.color} strokeWidth={s.size} strokeDasharray={dashArray(s)} strokeLinecap="round" strokeLinejoin="round" />
+    : <path d={strokePath(s)} fill={s.color} />;
+}

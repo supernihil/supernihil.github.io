@@ -54,4 +54,8 @@ export function primeKeyboard() {
     document.body.appendChild(keyboardProxy);
   }
   keyboardProxy.focus({ preventScroll: true });
+  // it only holds the keyboard until the real text field takes over; if nothing does, let it go
+  const k = keyboardProxy;
+  setTimeout(() => { if (document.activeElement === k) k.blur(); }, 1500);
 }
+export const isKeyboardProxy = (el: Element | null) => !!el && el === keyboardProxy;

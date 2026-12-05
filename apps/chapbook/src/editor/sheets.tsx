@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Icon } from "../ui/Icon";
 import { cachedAssetMeta, rememberAsset } from "../assets";
 import { getAsset, putAsset } from "../db";
 import { deletePanel, GRID_PRESETS, presetPanels, splitPanel, type GridPreset } from "../comic";
@@ -318,25 +317,6 @@ export function PenSheet({ tool, setTool, color, setColor, size, setSize, onClos
       <Slider label={t("pen.size")} value={size} min={2} max={60} onChange={setSize} />
       <p className="hint">{t("pen.hint")}</p>
     </Sheet>
-  );
-}
-
-// the slim drawing bar: one row in place of the page strip, so the page keeps its room for drawing
-const PEN_SIZES = [4, 10, 24];
-export function PenBar({ tool, setTool, color, setColor, size, setSize }: { tool: string; setTool: (t: "pen" | "eraser") => void; color: string; setColor: (c: string) => void; size: number; setSize: (n: number) => void }) {
-  const t = useT();
-  return (
-    <div className="pen-bar" role="toolbar" aria-label={t("tool.draw")}>
-      <button className={`pen-tool ${tool === "eraser" ? "on" : ""}`} aria-pressed={tool === "eraser"} aria-label={t("pen.eraser")} title={t("pen.eraser")} onClick={() => setTool(tool === "eraser" ? "pen" : "eraser")}><Icon name="eraser" size={24} /></button>
-      {/* one button for thickness: each tap goes small → medium → big */}
-      <button className="pen-size" aria-label={`${t("pen.size")} ${size}`} title={t("pen.size")} onClick={() => { setSize(PEN_SIZES[(PEN_SIZES.indexOf(size) + 1) % PEN_SIZES.length]); setTool("pen"); }}>
-        <i style={{ width: 6 + size * 0.9, height: 6 + size * 0.9, background: color }} />
-      </button>
-      <span className="pen-sep" />
-      <div className="pen-colors">
-        <Swatches label={t("prop.color")} value={color} onChange={(c) => { if (c) { setColor(c); setTool("pen"); } }} />
-      </div>
-    </div>
   );
 }
 

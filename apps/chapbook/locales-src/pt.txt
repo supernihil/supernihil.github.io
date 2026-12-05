@@ -281,3 +281,4 @@ Para a frente de tudo
 Um para a frente
 Mover
 Estilo
+Tracejado

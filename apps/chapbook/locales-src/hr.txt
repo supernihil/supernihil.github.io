@@ -281,3 +281,4 @@ Skroz naprijed
 Jedno naprijed
 Pomakni
 Izgled
+Isprekidano

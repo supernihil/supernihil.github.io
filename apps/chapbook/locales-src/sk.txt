@@ -281,3 +281,4 @@ O jedno dozadu
 O jedno dopredu
 Presunúť
 Vzhľad
+Prerušovaná

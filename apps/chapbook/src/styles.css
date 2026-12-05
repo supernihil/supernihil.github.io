@@ -354,14 +354,19 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 /* drawing always owns the finger, whatever else is going on */
 .stage.tool-pen, .stage.tool-eraser, .stage.tool-pen .page-surface.editing, .stage.tool-eraser .page-surface.editing { touch-action: none; }
 
-/* drawing bar: one scrollable row where the page strip normally is */
-.pen-bar { display: flex; align-items: center; gap: .35rem; padding: .45rem calc(.5rem + var(--safe-r)) .45rem calc(.5rem + var(--safe-l)); background: var(--card); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
-.pen-bar > * { flex: none; }
-.pen-tool, .pen-size { width: 48px; height: 48px; border-radius: 16px; border: 3px solid var(--line); background: var(--card-solid); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
-.pen-tool.on, .pen-size.on { border-color: var(--purple); box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 30%, transparent); }
-.pen-size i { display: block; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line); }
-.pen-sep { width: 2px; height: 32px; background: var(--line); border-radius: 2px; }
-.pen-colors .swatches { flex-wrap: nowrap; gap: .3rem; }
-.pen-colors .sw { width: 40px; height: 40px; flex: none; }
+/* tool settings (the ••• button): short rows where the page strip normally is */
+.tool-settings { display: grid; gap: .35rem; padding: .45rem calc(.5rem + var(--safe-r)) .45rem calc(.5rem + var(--safe-l)); background: var(--card); max-height: 40dvh; overflow-y: auto; }
+.ts-row { display: flex; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; padding: 3px; }
+.ts-row > * { flex: none; }
+.ts-row .swatches { flex-wrap: nowrap; gap: .3rem; }
+.ts-row .sw { width: 40px; height: 40px; flex: none; }
+.ts-row.slim { display: block; padding: 0 .3rem; }
+.ts-btn { min-width: 48px; height: 48px; border-radius: 16px; border: 3px solid var(--line); background: var(--card-solid); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; padding: 0 .4rem; font-weight: 800; font-size: .85rem; }
+.ts-btn.on { border-color: var(--purple); box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 30%, transparent); }
+.ts-btn.wide { padding: 0 .8rem; }
+.ts-btn.font { font-size: 1.3rem; font-weight: 400; }
+.ts-dot { display: block; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line); }
+.ts-sep { width: 2px; height: 32px; background: var(--line); border-radius: 2px; }
+.btn.dots.active { background: var(--purple); color: #fff; }
 /* phones: the memory meter only shows up when there is something to tell */
 @media (max-width: 720px) { .floating-meter:has(.mem-ok) { display: none; } }

@@ -1,3 +1,4 @@
+import { isKeyboardProxy } from "../util";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import { useT } from "../i18n";
@@ -22,7 +23,7 @@ export function Modal({ title, children, onClose, wide, actions }: { title: stri
     ref.current?.querySelector<HTMLElement>("input, textarea, select, button:not(.x)")?.focus();
     const key = (e: KeyboardEvent) => { if (e.key === "Escape" && onClose) onClose(); };
     addEventListener("keydown", key);
-    return () => { removeEventListener("keydown", key); prev?.focus?.(); };
+    return () => { removeEventListener("keydown", key); if (!isKeyboardProxy(prev)) prev?.focus?.(); };
   }, []);
   return (
     <div className="scrim" onPointerDown={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>

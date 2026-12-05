@@ -281,3 +281,4 @@ O jedno dozadu
 O jedno dopředu
 Přesunout
 Vzhled
+Přerušovaná

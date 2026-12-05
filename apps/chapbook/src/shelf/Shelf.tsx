@@ -139,6 +139,7 @@ function NewBook({ onClose, onCreated }: { onClose: () => void; onCreated: (id: 
     try { await putBookDoc(doc); } catch { setBusy(false); return; }
     // ask the browser to keep our storage, but never wait for it: some browsers show a prompt or take seconds
     navigator.storage?.persist?.().catch(() => {});
+    (document.activeElement as HTMLElement | null)?.blur?.();   // the name is done: put the keyboard away
     onCreated(doc.book.id);
   };
   return (

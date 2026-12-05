@@ -279,3 +279,4 @@ Taimmaiseksi
 Yksi taakse
 Päällimmäiseksi
 Yksi eteen
+Siirrä

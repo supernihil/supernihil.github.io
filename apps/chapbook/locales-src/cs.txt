@@ -279,3 +279,4 @@ Zpět
 O jedno dozadu
 Úplně dopředu
 O jedno dopředu
+Přesunout

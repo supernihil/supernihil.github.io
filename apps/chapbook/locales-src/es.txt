@@ -279,3 +279,4 @@ Al fondo
 Uno atrás
 Al frente
 Uno adelante
+Mover

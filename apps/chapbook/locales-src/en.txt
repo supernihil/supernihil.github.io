@@ -279,3 +279,4 @@ z.back=To the back
 z.down=Back one
 z.front=To the front
 z.up=Forward one
+sel.move=Move

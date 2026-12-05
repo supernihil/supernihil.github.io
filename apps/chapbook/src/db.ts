@@ -58,7 +58,7 @@ export async function saveDiff(prev: BookDoc | null, next: BookDoc) {
   await tx.done;
 }
 
-export async function putBookDoc(doc: BookDoc) { await saveDiff(null, doc); }
+export async function putBookDoc(doc: BookDoc) { await saveDiff(null, { ...doc, book: { ...doc.book, bytes: doc.book.bytes || contentBytes(doc) } }); }
 
 export async function touchBook(id: string, patch: Partial<Book>) {
   const d = await db();
@@ -76,7 +76,13 @@ export async function deleteBook(id: string) {
   await tx.done;
 }
 
-// Remove assets that no block, background or cover refers to any more; returns the book's asset bytes.
+// The words, drawings and layout of a book (everything except photos and sounds), in bytes.
+export function contentBytes(doc: BookDoc) {
+  return new Blob([JSON.stringify(doc.pages), JSON.stringify(doc.blocks)]).size;
+}
+
+// Remove assets that no block, background or cover refers to any more; returns the book's size in bytes
+// (its photos and sounds plus its text, drawings and layout).
 export async function gcAssets(doc: BookDoc) {
   const used = new Set<string>();
   for (const b of doc.blocks) if (b.contentJson.assetId) used.add(b.contentJson.assetId);
@@ -87,7 +93,7 @@ export async function gcAssets(doc: BookDoc) {
     if (used.has(a.id)) bytes += a.bytes;
     else await d.delete("assets", a.id);
   }
-  return bytes;
+  return bytes + contentBytes(doc);
 }
 
 export async function getSetting<T>(key: string): Promise<T | undefined> {

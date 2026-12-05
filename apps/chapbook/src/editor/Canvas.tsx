@@ -6,6 +6,7 @@ import { moveEdge, panelAt, panelRect, sharedEdges, type Edge } from "../comic";
 import { strokeHit, strokePath } from "../pen";
 import type { Block, Page, Stroke } from "../types";
 import { clamp } from "../util";
+import { Icon } from "../ui/Icon";
 import { BlockBody, PanelFrame, backgroundStyle, blockStyle, useAssetUrl, setCaretTarget } from "./PageView";
 import { commitStroke, expandGroups, reparent } from "./ops";
 import type { BookStore } from "./store";
@@ -173,6 +174,10 @@ export function Canvas(p: Props) {
       const b = byId(id)!;
       if (h === "rot") op.current = { kind: "rotate", id, orig: b, center: { x: b.x + b.w / 2, y: b.y + b.h / 2 } };
       else if (h === "tail") op.current = { kind: "tail", id, orig: b };
+      else if (h === "move") {
+        const movable = expandGroups(blocks, [id]).map(byId).filter((x): x is Block => !!x && !x.styleJson.locked);
+        op.current = { kind: "drag", start: pt, orig: new Map(movable.map((x) => [x.id, x])), moved: false, pid: e.pointerId };
+      }
       else op.current = { kind: "resize", handle: h as "se" | "e" | "s", id, orig: b, start: pt };
       return;
     }
@@ -408,8 +413,10 @@ export function Canvas(p: Props) {
           {/* selection outlines and handles (drawn above everything, in page units) */}
           {selection.map(byId).filter((b): b is Block => !!b).map((b) => (
             <div key={`s-${b.id}`} className="sel-box" style={{ ...blockStyle(b), zIndex: 10000, outlineWidth: 3 / scale, outlineOffset: 2 / scale }}>
-              {single?.id === b.id && !b.styleJson.locked && p.editing !== b.id && (
+              {single?.id === b.id && !b.styleJson.locked && (
                 <>
+                  {/* a grip to move the thing; always there, also while typing in it */}
+                  <span data-handle="move" data-id={b.id} className="handle move" title={t("sel.move")} style={{ width: hs * 1.3, height: hs * 1.3, left: -hs * 1.5, top: -hs * 1.5 }}><Icon name="move" size={Math.round(hs * 0.8)} /></span>
                   <span data-handle="se" data-id={b.id} className="handle" style={{ width: hs, height: hs, right: -hs / 2, bottom: -hs / 2 }} />
                   {b.type !== "image" && b.type !== "audio" && b.type !== "pen" && <span data-handle="e" data-id={b.id} className="handle side" style={{ width: hs * 0.7, height: hs * 1.2, right: -hs * 0.35, top: `calc(50% - ${hs * 0.6}px)` }} />}
                   {b.type !== "image" && b.type !== "audio" && b.type !== "pen" && b.type !== "text" && <span data-handle="s" data-id={b.id} className="handle side" style={{ width: hs * 1.2, height: hs * 0.7, bottom: -hs * 0.35, left: `calc(50% - ${hs * 0.6}px)` }} />}

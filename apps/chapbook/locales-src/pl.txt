@@ -279,3 +279,4 @@ Na sam spód
 Jeden w dół
 Na sam wierzch
 Jeden w górę
+Przesuń

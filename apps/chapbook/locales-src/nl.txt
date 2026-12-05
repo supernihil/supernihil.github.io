@@ -279,3 +279,4 @@ Helemaal naar achter
 Eén naar achter
 Helemaal naar voren
 Eén naar voren
+Verplaatsen

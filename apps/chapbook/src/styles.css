@@ -207,6 +207,8 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 .handle { position: absolute; pointer-events: auto; border-radius: 50%; background: #fff; border: 3px solid var(--purple); box-shadow: 0 2px 6px rgba(0,0,0,.25); cursor: nwse-resize; touch-action: none; }
 .handle.side { border-radius: 10px; cursor: ew-resize; }
 .handle.rot { background: var(--purple); cursor: grab; }
+.handle.move { display: grid; place-items: center; background: var(--purple); color: #fff; border-color: #fff; cursor: move; }
+.handle.move svg { pointer-events: none; }
 .handle.tail { background: var(--yellow); border-color: var(--ink); cursor: move; }
 .edge-handle { position: absolute; background: var(--pink); border: 3px solid #fff; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.3); touch-action: none; cursor: grab; }
 .guide { position: absolute; background: var(--pink); z-index: 10003; pointer-events: none; }
@@ -299,6 +301,7 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 @media (prefers-reduced-motion: reduce) { .page-step.add { animation: none; } }
 @media (min-width: 900px) and (min-height: 560px) { .workspace.has-sheet .page-step.next { right: calc(384px + .6rem); } }
 .typing-pill .btn { min-height: 40px; }
+.cover-badge { position: absolute; z-index: 4; top: .8rem; right: calc(.8rem + var(--safe-r)); padding: .35rem .9rem; border-radius: 999px; background: var(--yellow); color: #2b2140; font-weight: 900; box-shadow: 0 3px 0 color-mix(in srgb, var(--yellow) 60%, #000); pointer-events: none; }
 /* while typing, let the finger move the caret and drag the selection handles like in any text field */
 .workspace.typing .stage, .workspace.typing .page-surface.editing { touch-action: manipulation; }
 

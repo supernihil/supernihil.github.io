@@ -196,6 +196,7 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
       <div className={`workspace ${sheet || showBlockSheet || showPanelSheet ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
         <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize}
           selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); if (id) setSheet(null); }} multi={multi} />
+        {page.index < 0 && <div className="cover-badge" aria-hidden>📕 {t("page.cover")}</div>}
         {busy && <div className="busy-pill" role="status"><span className="spinner" /> {busy}</div>}
         {editing && <div className="mode-pill typing-pill">{t("text.edit")} <button className="btn small tone-green" onClick={() => { setEditing(null); (document.activeElement as HTMLElement | null)?.blur?.(); }}>{t("done")}</button></div>}
         {!editing && tool === "select" && (() => {

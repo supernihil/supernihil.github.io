@@ -279,3 +279,4 @@ Skroz straga
 Jedno natrag
 Skroz naprijed
 Jedno naprijed
+Pomakni

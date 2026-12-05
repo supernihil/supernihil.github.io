@@ -279,3 +279,4 @@ In fondo
 Uno indietro
 Davanti a tutto
 Uno avanti
+Sposta

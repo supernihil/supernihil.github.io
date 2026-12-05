@@ -279,3 +279,4 @@ Längst bak
 Ett steg bak
 Längst fram
 Ett steg fram
+Flytta

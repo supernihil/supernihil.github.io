@@ -279,3 +279,4 @@ Razveljavi
 Eno nazaj
 Čisto spredaj
 Eno naprej
+Premakni

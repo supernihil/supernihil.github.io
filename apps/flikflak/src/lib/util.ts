@@ -28,7 +28,7 @@ export const isStandalone = () => matchMedia("(display-mode: standalone)").match
 export async function shareOrDownload(file: File) {
   const nav: any = navigator;
   if (nav.canShare?.({ files: [file] })) {
-    try { await nav.share({ files: [file], title: file.name }); return "shared"; } catch (e: any) { if (e?.name === "AbortError") return "cancelled"; }
+    try { await nav.share({ files: [file], title: file.name }); return "shared"; } catch (e: any) { if (e?.name === "AbortError") return "cancelled"; console.warn("[flikflak] share failed, downloading instead:", e); }
   }
   download(file, file.name);
   return "downloaded";

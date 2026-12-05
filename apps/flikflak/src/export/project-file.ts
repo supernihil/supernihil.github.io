@@ -16,7 +16,8 @@ export async function exportProjectZip(pid: string) {
   const path = await projectZipIn(pid, JSON.stringify({ format: "stap/1", project: state }), JSON.stringify(records));
   const f = await readFile(path);
   if (!f) throw new Error("zip missing");
-  await shareOrDownload(new File([f], `${slug(state.name)}.flikflak.zip`, { type: "application/zip" }));
+  // copy into memory first: the OPFS file is removed below, and a download reads it later
+  await shareOrDownload(new File([await f.arrayBuffer()], `${slug(state.name)}.flikflak.zip`, { type: "application/zip" }));
   await storage.remove(path);
 }
 

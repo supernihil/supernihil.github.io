@@ -42,7 +42,8 @@ export async function runExport(p: Project, format: Format, height: number, prog
   if (!f) throw new Error("export missing");
   const ext = path.split(".").pop()!;
   const type = { mp4: "video/mp4", webm: "video/webm", gif: "image/gif", zip: "application/zip", pdf: "application/pdf" }[ext] || "application/octet-stream";
-  return new File([f], `${p.name}.${ext}`, { type });
+  // a copy in memory: the OPFS file is only a reference, and the export folder is cleaned up right after
+  return new File([await f.arrayBuffer()], `${p.name}.${ext}`, { type });
 }
 
 export const cancelExport = (format: Format, height: number) => w().call("cancel", [jobId(format, height)]);

@@ -193,6 +193,27 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   });
   check("GPU blends match CPU reference (±2/255)", parity.worst <= 2, `worst ${parity.worst.toFixed(2)} ${parity.where}`);
 
+  // the real buttons: Make the film, then the player plays it and Share / save hands over a file.
+  // (The export folder is cleaned up as soon as the film is shown; the film must not go with it.)
+  await p.click(`.mode:has-text("Save")`);
+  await p.click(`.format:has-text("Video")`);
+  await p.click("text=Make the film");
+  await p.waitForSelector(".result-video", { timeout: 120000 });
+  await p.waitForTimeout(1500); // the clean-up runs right after
+  const plays = await p.evaluate(() => new Promise((res) => {
+    const v = document.querySelector(".result-video");
+    const done = (ok) => res(ok && v.duration > 0 ? v.duration : 0);
+    if (v.readyState >= 1) return done(true);
+    v.addEventListener("loadedmetadata", () => done(true), { once: true });
+    v.addEventListener("error", () => done(false), { once: true });
+    v.load();
+    setTimeout(() => done(false), 8000);
+  }));
+  check("made film plays in the page", plays > 0, plays ? `${plays.toFixed(2)} s` : "player could not load it");
+  const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 10000 }).catch(() => null), p.click("text=Share / save")]);
+  const saved = dl ? fs.statSync(await dl.path()).size : 0;
+  check("Share / save gives the film", saved > 1000, dl ? `${dl.suggestedFilename()} ${Math.round(saved / 1024)} KB` : "nothing came out");
+
   const drew = infos.find((t) => t.includes("drawing with")) || "";
   check(`draws with ${want2d ? "the 2D canvas" : "WebGL2"}`, want2d ? drew.includes("2D") : drew.includes("WebGL2"), drew.replace("[flikflak] ", ""));
   check("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));

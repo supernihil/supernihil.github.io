@@ -288,11 +288,27 @@ h4 { margin: 1rem 0 .3rem; font-size: 1rem; text-transform: uppercase; letter-sp
 }
 @media (prefers-reduced-motion: reduce) { .workspace .stage { transition: none; } }
 
+/* big round buttons on the sides of the page: go to the next page, or add one when this is the last */
+.page-step { position: absolute; top: 50%; translate: 0 -50%; z-index: 4; width: 60px; height: 60px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--card-solid); color: var(--purple); box-shadow: 0 4px 0 var(--line), 0 6px 18px rgba(43,33,64,.18); touch-action: manipulation; }
+.page-step:active { translate: 0 calc(-50% + 3px); box-shadow: 0 1px 0 var(--line); }
+.page-step.prev { left: calc(.6rem + var(--safe-l)); }
+.page-step.next { right: calc(.6rem + var(--safe-r)); }
+.page-step.add { background: var(--pink); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--pink) 60%, #000), 0 6px 18px rgba(255,95,162,.35); animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 80%, 100% { scale: 1; } 88% { scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) { .page-step.add { animation: none; } }
+@media (min-width: 900px) and (min-height: 560px) { .workspace.has-sheet .page-step.next { right: calc(384px + .6rem); } }
+.typing-pill .btn { min-height: 40px; }
+
 /* phones and portrait tablets: sheets come up from the bottom, so the page moves up above them */
 @media (max-width: 899px), (max-height: 559px) {
   .sheet { max-height: 42dvh; }
   .workspace.has-sheet .stage { bottom: max(0px, calc(42dvh - 104px)); }
   .page-actions { bottom: calc(96px + var(--safe-b) + 42dvh + .4rem); }
+  /* while typing the keyboard needs the space: the style sheet steps aside (it comes back on Done) */
+  .editor:has(.workspace.typing) .sheet { display: none; }
+  .workspace.typing .stage { bottom: 0; }
+  .page-step { width: 52px; height: 52px; }
 }
 
 @media (max-width: 720px) {

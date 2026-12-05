@@ -64,6 +64,55 @@ export function Canvas(p: Props) {
     return () => ro.disconnect();
   }, [W, H]);
   useEffect(() => { setZoom(1); setPan({ x: 0, y: 0 }); penSession.current = null; }, [page.id]);
+
+  // Typing: on-screen keyboards cover the bottom of the screen. Zoom in until the text is big enough to read
+  // and move the page so the caret stays inside what is still visible; put the view back afterwards.
+  const beforeTyping = useRef<{ zoom: number; pan: { x: number; y: number } } | null>(null);
+  const fitRef = useRef(fit); fitRef.current = fit;
+  const zoomRef = useRef(zoom); zoomRef.current = zoom;
+  useEffect(() => {
+    if (!p.editing) {
+      if (beforeTyping.current) { setZoom(beforeTyping.current.zoom); setPan(beforeTyping.current.pan); beforeTyping.current = null; }
+      if (window.scrollY || window.scrollX) window.scrollTo(0, 0);   // iOS may have scrolled the page for the keyboard
+      return;
+    }
+    const b = blocks.find((x) => x.id === p.editing);
+    if (!b) return;
+    if (!beforeTyping.current) beforeTyping.current = { zoom, pan };
+    const fontPx = (b.styleJson.size || 32) * fitRef.current * zoomRef.current;
+    if (fontPx < 18) setZoom(Math.min(4, (18 / ((b.styleJson.size || 32) * fitRef.current))));
+    let raf = 0;
+    const follow = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = document.querySelector<HTMLElement>(".text-edit");
+        if (!el) return;
+        const vv = window.visualViewport;
+        // getBoundingClientRect and visualViewport.offsetTop are both relative to the layout viewport
+        const vTop = (vv?.offsetTop ?? 0) + 64, vBottom = (vv ? vv.offsetTop + vv.height : innerHeight) - 24;
+        const vLeft = (vv?.offsetLeft ?? 0) + 12, vRight = (vv ? vv.offsetLeft + vv.width : innerWidth) - 12;
+        const line = (b.styleJson.size || 32) * 1.3 * fitRef.current * zoomRef.current;
+        let r: DOMRect | null = null;
+        const sel = getSelection();
+        if (sel?.rangeCount && el.contains(sel.anchorNode)) { const rr = sel.getRangeAt(0).getBoundingClientRect(); if (rr.height) r = rr; }
+        if (!r) { const er = el.getBoundingClientRect(); r = new DOMRect(er.left, Math.max(er.top, er.bottom - line), er.width, Math.min(er.height, line)); }
+        let dx = 0, dy = 0;
+        if (r.bottom > vBottom) dy = vBottom - r.bottom; else if (r.top < vTop) dy = vTop - r.top;
+        if (r.right > vRight) dx = vRight - r.right; else if (r.left < vLeft) dx = vLeft - r.left;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) setPan((q) => ({ x: q.x + dx, y: q.y + dy }));
+      });
+    };
+    follow();
+    const timers = [150, 400, 800].map((ms) => setTimeout(follow, ms));   // keyboards slide in over a few hundred ms
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", follow); vv?.addEventListener("scroll", follow);
+    document.addEventListener("selectionchange", follow);
+    return () => {
+      cancelAnimationFrame(raf); timers.forEach(clearTimeout);
+      vv?.removeEventListener("resize", follow); vv?.removeEventListener("scroll", follow);
+      document.removeEventListener("selectionchange", follow);
+    };
+  }, [p.editing]);
   useEffect(() => { penSession.current = null; }, [tool, p.penColor, p.penSize]);
 
   const toPage = (cx: number, cy: number) => {

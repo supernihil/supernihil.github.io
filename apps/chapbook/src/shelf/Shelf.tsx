@@ -133,18 +133,22 @@ function NewBook({ onClose, onCreated }: { onClose: () => void; onCreated: (id: 
   const [grid, setGrid] = useState<GridPreset>("4");
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState(() => { try { return localStorage.getItem("chapbook.author") || ""; } catch { return ""; } });
-  const [pages, setPages] = useState(5);
+  const [busy, setBusy] = useState(false);
   const pick = (k: Kind) => { setKind(k); setAspect(KINDS.find((x) => x.kind === k)!.aspect); };
+  // a book starts with a cover and one page; more pages are added with + in the editor
   const create = async () => {
-    const doc = createBook({ title: title.trim() || t("book.untitled"), author: author.trim(), language: currentLanguage(), kind, aspect, grid, pages });
+    if (busy) return;
+    setBusy(true);
+    const doc = createBook({ title: title.trim() || t("book.untitled"), author: author.trim(), language: currentLanguage(), kind, aspect, grid, pages: 1 });
     try { localStorage.setItem("chapbook.author", author.trim()); } catch {}
-    await putBookDoc(doc);
-    try { await navigator.storage?.persist?.(); } catch {}
+    try { await putBookDoc(doc); } catch { setBusy(false); return; }
+    // ask the browser to keep our storage, but never wait for it: some browsers show a prompt or take seconds
+    navigator.storage?.persist?.().catch(() => {});
     onCreated(doc.book.id);
   };
   return (
     <Modal title={t("new.heading")} onClose={onClose} wide
-      actions={<><Btn label={t("cancel")} onClick={onClose} /><Btn icon="sparkle" label={t("new.create")} tone="pink" onClick={create} /></>}>
+      actions={<><Btn label={t("cancel")} onClick={onClose} /><Btn icon="sparkle" label={t("new.create")} tone="pink" onClick={create} disabled={busy} /></>}>
       <h4>{t("new.kind")}</h4>
       <div className="kind-picker">
         {KINDS.map((k) => (
@@ -176,12 +180,6 @@ function NewBook({ onClose, onCreated }: { onClose: () => void; onCreated: (id: 
           </div>
         </>
       )}
-      <Row>
-        <span className="sort-label">{t("new.pages")}</span>
-        <Btn small label="−" onClick={() => setPages(Math.max(1, pages - 1))} />
-        <b className="count">{pages}</b>
-        <Btn small label="+" onClick={() => setPages(Math.min(60, pages + 1))} />
-      </Row>
       <p className="hint"><Icon name="info" size={16} /> {t("new.privacy")}</p>
     </Modal>
   );

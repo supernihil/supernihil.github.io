@@ -193,10 +193,21 @@ export function Editor({ store, onClose, onRead, onExport, onNav, toast }: {
         <Btn icon="save" label={t("book.export")} onClick={onExport} tone="blue" />
       </header>
 
-      <div className={`workspace ${sheet || showBlockSheet || showPanelSheet ? "has-sheet" : ""}`}>
+      <div className={`workspace ${sheet || showBlockSheet || showPanelSheet ? "has-sheet" : ""} ${editing ? "typing" : ""}`}>
         <Canvas store={store} page={page} blocks={blocks} W={W} H={H} tool={tool} penColor={penColor} penSize={penSize}
           selection={selected} setSelection={select} editing={editing} setEditing={setEditing} panel={panel} setPanel={(id) => { setPanel(id); if (id) setSheet(null); }} multi={multi} />
         {busy && <div className="busy-pill" role="status"><span className="spinner" /> {busy}</div>}
+        {editing && <div className="mode-pill typing-pill">{t("text.edit")} <button className="btn small tone-green" onClick={() => { setEditing(null); (document.activeElement as HTMLElement | null)?.blur?.(); }}>{t("done")}</button></div>}
+        {!editing && tool === "select" && (() => {
+          const order = [...pages].sort((a, b) => a.index - b.index), i = order.findIndex((x) => x.id === page.id);
+          const prev = order[i - 1], next = order[i + 1];
+          return <>
+            {prev && <button className="page-step prev" onClick={() => go(prev.id)} aria-label={t("reader.prev")}><Icon name="back" size={30} /></button>}
+            <button className={`page-step next ${next ? "" : "add"}`} onClick={() => (next ? go(next.id) : addPage())} aria-label={next ? t("reader.next") : t("page.add")}>
+              <Icon name={next ? "next" : "plus"} size={34} />
+            </button>
+          </>;
+        })()}
         {tool !== "select" && <div className="mode-pill">{tool === "pen" ? t("pen.drawing") : t("pen.erasing")} <button className="btn small" onClick={() => { setTool("select"); setSheet(null); }}>{t("done")}</button></div>}
       </div>
 

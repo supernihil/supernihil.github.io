@@ -23,7 +23,7 @@ execFileSync("ffmpeg", ["-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=siz
   });
   const p = await ctx.newPage();
   await p.goto(URL);
-  await p.click("text=Ny film"); await p.fill(".modal input", "Foo"); await p.keyboard.press("Enter");
+  await p.click(".cta"); await p.fill(".modal input", "Foo"); await p.keyboard.press("Enter");
   await p.click("text=Giv adgang til kameraet"); await p.waitForTimeout(1200);
   for (let i = 0; i < 8; i++) { await p.click(".shutter"); await p.waitForTimeout(250); }
   let bad = 0;

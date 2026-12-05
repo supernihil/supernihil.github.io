@@ -26,7 +26,7 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await p.goto(URL);
-  await p.click("text=New film");
+  await p.click(".cta");
   await p.fill(".modal input", "Tall");
   await p.keyboard.press("Enter");
   await p.click("text=Allow the camera");

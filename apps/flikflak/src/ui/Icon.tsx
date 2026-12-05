@@ -20,6 +20,7 @@ const P: Record<string, string> = {
   pause: "M7 5h3v14H7zM14 5h3v14h-3z",
   stop: "M7 7h10v10H7z",
   plus: "M12 5v14M5 12h14",
+  help: "M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4.2M12 17v.6",
   minus: "M5 12h14",
   trash: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13",
   copy: "M8 8h11v12H8zM5 16V4h11",

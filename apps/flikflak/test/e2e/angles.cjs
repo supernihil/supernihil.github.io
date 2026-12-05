@@ -14,7 +14,7 @@ const URL = process.argv[2] || "http://localhost:4174/tools/flikflak/";
   const ok = (c, what) => { console.log(`${c ? "✓" : "✗"} ${what}`); if (!c) fails++; };
 
   await p.goto(URL);
-  await p.click("text=Ny film"); await p.fill(".modal input", "Vinkler"); await p.keyboard.press("Enter");
+  await p.click(".cta"); await p.fill(".modal input", "Vinkler"); await p.keyboard.press("Enter");
   await p.click("text=Giv adgang til kameraet"); await p.waitForTimeout(1200);
   await p.click('[aria-label="Indstillinger"]');
   ok(await p.isVisible("text=Kameraer"), "the settings list the cameras");

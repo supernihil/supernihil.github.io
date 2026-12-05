@@ -33,7 +33,7 @@ const frames = (p) => p.evaluate(async () => (await window.__flikflak.store()).u
   const watch = (pg) => { pg.on("pageerror", (e) => errors.push(e.message)); pg.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); };
   watch(p);
   await p.goto(URL);
-  await p.click("text=New film");
+  await p.click(".cta");
   await p.fill(".modal input", "Lyd");
   await p.keyboard.press("Enter");
   await p.waitForSelector("text=Allow the camera");
@@ -72,7 +72,7 @@ const frames = (p) => p.evaluate(async () => (await window.__flikflak.store()).u
     p = ctx.pages()[0] || (await ctx.newPage());
     watch(p);
     await p.goto(URL);
-    await p.click("text=New film");
+    await p.click(".cta");
     await p.fill(".modal input", "AI");
     await p.keyboard.press("Enter");
     await p.click("text=Allow the camera");

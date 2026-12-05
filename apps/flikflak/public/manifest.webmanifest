@@ -7,8 +7,8 @@
   "scope": "/tools/flikflak/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff6ec",
-  "theme_color": "#ff7a3d",
+  "background_color": "#f8efdf",
+  "theme_color": "#2a55d6",
   "lang": "da",
   "categories": ["entertainment", "photo", "education", "kids"],
   "icons": [

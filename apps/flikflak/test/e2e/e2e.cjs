@@ -33,7 +33,7 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); else infos.push(m.text()); });
 
   await p.goto(URL);
-  await p.waitForSelector("text=New film");
+  await p.waitForSelector(".cta");
   check("cross-origin isolated", await p.evaluate(() => crossOriginIsolated));
   // ?render=2d forces the fallback compositor (machines where WebGL2 is missing or broken)
   const want2d = URL.includes("render=2d");
@@ -44,12 +44,12 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "✓" : "✗"} ${
   await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 });
   await ctx.setOffline(true);
   await p.reload();
-  const offlineOk = await p.waitForSelector("text=New film", { timeout: 8000 }).then(() => true, () => false);
+  const offlineOk = await p.waitForSelector(".cta", { timeout: 8000 }).then(() => true, () => false);
   check("loads offline", offlineOk);
   await ctx.setOffline(false);
 
   // a new film asks only for its name
-  await p.click("text=New film");
+  await p.click(".cta");
   await p.fill(".modal input", "E2E");
   await p.keyboard.press("Enter");
   await p.waitForSelector("text=Allow the camera");

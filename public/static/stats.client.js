@@ -31,10 +31,10 @@ async function load(days) {
     if(!res.ok)throw new Error("Stats unavailable ("+res.status+")");
     const d=await res.json();
     $("vs-views").textContent=fmt(d.totals?.views);$("vs-visitors").textContent=fmt(d.totals?.visitors);
-    $("vs-pages").textContent=fmt(d.paths?.length);$("vs-countries").textContent=fmt(d.countries?.length);
+    $("vs-pages").textContent=fmt(d.totals?.pages);$("vs-countries").textContent=fmt(d.countries?.length);
     timeline(d.days||[],days);
     bars("vs-paths",d.paths);bars("vs-refs",d.refs);bars("vs-countries-list",d.countries);
-    bars("vs-browsers",d.browsers);bars("vs-systems",d.systems);bars("vs-colos",d.colos);bars("vs-protocols",d.protocols);
+    bars("vs-browsers",d.browsers);bars("vs-systems",d.systems);bars("vs-colos",d.colos);bars("vs-protocols",d.protocols);bars("vs-languages",d.languages);
     const dev=$("vs-devices");dev.innerHTML=(d.devices||[]).length?d.devices.map(x=>'<span>'+esc(x.k)+': '+fmt(x.n)+'</span>').join(""):'<span class="vs-empty">No data yet.</span>';
     hours(d.hours||[]);
     $("vs-status").textContent="Showing "+d.since+" to "+d.until+" · "+days+" days";

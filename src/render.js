@@ -227,7 +227,7 @@ export function renderInfo(c) {
     ghost: true,
     jsonld: { "@context": "https://schema.org", "@type": "AboutPage", name: "About Supernihil", url: ORIGIN + "/info", about: PERSON },
     body: `<div class="info">
-  <div class="info-text" data-ghost>${(c.pages.info || "").replace(/<h2>([\s\S]*?)<\/h2>/g, "<h2><span>$1</span></h2>").replace(/<a href="mailto:[^"]*">contact →<\/a>/i, '<a href="#contact-form">contact →</a>')}</div>
+  <div class="info-text" data-ghost>${(c.pages.info || "").replace(/<h2>([\s\S]*?)<\/h2>/g, "<h2><span>$1</span></h2>").replace(/<a href="mailto:[^"]*">contact →<\/a>/i, '<a href="#contact-form">contact →</a>')
   <section class="contact-box" id="contact-form" aria-labelledby="contact-title">
     <h2 id="contact-title"><span>Contact</span></h2>
     <form class="nl-form contact-form" method="post" action="/api/contact" autocomplete="on">
@@ -256,6 +256,7 @@ export function renderInfo(c) {
     btn.disabled = false;
   });
   </script>
+  </div>
   <aside class="archive">
     <h2><span>The archive</span></h2>
     <div class="archive-numbers">

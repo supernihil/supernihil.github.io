@@ -476,7 +476,7 @@ export function renderTools(c) {
   const tools = c.works.filter((w) => w.tool && (TOOL_UI[w.tool] || APP_TOOLS.has(w.tool)));
   const cards = tools.map((w) => `
   <div class="work-item tool-item" style="--tilt:${tilt(w.slug)}deg">
-    <a href="/tools/${enc(w.tool)}${APP_TOOLS.has(w.tool) ? "/" : ""}">
+    <a href="/works/${enc(w.slug)}">
       ${stillImg(w, { cls: "grid-thumb", alt: w.title })}
       <div class="work-info">
         <span class="work-title">${esc(w.title)}</span>

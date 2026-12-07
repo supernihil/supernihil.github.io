@@ -24,6 +24,7 @@ export function App() {
   }, []);
   // a new version is picked up on the film list, never in the middle of shooting
   useEffect(() => { if (!r) reloadIfUpdated(); }, [r]);
+  useEffect(() => { const onUpdate = () => { if (!route()) reloadIfUpdated(); }; addEventListener("flikflak:update-ready", onUpdate); return () => removeEventListener("flikflak:update-ready", onUpdate); }, []);
   return (
     <div className="app">
       {pid ? <Studio key={pid} pid={pid} /> : r && "cam" in r ? <CameraScreen code={r.cam} /> : <Home />}

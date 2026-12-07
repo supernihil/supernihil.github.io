@@ -54,6 +54,16 @@ export default {
 
     if (url.hostname.startsWith("www.")) return redirect(`${ORIGIN}${url.pathname}${url.search}`);
     if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, url, path);
+    if (path === "/api/stats") {
+      if (request.method !== "GET") return new Response(null, { status: 405, headers: { allow: "GET" } });
+      const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days")) || 30));
+      const data = await env.STATS.get(env.STATS.idFromName("global")).report(days);
+      return new Response(JSON.stringify(data), { headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300, stale-while-revalidate=900",
+        "x-content-type-options": "nosniff"
+      } });
+    }
     if (path === "/api/subscribe" && request.method === "POST") return handleSubscribe(request, env, ctx);
     if (path.startsWith("/api/newsletter/")) return handleIssueApi(request, env, path);
     if (path.startsWith("/newsletter/issue/")) return (await serveIssue(request, env, path.slice(18))) || new Response("not found", { status: 404 });
@@ -302,7 +312,12 @@ async function track(request, env, url) {
     ref,
     country: request.cf?.country || "",
     device: /mobile|android|iphone|ipad/i.test(ua) ? "mobile" : "desktop",
-    lang: "en",
+    lang: (request.headers.get("accept-language") || "und").split(",")[0].slice(0, 16),
     visitor,
+    hour: new Date().getUTCHours(),
+    browser: /Edg\\//.test(ua) ? "Edge" : /OPR\\//.test(ua) ? "Opera" : /Firefox\\//.test(ua) ? "Firefox" : /CriOS\\//.test(ua) ? "Chrome iOS" : /Chrome\\//.test(ua) ? "Chrome" : /Safari\\//.test(ua) ? "Safari" : /MSIE|Trident/.test(ua) ? "Internet Explorer" : "Other",
+    os: /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Other",
+    colo: request.cf?.colo || "",
+    protocol: request.cf?.httpProtocol || ""
   });
 }

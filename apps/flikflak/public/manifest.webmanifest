@@ -10,15 +10,49 @@
   "background_color": "#f8efdf",
   "theme_color": "#2a55d6",
   "lang": "da",
-  "categories": ["entertainment", "photo", "education", "kids"],
+  "categories": [
+    "entertainment",
+    "photo",
+    "education",
+    "kids"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ],
   "screenshots": [
-    { "src": "screens/phone.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Shooting with onion skin" },
-    { "src": "screens/tablet.png", "sizes": "2048x1536", "type": "image/png", "form_factor": "wide", "label": "Cut-out figure on a new backdrop" }
+    {
+      "src": "screens/install-phone.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "FlikFlak on a phone"
+    },
+    {
+      "src": "screens/install-tablet.jpg",
+      "sizes": "1280x900",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "FlikFlak on a tablet"
+    }
   ]
 }

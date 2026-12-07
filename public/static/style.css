@@ -2086,3 +2086,12 @@ a.punch:hover {
   .vs-panel { padding:.75rem; }
   .vs-bar-row { grid-template-columns:minmax(0,1fr) minmax(35px,1fr) auto; gap:.4rem; }
 }
+
+
+/* Info page contact form */
+.contact-box { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line, #888); }
+.contact-form { display: grid; gap: .65rem; }
+.contact-form input:not([type="hidden"]), .contact-form textarea { box-sizing: border-box; width: 100%; max-width: 100%; }
+.contact-form textarea { min-height: 9rem; resize: vertical; font: inherit; }
+.contact-form .nl-row { margin-top: .35rem; }
+.contact-form .nl-msg { min-height: 1.4em; }

@@ -9,6 +9,57 @@ export { Stats } from "./stats.js";
 export { Store } from "./content.js";
 
 const ORIGIN = "https://supernihil.party";
+const CONTACT_TO = "johannes.valbjorn@gmail.com";
+const CONTACT_FROM = "contact@mail.supernihil.party";
+
+async function handleContact(request, env) {
+  const json = (body, status = 200) => new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
+  if (request.headers.get("origin") !== ORIGIN) return json({ ok: false, message: "Invalid request." }, 403);
+  const size = Number(request.headers.get("content-length") || 0);
+  if (size > 8000) return json({ ok: false, message: "Message is too large." }, 413);
+  let form;
+  try { form = await request.formData(); }
+  catch { return json({ ok: false, message: "Please complete the form and try again." }, 400); }
+
+  // Quietly discard bots that fill the hidden honeypot.
+  if (String(form.get("website") || "").trim()) return json({ ok: true });
+
+  const name = String(form.get("name") || "").trim();
+  const email = String(form.get("email") || "").trim();
+  const message = String(form.get("message") || "").trim();
+  if (!name || name.length > 100 || email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !message || message.length > 5000) {
+    return json({ ok: false, message: "Please check your name, email and message." }, 400);
+  }
+
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if (!(await store(env).signupAllowed(ip))) {
+    return json({ ok: false, message: "Too many messages. Please try again later." }, 429);
+  }
+
+  try {
+    await env.CONTACT_EMAIL.send({
+      to: CONTACT_TO,
+      from: CONTACT_FROM,
+      replyTo: { email, name },
+      subject: "New message via supernihil.party",
+      text: "New message from " + name + " <" + email + ">\n\n" + message + "\n\nSent from https://supernihil.party/info",
+    });
+    return json({ ok: true });
+  } catch (error) {
+    console.error("contact email failed", error?.code || "send_error");
+    return json({ ok: false, message: "The message could not be sent right now. Please try again later." }, 502);
+  }
+}
+
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|curl|wget|python|httpclient|headless|lighthouse|monitor/i;
 const TYPES = { gif: "image/gif", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", svg: "image/svg+xml", mp4: "video/mp4" };
 
@@ -64,6 +115,7 @@ export default {
         "x-content-type-options": "nosniff"
       } });
     }
+    if (path === "/api/contact") return request.method === "POST" ? handleContact(request, env) : new Response(null, { status: 405, headers: { allow: "POST" } });
     if (path === "/api/subscribe" && request.method === "POST") return handleSubscribe(request, env, ctx);
     if (path.startsWith("/api/newsletter/")) return handleIssueApi(request, env, path);
     if (path.startsWith("/newsletter/issue/")) return (await serveIssue(request, env, path.slice(18))) || new Response("not found", { status: 404 });

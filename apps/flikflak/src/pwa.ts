@@ -18,7 +18,6 @@ export function registerSW() {
     addEventListener("pageshow", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     addEventListener("online", () => reg.update().catch(() => {}));
     window.setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
-    addEventListener("pageshow", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
   }).catch(() => {});
 }
 // switch to the new version, but only when nothing is open (the shelf), so no work is interrupted

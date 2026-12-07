@@ -3,6 +3,9 @@ title: obama says america
 date: 2018-07-31
 category: video
 type: static
+cover: /assets/screenshots/obama-says-america.jpg
+thumbnail: /assets/thumbnails/obama-says-america.thumb.jpg
+aspect_ratio: 1.579
 video_url: https://youtu.be/XQddvqxBpYA
 summary: A ten-second video from the Supernihil YouTube archive, uploaded on 31 July 2018.
 links:

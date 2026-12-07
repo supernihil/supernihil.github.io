@@ -3,6 +3,9 @@ title: Slægten Gårdsted og Gedde
 date: 2026-12-07
 category: web
 type: static
+cover: /assets/screenshots/slaegten-gaardsted-og-gedde.jpg
+thumbnail: /assets/thumbnails/slaegten-gaardsted-og-gedde.thumb.jpg
+aspect_ratio: 1.579
 summary: An evidence-led family-history research project, built from Danish church books, census records, archives and family material.
 links:
   - label: explore the family tree

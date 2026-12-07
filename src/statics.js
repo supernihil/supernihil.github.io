@@ -9,6 +9,7 @@ import siteJs from "../public/static/site.client.js";
 import tapeJs from "../public/static/tape.client.js";
 import shareJs from "../public/static/share.client.js";
 import secretJs from "../public/static/secret.client.js";
+import statsJs from "../public/static/stats.client.js";
 
 const files = {
   "style.css": [style, "text/css; charset=utf-8"],
@@ -21,6 +22,7 @@ const files = {
   "tape.js": [tapeJs, "text/javascript; charset=utf-8"],
   "share.js": [shareJs, "text/javascript; charset=utf-8"],
   "secret.js": [secretJs, "text/javascript; charset=utf-8"],
+  "stats.js": [statsJs, "text/javascript; charset=utf-8"],
 };
 
 // cache-busting version: hash of all static files

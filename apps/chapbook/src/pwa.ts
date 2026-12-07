@@ -15,6 +15,9 @@ export function registerSW() {
   navigator.serviceWorker.register("./sw.js", { scope: "./" }).then((reg) => {
     // tabs stay open for days on tablets: look for a new version whenever the app comes back
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    addEventListener("pageshow", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    addEventListener("online", () => reg.update().catch(() => {}));
+    window.setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
   }).catch(() => {});
 }
 // switch to the new version, but only when nothing is open (the shelf), so no work is interrupted

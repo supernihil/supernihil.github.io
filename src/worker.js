@@ -315,7 +315,7 @@ async function track(request, env, url) {
     lang: (request.headers.get("accept-language") || "und").split(",")[0].slice(0, 16),
     visitor,
     hour: new Date().getUTCHours(),
-    browser: /Edg\\//.test(ua) ? "Edge" : /OPR\\//.test(ua) ? "Opera" : /Firefox\\//.test(ua) ? "Firefox" : /CriOS\\//.test(ua) ? "Chrome iOS" : /Chrome\\//.test(ua) ? "Chrome" : /Safari\\//.test(ua) ? "Safari" : /MSIE|Trident/.test(ua) ? "Internet Explorer" : "Other",
+    browser: /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /CriOS\//.test(ua) ? "Chrome iOS" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /MSIE|Trident/.test(ua) ? "Internet Explorer" : "Other",
     os: /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Other",
     colo: request.cf?.colo || "",
     protocol: request.cf?.httpProtocol || ""

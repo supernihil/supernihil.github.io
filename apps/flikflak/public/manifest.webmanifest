@@ -49,7 +49,7 @@
     },
     {
       "src": "screens/install-tablet.jpg",
-      "sizes": "1280x900",
+      "sizes": "800x600",
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "FlikFlak on a tablet"

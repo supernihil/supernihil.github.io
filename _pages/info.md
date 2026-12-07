@@ -12,4 +12,4 @@ The lab has three main focus points:
 
 SUPERNIHIL prefers all contact via the contact button below.
 
-[contact →](mailto:fremmedartet@gmail.com)
+[contact →](#contact-form)

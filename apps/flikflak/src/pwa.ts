@@ -11,10 +11,11 @@ export let updateReady = false;
 export function registerSW() {
   if (!("serviceWorker" in navigator) || location.hostname === "localhost" && !location.search.includes("sw")) return;
   const had = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) updateReady = true; });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { updateReady = true; window.dispatchEvent(new Event("flikflak:update-ready")); } });
   navigator.serviceWorker.register("./sw.js", { scope: "./" }).then((reg) => {
     // tabs stay open for days on tablets: look for a new version whenever the app comes back
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    addEventListener("pageshow", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
   }).catch(() => {});
 }
 // switch to the new version, but only when nothing is open (the shelf), so no work is interrupted

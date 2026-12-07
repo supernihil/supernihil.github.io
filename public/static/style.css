@@ -2048,3 +2048,41 @@ a.punch:hover {
 /* long one-word titles (sekvenssekvens.github.io) must wrap instead of pushing the year off the card */
 .work-info .work-title { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .sticker { right: -4px; } }
+
+
+/* Public visitor analytics */
+.visitor-stats { margin:3rem 0 2rem; padding-top:1.5rem; border-top:4px solid #000; }
+.vs-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; }
+.vs-head h2 { margin:0; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:900; letter-spacing:-.05em; text-transform:uppercase; }
+.vs-head h2 span { background:red; box-shadow:4px 4px 0 #000; padding:0 .25em; }
+.vs-head p,.vs-note,.vs-foot { font-size:.75rem; opacity:.68; line-height:1.5; }
+.vs-range { display:flex; align-items:center; gap:.5rem; font-size:.75rem; font-weight:800; text-transform:uppercase; }
+.vs-range select { border:2px solid #000; border-radius:0; background:#fff; padding:.55rem .7rem; font:inherit; }
+.vs-status { min-height:1.2em; font-size:.75rem; font-weight:700; }
+.vs-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; margin:1.2rem 0; }
+.vs-metric { border:2px solid #000; padding:.8rem; box-shadow:4px 4px 0 #ddd; min-width:0; }
+.vs-metric b { display:block; font-size:clamp(1.7rem,4vw,2.8rem); line-height:1.1; font-weight:900; letter-spacing:-.06em; overflow-wrap:anywhere; }
+.vs-metric span { display:block; margin-top:.3rem; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+.vs-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.vs-panel { min-width:0; padding:1rem; border:2px solid #000; background:#fff; }
+.vs-panel h3 { margin:0 0 .9rem; font-size:.95rem; font-weight:900; text-transform:uppercase; letter-spacing:.02em; }
+.vs-wide { grid-column:1/-1; }
+.vs-chart svg { display:block; width:100%; height:auto; overflow:visible; }
+.vs-bars { display:grid; gap:.65rem; }
+.vs-bar-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(60px,2fr) auto; align-items:center; gap:.6rem; font-size:.72rem; }
+.vs-bar-label { min-width:0; overflow-wrap:anywhere; }
+.vs-bar-track { height:9px; background:#eee; }
+.vs-bar-fill { height:100%; background:red; min-width:2px; }
+.vs-bar-value { font-variant-numeric:tabular-nums; font-weight:800; }
+.vs-empty { font-size:.75rem; opacity:.6; }
+.vs-breakdown { display:flex; flex-wrap:wrap; gap:.6rem; }
+.vs-breakdown span { border:2px solid #000; padding:.5rem .65rem; font-size:.75rem; font-weight:800; }
+.vs-hours { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:3px; }
+.vs-hour { aspect-ratio:1; min-width:0; background:#eee; border:1px solid #ddd; }
+@media(max-width:650px) {
+  .vs-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vs-grid { grid-template-columns:1fr; }
+  .vs-wide { grid-column:auto; }
+  .vs-panel { padding:.75rem; }
+  .vs-bar-row { grid-template-columns:minmax(0,1fr) minmax(35px,1fr) auto; gap:.4rem; }
+}

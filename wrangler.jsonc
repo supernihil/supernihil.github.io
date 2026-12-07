@@ -9,6 +9,7 @@
   "rules": [{ "type": "Text", "globs": ["**/*.css", "**/*.svg", "**/*.client.js"], "fallthrough": false }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "supernihil-media" }],
   "triggers": { "crons": ["17 * * * *"] },
+  "send_email": [{ "name": "CONTACT_EMAIL", "destination_address": "johannes.valbjorn@gmail.com", "allowed_sender_addresses": ["contact@mail.supernihil.party"] }],
   "durable_objects": { "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "STORE", "class_name": "Store" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Store"] }],
   "observability": { "enabled": true }

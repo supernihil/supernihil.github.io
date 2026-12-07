@@ -227,7 +227,36 @@ export function renderInfo(c) {
     ghost: true,
     jsonld: { "@context": "https://schema.org", "@type": "AboutPage", name: "About Supernihil", url: ORIGIN + "/info", about: PERSON },
     body: `<div class="info">
-  <div class="info-text" data-ghost>${(c.pages.info || "").replace(/<h2>([\s\S]*?)<\/h2>/g, "<h2><span>$1</span></h2>")}</div>
+  <div class="info-text" data-ghost>${(c.pages.info || "").replace(/<h2>([\s\S]*?)<\/h2>/g, "<h2><span>$1</span></h2>").replace(/<a href="mailto:[^"]*">contact →<\/a>/i, '<a href="#contact-form">contact →</a>')}
+  <section class="contact-box" id="contact-form" aria-labelledby="contact-title">
+    <h2 id="contact-title"><span>Contact</span></h2>
+    <form class="nl-form contact-form" method="post" action="/api/contact" autocomplete="on">
+      <label class="nl-label" for="contact-name">your name</label>
+      <input id="contact-name" name="name" type="text" maxlength="100" required autocomplete="name" placeholder="your name">
+      <label class="nl-label" for="contact-email">your email</label>
+      <input id="contact-email" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com">
+      <label class="nl-label" for="contact-message">message</label>
+      <textarea id="contact-message" name="message" rows="6" maxlength="5000" required placeholder="what's on your mind?"></textarea>
+      <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="nl-row"><button class="prominent-link" type="submit">send message →</button></div>
+      <p class="nl-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <script>
+  for (const f of document.querySelectorAll(".contact-form")) f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = f.querySelector(".nl-msg"), btn = f.querySelector("button");
+    btn.disabled = true; msg.textContent = "sending…";
+    try {
+      const r = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { accept: "application/json" } });
+      const j = await r.json();
+      if (j.ok) { f.reset(); f.classList.add("done"); msg.textContent = "Message sent. Thanks for getting in touch."; }
+      else msg.textContent = j.message || "Couldn’t send your message. Please try again.";
+    } catch { msg.textContent = "Network trouble. Please try again."; }
+    btn.disabled = false;
+  });
+  </script>
+  </div>
   <aside class="archive">
     <h2><span>The archive</span></h2>
     <div class="archive-numbers">

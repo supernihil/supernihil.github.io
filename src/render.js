@@ -228,6 +228,22 @@ export function renderInfo(c) {
     jsonld: { "@context": "https://schema.org", "@type": "AboutPage", name: "About Supernihil", url: ORIGIN + "/info", about: PERSON },
     body: `<div class="info">
   <div class="info-text" data-ghost>${(c.pages.info || "").replace(/<h2>([\s\S]*?)<\/h2>/g, "<h2><span>$1</span></h2>")}</div>
+  <section class="visitor-stats" aria-labelledby="visitor-stats-title">
+    <div class="vs-head"><div><h2 id="visitor-stats-title"><span>Visitor statistics</span></h2><p>Public, aggregated activity from this site. No cookies or visitor-level records are published.</p></div>
+      <label class="vs-range">Period <select id="vs-days" aria-label="Statistics period"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option></select></label>
+    </div>
+    <p id="vs-status" class="vs-status" role="status">Loading the numbers…</p>
+    <div class="vs-metrics"><div class="vs-metric"><b id="vs-views">—</b><span>page views</span></div><div class="vs-metric"><b id="vs-visitors">—</b><span>visitor-days</span></div><div class="vs-metric"><b id="vs-pages">—</b><span>pages visited</span></div><div class="vs-metric"><b id="vs-countries">—</b><span>countries</span></div></div>
+    <div class="vs-grid">
+      <section class="vs-panel vs-wide"><h3>Traffic over time</h3><div id="vs-timeline" class="vs-chart"></div></section>
+      <section class="vs-panel"><h3>Most visited pages</h3><div id="vs-paths" class="vs-bars"></div></section><section class="vs-panel"><h3>Where visitors come from</h3><div id="vs-refs" class="vs-bars"></div></section>
+      <section class="vs-panel"><h3>Countries</h3><div id="vs-countries-list" class="vs-bars"></div></section><section class="vs-panel"><h3>Devices</h3><div id="vs-devices" class="vs-breakdown"></div></section>
+      <section class="vs-panel"><h3>Browsers</h3><div id="vs-browsers" class="vs-bars"></div></section><section class="vs-panel"><h3>Operating systems</h3><div id="vs-systems" class="vs-bars"></div></section>
+      <section class="vs-panel"><h3>Visit time (UTC)</h3><div id="vs-hours" class="vs-hours"></div><p class="vs-note">Darker cells mean more page views.</p></section><section class="vs-panel"><h3>Cloudflare edge locations</h3><div id="vs-colos" class="vs-bars"></div></section><section class="vs-panel"><h3>Connection protocols</h3><div id="vs-protocols" class="vs-bars"></div></section>
+    </div>
+    <p class="vs-foot" id="vs-updated"></p><p class="vs-note">Source: Supernihil’s Cloudflare Worker analytics. Page views exclude detected bots and prefetches. “Visitor-days” is a privacy-preserving daily estimate; returning on several days can count once on each day. Hourly activity is UTC. Browser, OS, hour and edge-location breakdowns begin when those fields are introduced; earlier records remain included in available historical totals.</p>
+    <script type="module" src="/static/stats.js?v=${V}"></script>
+  </section>
   <aside class="archive">
     <h2><span>The archive</span></h2>
     <div class="archive-numbers">
